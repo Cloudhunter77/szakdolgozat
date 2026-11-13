@@ -140,8 +140,6 @@ SCT-013-030 (v2) és az ULN2803A.
   - [ ] A rendelésszámok a NAPLO-ba
   - [ ] JLC-csomag (DHL) megérkezett
   - [ ] LCSC-csomag megérkezett (7–15 munkanap)
-- [ ] **Commit:** a 11-06 óta nem commitolt hardvermunka (mind a négy NYÁK, BOM-ok, gen-szkriptek, D105–D114, ATTEKINTES/SAMPLE-KERESEK) <!-- #18 -->
-  Új: hardware/gen/torzsrol.py, kiontes.py, hardware/bom/lcsc-kosar-2026-11-11.csv, lcsc-potlas-2026-11-11.csv. Utolsó commit: 02df011 (11-06). A két szakdolgozat-main munkamenet is commitolatlanul hagyta.
 - [ ] **Beszerzés a beültetéshez** (a 11-10-i checklist 4. pontja) <!-- #20 -->
   - [ ] Forrasztópaszta Sn63Pb37, Type 4
   - [ ] Folyasztószer, izopropil-alkohol, kaptonszalag
@@ -171,7 +169,7 @@ SCT-013-030 (v2) és az ULN2803A.
   - [ ] Összefoglaló + kulcsszavak magyarul és angolul, irodalomjegyzék, ábrajegyzék <!-- #32 -->
   - [ ] Átolvasás, konzulensi visszajelzés, nyomtatás (12-10), Portál-feltöltés + Beadás (12-11 12:00) <!-- #33 -->
 - [ ] **Firmware v1** – modul-protokoll, STM32L433 modulmag, LED-modul, vezérlő (C6: CAN ↔ Matter-híd); a dolgozat beadásáig (12-11) ami bemutatható (due 2026-12-11) <!-- #24 -->
-  - [ ] **matter-c6 firmware:** a 10-11 óta nem commitolt módosítások (app_driver.cpp, app_main.cpp, app_priv.h, új status_led.cpp/.h) – commit vagy eldobás <!-- #19 -->
+  - [x] **matter-c6 firmware:** a 10-11 óta nem commitolt módosítások (app_driver.cpp, app_main.cpp, app_priv.h, új status_led.cpp/.h) – commit vagy eldobás <!-- #19 -->
     Valószínűleg a CCT/állapotjelző LED munkája (D16); a repó utolsó firmware-commitja 329cce1 (10-11).
   - [ ] `tools/serial_log.py`: ne resetelje a C6-ot porton nyitáskor <!-- #13 -->
   - [ ] HA: futás közben hozzáadott endpoint tesztje (matterjs-server #1016); Matter-színmód (HS/XY) az RGB-csoportokhoz <!-- #12 -->
@@ -209,3 +207,5 @@ SCT-013-030 (v2) és az ULN2803A.
       fiók-érzékelők (AH1911 / reed) később; **a LED-modul blokkbiztosítékaiból (F202–F204, NANO² 2410) többféle érték** – a kosárban
       most csak 4 × 10 A (0451010.MRL); mellé pl. 4 A (0451004.MRL), 8 A (0451008.MRL) és a 10 A-es csatornához 15 A (0451015.MRL) – a szalag ≤ a biztosíték 75 %-a (D99)
 - [x] NYÁK: rajzok ✅, szabályok + elrendezés mind a négy lapon ✅ (D86, D87 – vezérlő: U4 a jobb élen, buckok a TI-ajánlás szerint); **huzalozás (Balázs): a LED-modul kész (10-27, kézi – D67)**, **a vezérlő (D102) és a relé (D103) kész (11-06)**, **a bemeneti (D104) is kész (11-06)**; rendelés 11-05 helyett, amint mind a négy átnézve (D97) <!-- #9 -->
+- [x] **Commit:** a 11-06 óta nem commitolt hardvermunka (mind a négy NYÁK, BOM-ok, gen-szkriptek, D105–D114, ATTEKINTES/SAMPLE-KERESEK) <!-- #18 -->
+  Új: hardware/gen/torzsrol.py, kiontes.py, hardware/bom/lcsc-kosar-2026-11-11.csv, lcsc-potlas-2026-11-11.csv. Utolsó commit: 02df011 (11-06). A két szakdolgozat-main munkamenet is commitolatlanul hagyta.
