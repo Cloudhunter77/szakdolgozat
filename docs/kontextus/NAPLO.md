@@ -14,6 +14,13 @@ Sablon:
 
 ---
 
+## 2026-11-13 – Lezárt feladatok
+- Lezárva: #1 **NYÁK-ok (11-03):** ✅ **LED-modul huzalozva és átnézve** (D98, D99: F201 20 A, FET-hűtés In2 + B.Cu, C203 low-ESR, réz drót a nagyáramú – Mind a négy NYÁK huzalozva, átnézve és megrendelve (D106, JLC W2026111100140737)
+- Lezárva: #4 **Sample-kérések:** TI-kérelem elküldve (11 típus, `SAMPLE-KERESEK.md`); ha a TI elutasít: LMR36015 és W5500 megvenni – Elavult: a beszerzés a #17-ben (TI-jegy CS3690852, LMR36015F az LCSC-kosárban – D113)
+- Lezárva: #7 4 rétegű NYÁK ára a JLC-ajánlatkérőben (D42); stencil – A 4 rétegű NYÁK + stencil megrendelve a JLC-n (0,63)
+- Lezárva: #8 **Beszerzés (D85 – legolcsóbb):** minden az LCSC-ről, a JLC-s NYÁK-rendeléssel együtt – 97 tétel, ~17,5 eFt ÁFA-val (11-02); – Elavult: az LCSC-beszerzést a D111–D114 és a #17 viszi tovább
+- Lezárva: #9 NYÁK: rajzok ✅, szabályok + elrendezés mind a négy lapon ✅ (D86, D87 – vezérlő: U4 a jobb élen, buckok a TI-ajánlás szerint); **huzalozás (Balázs): a LED-modul kész (10-27, kézi – D67)**, **a vezérlő (D102) és a relé (D103) kész (11-06)**, **a bemeneti (D104) is kész (11-06)**; rendelés 11-05 helyett, amint mind a négy átnézve (D97) – Mind a négy NYÁK kész és megrendelve (D102–D106)
+
 ## 2026-10-22 → 10-28 – Beszerzés, layout, a LED-modul huzalozásának átnézése, konzulensi visszajelzés, konzultáció-előkészítés
 - Csináltuk:
   - D84–D85: legolcsóbb beszerzés (LCSC-kosár a JLC-rendeléshez), megszűnt FET-ek pótlása; D86–D88: JLC-szabályok, via-méretek,

@@ -120,36 +120,72 @@ SCT-013-030 (v2) és az ULN2803A.
   hely közös anyaga (D13).
 
 ## Nyitott kérdések / teendők
-- [ ] **NYÁK-ok (11-03):** ✅ **LED-modul huzalozva és átnézve** (D98, D99: F201 20 A, FET-hűtés In2 + B.Cu, C203 low-ESR, réz drót a nagyáramú
-      utakra – beültetéskor); **vezérlő:** F8 ✅ (11-03: az R7 kikerült, a C1/C2/C53/U2 a +24V_P-n), blokkokba rendezve (D101), **huzalozva és átnézve, feliratokkal – a konzulensnek elküldve 11-06 (D102)**; **relé: huzalozva (D103 – a K1/K3/K4 COM-ja alul 1,5 mm²-es dróttal)**; korábban: a C105 és a J4 kézzel helyezendő (a J4
-      elhagyható), a D107/R117 (D96) a COM mellett; **bemeneti (D100): huzalozva (D104 – az R390 1 mm-rel lejjebb; az ESD-k az MCU mellett, v2-ben a csatlakozókhoz)**.
-- [ ] **A konzultáció (10-28) után még nyitott** (kész: D93, D94; **D96** – az U2 marad, relé: D107 Zener + R117 a COM-ágban, bemeneti:
+- [ ] **A konzultáció (10-28) után még nyitott** (kész: D93, D94; **D96** – az U2 marad, relé: D107 Zener + R117 a COM-ágban, bemeneti: <!-- #2 -->
       csak leírás): F202–F204 megjegyzése érthetőbben; firmware: COMP2-küszöb a csatornaáramokból (átlapolódás), **a TIM1 csatornái fázisban eltolva (D99 – a C203 ripple-árama)**, a frekvencia-dithering
       minden időzítőn egyszerre
-- [ ] **Beültetés előtt:** a relékimenet THT sorkapcsainak névleges értéke (≥ 16 A / 250 V, D83) és a magasságok a Gainta-ház
+- [ ] **Beültetés előtt:** a relékimenet THT sorkapcsainak névleges értéke (≥ 16 A / 250 V, D83) és a magasságok a Gainta-ház <!-- #3 -->
       vállához (relé ~16 mm, sorkapcsok, elkók); 12/24 V-os bemenethez az osztót beültetni (D66, D81 elvetve)
-- [ ] **Sample-kérések:** TI-kérelem elküldve (11 típus, `SAMPLE-KERESEK.md`); ha a TI elutasít: LMR36015 és W5500 megvenni
-- [ ] **Rajz közben:** a két spec „ellenőrizni” fejezete (CubeMX; kvarcok CL-je; F1/USB-C/gombok típusa;
+- [ ] **Rajz közben:** a két spec „ellenőrizni” fejezete (CubeMX; kvarcok CL-je; F1/USB-C/gombok típusa; <!-- #5 -->
       ~~W5500 MDI-hálózat~~ ✅ (D72, WIZnet-referencia); MagJack lábkiosztása (KiCad Hanrun-szimbólum szerint); RGB LED + 74HCT14 vagy WS2812B-V5)
-- [ ] **DIN-ház (D73):** Gainta D4MG, NYÁK 86,5 × 68 mm, mind a négy lap (D100) ✅; a ház rajzából ellenőrizve (10-27): a ~13 és
+- [ ] **DIN-ház (D73):** Gainta D4MG, NYÁK 86,5 × 68 mm, mind a négy lap (D100) ✅; a ház rajzából ellenőrizve (10-27): a ~13 és <!-- #6 -->
       ~73,5 mm-es belső bordák a vezérlő J6/J5-jét és a relé sorkapcsait érintik → **egy D4MG-t venni és lemérni a rendelés előtt**
-- [ ] 4 rétegű NYÁK ára a JLC-ajánlatkérőben (D42); stencil
-- [ ] **Beszerzés (D85 – legolcsóbb):** minden az LCSC-ről, a JLC-s NYÁK-rendeléssel együtt – 97 tétel, ~17,5 eFt ÁFA-val (11-02);
-      kosár: `hardware/bom/lcsc-kosar.csv` (lista: `beszerzes.csv`, `gen/beszerzes.py`); házak később (~8 eFt, Hestore); TI-rendelés 8;
-      fiók-érzékelők (AH1911 / reed) később; **a LED-modul blokkbiztosítékaiból (F202–F204, NANO² 2410) többféle érték** – a kosárban
-      most csak 4 × 10 A (0451010.MRL); mellé pl. 4 A (0451004.MRL), 8 A (0451008.MRL) és a 10 A-es csatornához 15 A (0451015.MRL) – a szalag ≤ a biztosíték 75 %-a (D99)
-- [ ] NYÁK: rajzok ✅, szabályok + elrendezés mind a négy lapon ✅ (D86, D87 – vezérlő: U4 a jobb élen, buckok a TI-ajánlás szerint); **huzalozás (Balázs): a LED-modul kész (10-27, kézi – D67)**, **a vezérlő (D102) és a relé (D103) kész (11-06)**, **a bemeneti (D104) is kész (11-06)**; rendelés 11-05 helyett, amint mind a négy átnézve (D97)
-- [ ] Firmware később (L433; a meglévő Nucleón / ST-Linkkel kezdhető – D85): LED-modul (önteszt, árammintavétel, 15 A-es korlát (D84), DAC-küszöb,
-      kiégett biztosíték, prémium halványítás kis fényerőn is – D92), csatorna-csoportok → Matter-lámpák; modul-protokoll + bootloader; vezérlő: V_BUS-kezelés
-- [ ] CCT firmware (D16) a breadboardon (`cp-03-cct-szalag` javaslat); 16 W/m a két szín együtt vagy külön?
-- [ ] HA: futás közben hozzáadott endpoint tesztje (matterjs-server #1016); Matter-színmód (HS/XY) az RGB-csoportokhoz
-- [ ] `tools/serial_log.py`: ne resetelje a C6-ot porton nyitáskor
-- [ ] Beadható specifikáció (docx) frissítése; névcsere (D26) a repóban (CLAUDE.md, README) és a dokumentumokban
-- [ ] NE556-os panel 24 V-ra: van-e rajta stabilizátor? Ha nincs: 78L12; az IRL3713 helyére FDP2532
-- [ ] Design Reference + BOM bekerüljön-e a repóba
+- [ ] NE556-os panel 24 V-ra: van-e rajta stabilizátor? Ha nincs: 78L12; az IRL3713 helyére FDP2532 <!-- #15 -->
+- [ ] **Rendelések lezárása és követése** (D107–D114) <!-- #17 -->
+  JLC W2026111100140737 fizetve ($90,63, DHL, 4 NYÁK × 5 db + közös stencil, LED v3 = Y17). LCSC: a WM2611110065-öt lemondták; az új kosár 103 tétel 5 vezérlő + 5 LED + 2 relé + 2 bemeneti modulhoz (D111), LMR36015FBRNXR (D113), Global Direct $266,47 vámmal együtt, $200 alatt kell maradni (D114). TI-jegy: CS3690852 (11-11).
+  - [ ] LCSC-kosár kifizetése (Global Direct, ~$266), rendelésszám felírása
+  - [ ] Hestore-kosár kifizetése (XH buszkábel 10 db, SPH-200BK26, PHR-3/4 + a közitermi tételek)
+  - [ ] AliExpress-kosárból a 3 kábel kivétele (a fiókcsillapító ráér)
+  - [ ] A lemondott LCSC-rendelés visszatérítése ($172,95) megjött-e
+  - [ ] TI-jegy (CS3690852) válasza: ha adnak mintát, a TI-tételek kivehetők a következő rendelésből
+  - [ ] A rendelésszámok a NAPLO-ba
+  - [ ] JLC-csomag (DHL) megérkezett
+  - [ ] LCSC-csomag megérkezett (7–15 munkanap)
+- [ ] **Commit:** a 11-06 óta nem commitolt hardvermunka (mind a négy NYÁK, BOM-ok, gen-szkriptek, D105–D114, ATTEKINTES/SAMPLE-KERESEK) <!-- #18 -->
+  Új: hardware/gen/torzsrol.py, kiontes.py, hardware/bom/lcsc-kosar-2026-11-11.csv, lcsc-potlas-2026-11-11.csv. Utolsó commit: 02df011 (11-06). A két szakdolgozat-main munkamenet is commitolatlanul hagyta.
+- [ ] **Beszerzés a beültetéshez** (a 11-10-i checklist 4. pontja) <!-- #20 -->
+  - [ ] Forrasztópaszta Sn63Pb37, Type 4
+  - [ ] Folyasztószer, izopropil-alkohol, kaptonszalag
+  - [ ] 24 V-os táp (≥ 5 A) és 24 V-os LED-szalag a teszthez
+  - [ ] 1,5 mm²-es drót a relé COM-jához (D103), tömör rézdrót a LED-modul nyitott sávjaira
+  - [ ] A relékimenetek sorkapcsai (16 A / 250 V, D83) megvannak-e
+  - [ ] Kézben van-e: 5 IRFR1205 (vezérlő Q1), 2 IRFR120N (relé Q100), 8 db 5,08 mm-es MKDS (relé J101–J104)
+- [ ] **Beültetés és élesztés** (amikor a NYÁK-ok és az alkatrészek megjöttek) <!-- #21 -->
+  - [ ] Megnézni, hogyan tette a JLC a négy lapot a stencilre (a 10 mm-es sávoknál szétvágható)
+  - [ ] Stencil-rögzítőkeret a relé- és a bemeneti modul tartalék lapjaiból
+  - [ ] Pasztanyomás → beültetés → reflow
+  - [ ] Áthidalók forrasztása: modulmag JP2/JP3, vezérlő JP4/JP5 (ha nincs fojtó), bemeneti JP301/JP302 (1–2 = 3,3 V, 2–3 = 5 V)
+  - [ ] XH buszkábelek ellenőrzése multiméterrel bedugás előtt (1 → 1)
+  - [ ] Élesztés lapról lapra a mérőpontokon: táp → 3,3 V → MCU → CAN
+  - [ ] LED-modul: réz drót a nagyáramú sávokra (D99)
+- [ ] **3D-nyomtatott doboz** (OpenSCAD) – a vezérlő, a LED- és a relémodul rögzítése még döntésre vár (D105; a bemenetin 4 × M3 furat) <!-- #22 -->
+- [ ] **Szakdolgozat megírása** (LaTeX, dolgozat/ – D115; beadás 2026-12-11 12:00, nyomtatott + Diplomaterv Portál) (due 2026-12-11) <!-- #23 -->
+  - [ ] Design Reference + BOM bekerüljön-e a repóba <!-- #16 -->
+  - [ ] Beadható specifikáció (docx) frissítése; névcsere (D26) a repóban (CLAUDE.md, README) és a dokumentumokban <!-- #14 -->
+  - [ ] LaTeX-környezet: a kari sablon a dolgozat/-ba, TeX Live telepítése, első PDF build <!-- #25 -->
+  - [ ] Vázlat: fejezetlista + a konzulenssel egyeztetni <!-- #26 -->
+  - [ ] Fejezet: hardvertervezés (vezérlő, modulmag, LED-, relé-, bemeneti modul; táp, izolált CAN, NYÁK) – most, amíg friss <!-- #27 -->
+  - [ ] Fejezet: háttér és technológiák (Matter, Thread, CAN, ESP32-C6, STM32, kapcsolódó rendszerek) <!-- #28 -->
+  - [ ] Fejezet: rendszerterv és követelmények (architektúra, busz, döntések indoklása) <!-- #29 -->
+  - [ ] Fejezet: firmware és kommunikációs protokoll <!-- #30 -->
+  - [ ] Fejezet: beültetés, élesztés, mérések, tesztek <!-- #31 -->
+  - [ ] Összefoglaló + kulcsszavak magyarul és angolul, irodalomjegyzék, ábrajegyzék <!-- #32 -->
+  - [ ] Átolvasás, konzulensi visszajelzés, nyomtatás (12-10), Portál-feltöltés + Beadás (12-11 12:00) <!-- #33 -->
+- [ ] **Firmware v1** – modul-protokoll, STM32L433 modulmag, LED-modul, vezérlő (C6: CAN ↔ Matter-híd); a dolgozat beadásáig (12-11) ami bemutatható (due 2026-12-11) <!-- #24 -->
+  - [ ] **matter-c6 firmware:** a 10-11 óta nem commitolt módosítások (app_driver.cpp, app_main.cpp, app_priv.h, új status_led.cpp/.h) – commit vagy eldobás <!-- #19 -->
+    Valószínűleg a CCT/állapotjelző LED munkája (D16); a repó utolsó firmware-commitja 329cce1 (10-11).
+  - [ ] `tools/serial_log.py`: ne resetelje a C6-ot porton nyitáskor <!-- #13 -->
+  - [ ] HA: futás közben hozzáadott endpoint tesztje (matterjs-server #1016); Matter-színmód (HS/XY) az RGB-csoportokhoz <!-- #12 -->
+  - [ ] CCT firmware (D16) a breadboardon (`cp-03-cct-szalag` javaslat); 16 W/m a két szín együtt vagy külön? <!-- #11 -->
+  - [ ] Firmware később (L433; a meglévő Nucleón / ST-Linkkel kezdhető – D85): LED-modul (önteszt, árammintavétel, 15 A-es korlát (D84), DAC-küszöb, <!-- #10 -->
+        kiégett biztosíték, prémium halványítás kis fényerőn is – D92), csatorna-csoportok → Matter-lámpák; modul-protokoll + bootloader; vezérlő: V_BUS-kezelés
+  - [ ] Modul-protokoll specifikáció (CAN-azonosítók, regisztertábla, UID-címkiosztás, heartbeat) – a dolgozatba is <!-- #34 -->
+  - [ ] STM32L433 alap a Nucleón: CubeMX, can_hw / pwm_hw / flash_hw <!-- #35 -->
+  - [ ] Vezérlő (C6): TWAI/CAN + Matter-híd (bridged endpointok a modulokhoz), V_BUS-kezelés <!-- #36 -->
+  - [ ] CAN-bootloader (firmware-frissítés a buszon) <!-- #37 -->
+  - [ ] Relé- és bemeneti modul firmware <!-- #38 -->
 
 ## Hol mi van
-- `DONTESEK.md` – döntésnapló, D01–D104 (a 2026-10-14-i számozás-összefésülés a fejlécben)
+- `DONTESEK.md` – döntésnapló, D01–D110 (a 2026-10-14-i számozás-összefésülés a fejlécben)
 - `MODULMAG-SPEC.md` – a modulmag kapcsolási specifikációja (táp a buszról, STM32L433, izolált CAN, busz, HW-ID, lábkiosztás, BOM)
 - `VEZERLO-SPEC.md` – a vezérlő kapcsolási specifikációja (táp + USB, LMR33630, LM66200, TPS2595, C6, W5500, CAN, USB-C, BOM)
 - `SAMPLE-KERESEK.md` – sample-lista gyártónként + ami kézben van + amit meg kell venni
@@ -160,3 +196,16 @@ SCT-013-030 (v2) és az ULN2803A.
 - `beszelgetesek/` – a claude.ai chatek jegyzetei (csak ha a téma előkerül); legutóbbiak: `2026-10-14-alkatreszkeszlet-p78e05.md`,
   `2026-10-14-vezerlo-spec.md`, `2026-10-21-alkatreszkeszlet-2.md` (benne „D74” = a mi D78-unk)
 - `../matter-tanulasi-terv.md` – 4 órás Matter labor terv (klasszikus ESP32-re készült, a C6-ra igazítani)
+
+## Kész
+
+- [x] **NYÁK-ok (11-03):** ✅ **LED-modul huzalozva és átnézve** (D98, D99: F201 20 A, FET-hűtés In2 + B.Cu, C203 low-ESR, réz drót a nagyáramú <!-- #1 -->
+      utakra – beültetéskor); **vezérlő:** F8 ✅ (11-03: az R7 kikerült, a C1/C2/C53/U2 a +24V_P-n), blokkokba rendezve (D101), **huzalozva és átnézve, feliratokkal – a konzulensnek elküldve 11-06 (D102)**; **relé: huzalozva (D103 – a K1/K3/K4 COM-ja alul 1,5 mm²-es dróttal)**; korábban: a C105 és a J4 kézzel helyezendő (a J4
+      elhagyható), a D107/R117 (D96) a COM mellett; **mind a négy NYÁK rendelhető (D106, 11-08 – Pali átnézése után; Gerber: `gen/gyartas.sh` → `out/gyartas/`)**; **bemeneti (D100): huzalozva (D104 – az R390 1 mm-rel lejjebb; az ESD-k az MCU mellett, v2-ben a csatlakozókhoz)**; **D105:** furatos mérőpontok, a bemenetin 4 × M3 rögzítőfurat – **a vezérlő, a LED és a relé rögzítése a 3D-nyomtatott dobozban: döntésre vár**.
+- [x] **Sample-kérések:** TI-kérelem elküldve (11 típus, `SAMPLE-KERESEK.md`); ha a TI elutasít: LMR36015 és W5500 megvenni <!-- #4 -->
+- [x] 4 rétegű NYÁK ára a JLC-ajánlatkérőben (D42); stencil <!-- #7 -->
+- [x] **Beszerzés (D85 – legolcsóbb):** minden az LCSC-ről, a JLC-s NYÁK-rendeléssel együtt – 97 tétel, ~17,5 eFt ÁFA-val (11-02); <!-- #8 -->
+      kosár: `hardware/bom/lcsc-kosar.csv` (lista: `beszerzes.csv`, `gen/beszerzes.py`); házak később (~8 eFt, Hestore); TI-rendelés 8;
+      fiók-érzékelők (AH1911 / reed) később; **a LED-modul blokkbiztosítékaiból (F202–F204, NANO² 2410) többféle érték** – a kosárban
+      most csak 4 × 10 A (0451010.MRL); mellé pl. 4 A (0451004.MRL), 8 A (0451008.MRL) és a 10 A-es csatornához 15 A (0451015.MRL) – a szalag ≤ a biztosíték 75 %-a (D99)
+- [x] NYÁK: rajzok ✅, szabályok + elrendezés mind a négy lapon ✅ (D86, D87 – vezérlő: U4 a jobb élen, buckok a TI-ajánlás szerint); **huzalozás (Balázs): a LED-modul kész (10-27, kézi – D67)**, **a vezérlő (D102) és a relé (D103) kész (11-06)**, **a bemeneti (D104) is kész (11-06)**; rendelés 11-05 helyett, amint mind a négy átnézve (D97) <!-- #9 -->
