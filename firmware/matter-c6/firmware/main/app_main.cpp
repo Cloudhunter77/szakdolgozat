@@ -17,6 +17,7 @@
 #include <common_macros.h>
 #include <app_priv.h>
 #include <app_reset.h>
+#include "status_led.h"
 #if CHIP_DEVICE_CONFIG_ENABLE_THREAD
 #include <platform/ESP32/OpenthreadLauncher.h>
 #endif
@@ -51,6 +52,7 @@ static void app_event_cb(const ChipDeviceEvent *event, intptr_t arg)
 
     case chip::DeviceLayer::DeviceEventType::kCommissioningComplete:
         ESP_LOGI(TAG, "Commissioning complete");
+        status_led_refresh();
         break;
 
     case chip::DeviceLayer::DeviceEventType::kFailSafeTimerExpired:
@@ -67,10 +69,12 @@ static void app_event_cb(const ChipDeviceEvent *event, intptr_t arg)
 
     case chip::DeviceLayer::DeviceEventType::kCommissioningWindowOpened:
         ESP_LOGI(TAG, "Commissioning window opened");
+        status_led_refresh();
         break;
 
     case chip::DeviceLayer::DeviceEventType::kCommissioningWindowClosed:
         ESP_LOGI(TAG, "Commissioning window closed");
+        status_led_refresh();
         break;
 
     case chip::DeviceLayer::DeviceEventType::kFabricRemoved: {
@@ -89,8 +93,19 @@ static void app_event_cb(const ChipDeviceEvent *event, intptr_t arg)
                 }
             }
         }
+        status_led_refresh();
         break;
     }
+
+    case chip::DeviceLayer::DeviceEventType::kThreadConnectivityChange:
+        ESP_LOGI(TAG, "Thread connectivity: %s",
+                 event->ThreadConnectivityChange.Result == chip::DeviceLayer::kConnectivity_Established ? "established" : "lost");
+        status_led_refresh();
+        break;
+
+    case chip::DeviceLayer::DeviceEventType::kServerReady:
+        status_led_refresh();
+        break;
 
     case chip::DeviceLayer::DeviceEventType::kFabricWillBeRemoved:
         ESP_LOGI(TAG, "Fabric will be removed");
@@ -119,6 +134,13 @@ static esp_err_t app_identification_cb(identification::callback_type_t type, uin
                                        uint8_t effect_variant, void *priv_data)
 {
     ESP_LOGI(TAG, "Identification callback: type: %u, effect: %u, variant: %u", type, effect_id, effect_variant);
+    if (type == identification::START) {
+        status_led_identify(true);
+    } else if (type == identification::STOP) {
+        status_led_identify(false);
+    } else {
+        status_led_identify_effect();
+    }
     return ESP_OK;
 }
 
@@ -147,6 +169,7 @@ extern "C" void app_main()
     nvs_flash_init();
 
     /* Initialize driver */
+    status_led_init();
     app_driver_handle_t light_handle = app_driver_light_init();
     app_driver_handle_t button_handle = app_driver_button_init();
     app_reset_button_register(button_handle);
@@ -158,19 +181,24 @@ extern "C" void app_main()
     node_t *node = node::create(&node_config, app_attribute_update_cb, app_identification_cb);
     ABORT_APP_ON_FAILURE(node != nullptr, ESP_LOGE(TAG, "Failed to create Matter node"));
 
-    extended_color_light::config_t light_config;
+    /* ModuNode CCT szalag (D16): Color Temperature Light, 3000–6000 K, áramszünet után KI */
+    color_temperature_light::config_t light_config;
     light_config.on_off.on_off = DEFAULT_POWER;
-    light_config.on_off_lighting.start_up_on_off = nullptr;
+    light_config.on_off_lighting.start_up_on_off = (uint8_t)OnOff::StartUpOnOffEnum::kOff;
     light_config.level_control.current_level = DEFAULT_BRIGHTNESS;
-    light_config.level_control.on_level = DEFAULT_BRIGHTNESS;
-    light_config.level_control_lighting.start_up_current_level = DEFAULT_BRIGHTNESS;
+    light_config.level_control.on_level = nullptr;
+    light_config.level_control_lighting.start_up_current_level = nullptr;   // a legutóbbi fényerő marad
     light_config.color_control.color_mode = (uint8_t)ColorControl::ColorMode::kColorTemperature;
     light_config.color_control.enhanced_color_mode = (uint8_t)ColorControl::ColorMode::kColorTemperature;
-    light_config.color_control_color_temperature.start_up_color_temperature_mireds = nullptr;
+    light_config.color_control_color_temperature.color_temperature_mireds = CCT_MIREDS_NEUTRAL;
+    light_config.color_control_color_temperature.color_temp_physical_min_mireds = CCT_MIREDS_COLD;
+    light_config.color_control_color_temperature.color_temp_physical_max_mireds = CCT_MIREDS_WARM;
+    light_config.color_control_color_temperature.couple_color_temp_to_level_min_mireds = CCT_MIREDS_COLD;
+    light_config.color_control_color_temperature.start_up_color_temperature_mireds = nullptr;  // a legutóbbi marad
 
     // endpoint handles can be used to add/modify clusters.
-    endpoint_t *endpoint = extended_color_light::create(node, &light_config, ENDPOINT_FLAG_NONE, light_handle);
-    ABORT_APP_ON_FAILURE(endpoint != nullptr, ESP_LOGE(TAG, "Failed to create extended color light endpoint"));
+    endpoint_t *endpoint = color_temperature_light::create(node, &light_config, ENDPOINT_FLAG_NONE, light_handle);
+    ABORT_APP_ON_FAILURE(endpoint != nullptr, ESP_LOGE(TAG, "Failed to create color temperature light endpoint"));
 
     light_endpoint_id = endpoint::get_id(endpoint);
     ESP_LOGI(TAG, "Light created with endpoint_id %d", light_endpoint_id);
@@ -179,10 +207,6 @@ extern "C" void app_main()
     attribute_t *current_level_attribute = attribute::get(light_endpoint_id, LevelControl::Id, LevelControl::Attributes::CurrentLevel::Id);
     attribute::set_deferred_persistence(current_level_attribute);
 
-    attribute_t *current_x_attribute = attribute::get(light_endpoint_id, ColorControl::Id, ColorControl::Attributes::CurrentX::Id);
-    attribute::set_deferred_persistence(current_x_attribute);
-    attribute_t *current_y_attribute = attribute::get(light_endpoint_id, ColorControl::Id, ColorControl::Attributes::CurrentY::Id);
-    attribute::set_deferred_persistence(current_y_attribute);
     attribute_t *color_temp_attribute = attribute::get(light_endpoint_id, ColorControl::Id, ColorControl::Attributes::ColorTemperatureMireds::Id);
     attribute::set_deferred_persistence(color_temp_attribute);
 
