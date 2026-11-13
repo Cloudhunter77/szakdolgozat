@@ -22,6 +22,7 @@ Sablon:
 - Lezárva: #9 NYÁK: rajzok ✅, szabályok + elrendezés mind a négy lapon ✅ (D86, D87 – vezérlő: U4 a jobb élen, buckok a TI-ajánlás szerint); **huzalozás (Balázs): a LED-modul kész (10-27, kézi – D67)**, **a vezérlő (D102) és a relé (D103) kész (11-06)**, **a bemeneti (D104) is kész (11-06)**; rendelés 11-05 helyett, amint mind a négy átnézve (D97) – Mind a négy NYÁK kész és megrendelve (D102–D106)
 - Lezárva: #18 **Commit:** a 11-06 óta nem commitolt hardvermunka (mind a négy NYÁK, BOM-ok, gen-szkriptek, D105–D114, ATTEKINTES/SAMPLE-KERESEK) – A hardvermunka commitolva: 58d9739 (NYÁK-ok, BOM, gen-szkriptek) + 4e5fa9b (kontextus D105–D115)
 - Lezárva: #19 **matter-c6 firmware:** a 10-11 óta nem commitolt módosítások (app_driver.cpp, app_main.cpp, app_priv.h, új status_led.cpp/.h) – commit vagy eldobás – Commitolva: 0005079 – CCT-szalag (D16) + WS2812 állapotjelző; hardveren még nem tesztelve, tag nincs
+- Lezárva: #25 LaTeX-környezet: a kari sablon a dolgozat/-ba, TeX Live telepítése, első PDF build – LaTeX-környezet kész: BME VIK sablon a dolgozat/-ban, TeX Live telepítve, címlap kitöltve, fejezetváz (01–07), make → szakdolgozat.pdf (99a0898); MI-napló: dolgozat/MI-HASZNALAT.md (D116)
 
 ## 2026-10-22 → 10-28 – Beszerzés, layout, a LED-modul huzalozásának átnézése, konzulensi visszajelzés, konzultáció-előkészítés
 - Csináltuk:

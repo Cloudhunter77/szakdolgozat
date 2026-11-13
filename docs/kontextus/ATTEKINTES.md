@@ -159,7 +159,7 @@ SCT-013-030 (v2) és az ULN2803A.
 - [ ] **Szakdolgozat megírása** (LaTeX, dolgozat/ – D115; beadás 2026-12-11 12:00, nyomtatott + Diplomaterv Portál) (due 2026-12-11) <!-- #23 -->
   - [ ] Design Reference + BOM bekerüljön-e a repóba <!-- #16 -->
   - [ ] Beadható specifikáció (docx) frissítése; névcsere (D26) a repóban (CLAUDE.md, README) és a dokumentumokban <!-- #14 -->
-  - [ ] LaTeX-környezet: a kari sablon a dolgozat/-ba, TeX Live telepítése, első PDF build <!-- #25 -->
+  - [x] LaTeX-környezet: a kari sablon a dolgozat/-ba, TeX Live telepítése, első PDF build <!-- #25 -->
   - [ ] Vázlat: fejezetlista + a konzulenssel egyeztetni <!-- #26 -->
   - [ ] Fejezet: hardvertervezés (vezérlő, modulmag, LED-, relé-, bemeneti modul; táp, izolált CAN, NYÁK) – most, amíg friss <!-- #27 -->
   - [ ] Fejezet: háttér és technológiák (Matter, Thread, CAN, ESP32-C6, STM32, kapcsolódó rendszerek) <!-- #28 -->
