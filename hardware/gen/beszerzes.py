@@ -22,6 +22,39 @@ USD_HUF = 360            # becslés – rendelés előtt a JLC/LCSC pénztáráb
 HESTORE_INGYENES = 25000  # Ft bruttó felett ingyenes a GLS CsomagPont
 HESTORE_SZALLITAS = 1257  # Ft bruttó alatta
 
+# 2026-11-09 (D107): az árak a JLC alkatrészkeresőjéből jönnek – ez a JLC beültetési raktára, nem az LCSC kínálata. A kosár
+# LCSC-be töltésekor 11 kód nem létezett, 14 pedig 0 készleten volt (utánrendelés → az egész csomag várna). Ezek helyett
+# azonos értékű / tokú / tűrésű, az LCSC-n készleten lévő típus (UNI-ROYAL 0603WAF…, FH, Samsung, Worldsemi):
+LCSC_CSERE = {
+    'C177652': ('C22775', '0603WAF1000T5E'), 'C177608': ('C25803', '0603WAF1003T5E'), 'C177661': ('C22859', '0603WAF100JT5E'),
+    'C22356561': ('C22865', '0603WAF1242T5E'), 'C5140933': ('C17437', '0805W8F1200T5E'), 'C177649': ('C21190', '0603WAF1001T5E'),
+    'C22356472': ('C22908', '0603WAF2491T5E'), 'C3152145': ('C23185', '0603WAF499JT5E'), 'C177609': ('C23162', '0603WAF4701T5E'),
+    'C177641': ('C23186', '0603WAF5101T5E'), 'C5140721': ('C23206', '0603WAF5602T5E'),
+    'C482468': ('C1642', '0603CG120J500NT'), 'C328337': ('C22807', '0603WAF1503T5E'), 'C100784': ('C22842', '0603WAF1541T5E'),
+    'C146681': ('C116352', 'CL21B105KAFNNNE'), 'C103415': ('C4190', '0603WAF2201T5E'), 'C3016249': ('C8218', '0603WAF2000T5E'),
+    'C103416': ('C31850', '0603WAF2202T5E'), 'C465158': ('C91701', '0603CG220J500NT'), 'C168293': ('C22912', '0603WAF2372T5E'),
+    'C328355': ('C23138', '0603WAF3300T5E'), 'C103658': ('C23178', '0603WAF4703T5E'), 'C168328': ('C23065', '0603WAF4990T5E'),
+    'C170667': ('C23238', '0603WAF7150T5E'), 'C2874885': ('C114586', 'WS2812B-B/W'),
+    # 2026-11-10: a C1713 (CL21A106KOQNNNE, 16 V) a rendelés előtt 0 készletre fogyott → ugyanaz a sorozat 25 V-on
+    'C1713': ('C15850', 'CL21A106KAYNNNE'),
+    # 2026-11-11: a C103657 (RTT034702FTP, 47k) az újrarendeléskor 0 készleten → UNI-ROYAL
+    'C103657': ('C25819', '0603WAF4702T5E'),
+}
+# 2026-11-10: a TI-mintaprogram kérelmét (CS3639538) a TI megjegyzés nélkül lezárta → a TI-tételek is az LCSC-ről
+# (érték → LCSC-kód, darab, típus, USD-egységár 11-10). Az ESD2CAN24 helyett a Nexperia PESD2CAN24T-Q (SOT-23, azonos lábkiosztás), a ULN2803ADWR
+# helyett a HANSCHIP ULN2803ADWMRG (SOP-18 300 mil), az LMR36015BRNXR helyett ugyanaz kis tekercsben (BRNXT – az R-es 0 készleten);
+# 2026-11-11 (D113): helyette az FBRNXR – ugyanaz a chip, 1 MHz, állítható, RNX tok, csak FPWM ($2,94 a $5,52 helyett).
+# 2026-11-10 (Balázs): tartalék a nehezen beforrasztható (finom osztású / alul forrasztott) tokokból, máshol 5–10 % –
+# a passzívokból és a többi IC-ből már eddig is volt; ezek a végleges darabszámok (az LCSC 5-ös lépcsőit figyelembe véve)
+VESZ_FELULIR = {'C32843': 2, 'C2155674': 3, 'C3235556': 3, 'C165948': 5, 'C3031779': 5,   # W5500, TPS2595, LM66200, USB-C, 8 MHz
+                'C15850': 20}   # 10 µF 0805: az LCSC minimuma 20 db
+TI_LCSC = {
+    'TCAN1044AVDRQ1': ('C3234993', 2, 'TCAN1044AVDRQ1', 0.4355), 'UCC27524DR': ('C465729', 4, 'UCC27524DR', 0.3722),
+    'INA181A2IDBVR': ('C2058784', 5, 'INA181A2IDBVR', 0.3702), 'ESD2CAN24-Q1': ('C28933048', 5, 'PESD2CAN24T-QR (Nexperia)', 0.1028),
+    'TPD4E05U06DQAR': ('C138714', 5, 'TPD4E05U06DQAR', 0.0842), 'HDC3020DEFR': ('C7472806', 2, 'HDC3020DEFR', 2.5481),
+    'ULN2803ADWR': ('C2977078', 5, 'ULN2803ADWMRG (HANSCHIP)', 0.2002), 'LMR36015BRNXR': ('C1850339', 2, 'LMR36015FBRNXR (FPWM)', 2.9446),
+}
+
 # (érték, footprint) → forrás.  Érték None = a footprint minden értékére (csatlakozók, ahol az érték a funkció neve).
 # h = Hestore termékazonosító (prod_<h>.html); l = LCSC-keresés: {'q': kulcsszó, 'tok': tok-részlet, 'tipus': típus-részlet}
 # vagy {'R': (érték, tok)} / {'C': (érték, tok, min. V, dielektrikumok)} – ellenállásnál és kondenzátornál a BOM-ból magától;
@@ -106,7 +139,7 @@ FORRAS = {
     ('0,5A', 'Fuse_1206_3216Metric'): dict(l={'q': '0466.500NRHF', 'tipus': '0466.500'}),
     ('2A', 'Fuse_1206_3216Metric'): dict(l={'q': '0466002.NRHF', 'tipus': '0466002'}),
     ('PTC 0,2A', 'Fuse_1206_3216Metric'): dict(h='10039742', l={'q': '1206 resettable fuse 200mA', 'tok': '1206'}),
-    ('10A', 'Fuse_Littelfuse-NANO2-451_453'): dict(l={'q': '0451010.MRL', 'tipus': '0451010'},
+    ('10A', 'Fuse_Littelfuse-NANO2-451_453'): dict(l={'q': '0451010.MRL', 'tipus': '0451010'}, vesz=10,
                                                   n='D76: a szalaghoz kisebb is (0451004.MRL, 4 A)'),
     ('15A', 'Fuse_Littelfuse-NANO2-451_453'): dict(l={'q': '0451015.MRL', 'tipus': '0451015'}, n='D99: blokkbiztosíték 10 A-es csatornához'),
     ('20A', 'Fuse_Littelfuse-NANO2-451_453'): dict(l={'q': '0451020.MRL', 'tipus': '0451020'},
@@ -172,11 +205,15 @@ FORRAS = {
 EXTRA = [
     (dict(h='10039981', vesz=4, kesobb=1), 4, 'DIN-ház, 4 M: vezérlő, LED-, relé- és bemeneti modul – D73, D100'),
     (dict(l={'q': '2.54mm jumper cap'}, vesz=5), 4, 'jumper a LEZÁRÁS tüskesorokra (JP1)'),
-    (dict(h='10041545', l={'q': 'XHP-4', 'tipus': 'XHP-4'}, vesz=8, opc=1), 8, 'kábeloldal: XH-ház a buszkábelekhez (4 kábel × 2 vég)'),
-    (dict(h='10035076', l={'q': 'SXH-001T-P0.6', 'tipus': 'SXH-001T'}, vesz=40, opc=1), 32, 'kábeloldal: XH-érintkező'),
-    (dict(h='10040623', l={'q': 'PHR-3', 'tipus': 'PHR-3'}, vesz=10, opc=1), 10, 'kábeloldal: PH-ház, 3 pólusú (érzékelőkábelek)'),
-    (dict(h='10046585', l={'q': 'PHR-4', 'tipus': 'PHR-4'}, vesz=2, opc=1), 1, 'kábeloldal: PH-ház, 4 pólusú (külső I²C)'),
-    (dict(h='10038522', l={'q': 'SPH-002T-P0.5S', 'tipus': 'SPH-002T'}, vesz=40, opc=1), 34, 'kábeloldal: PH-érintkező'),
+    # kábeloldal (XH-/PH-ház, érintkező): 2026-11-11 óta a Hestore-ról, krimpelés nélkül (az AliExpress a 2026-07-01-es uniós
+    # vámmal a duplájába került): buszkábel 10 × XHP-4-CABLE-REV-300 (100.467.04 – XH 4P két végén, „azonos bekötés” = 1→1,
+    # fordított csatlakozók, 22 AWG, 30 cm); érzékelőkábel: 15 × SPH-200BK26 (100.406.22 – 20 cm, PH-érintkezővel előre krimpelt,
+    # fekete) + 10 × PHR-3 (100.406.23) + 2 × PHR-4 (100.465.85) – 3 db 3P (bemenetek) + 1 db 4P (I²C) az első teszthez
+    # 2026-11-10 (Balázs): a LED-blokkbiztosítékokból (F202–F204, NANO² 451) több érték, a szalag ≤ a biztosíték 75 %-a (D99);
+    # az LCSC 5-ösével adja → 10 db / érték (a 10 A-es a F202–F204 sorában)
+    (dict(l={'q': '0451004.MRL', 'tipus': '0451004'}, vesz=10), 10, 'tartalék blokkbiztosíték 4 A (F202–F204 helyére)'),
+    (dict(l={'q': '0451008.MRL', 'tipus': '0451008'}, vesz=10), 10, 'tartalék blokkbiztosíték 8 A (F202–F204 helyére)'),
+    (dict(l={'q': '0451015.MRL', 'tipus': '0451015'}, vesz=10), 10, 'tartalék blokkbiztosíték 15 A (F202–F204 helyére)'),
 ]
 
 
@@ -230,7 +267,7 @@ def main():
     bom = {}
     for lap in LAPOK:
         for r in csv.DictReader(open(os.path.join(H, 'bom', f'{lap}.csv'), encoding='utf-8')):
-            fp = r['Footprint'].split(':')[-1]
+            fp = r['Footprint'].split(':')[-1].replace('_Flipped', '')  # a tükrözött sorkapocs (D106) ugyanaz az alkatrész
             if fp.startswith(('TestPoint', 'SolderJumper')):
                 continue
             k = (r['Érték'], fp)
@@ -311,6 +348,24 @@ def main():
             sor['Megjegyzés'] = (f'NINCS RAKTÁRON ({best["keszlet"]}); ' + sor['Megjegyzés']).rstrip('; ')
         ki.append(sor)
 
+    for r in ki:                                   # LCSC-n nem kapható / 0 készlet → helyettes (LCSC_CSERE)
+        if r['Forrás'] == 'LCSC' and r['Kód'] in LCSC_CSERE:
+            uj, mpn = LCSC_CSERE[r['Kód']]
+            r['Megjegyzés'] = (f"LCSC-helyettes {mpn} (a JLC-kód {r['Kód']} az LCSC-n nem rendelhető); " + r['Megjegyzés']).rstrip('; ')
+            r['Kód'], r['Link'] = uj, f'https://www.lcsc.com/product-detail/{uj}.html'
+    for r in ki:                                   # TI-tételek az LCSC-ről (TI_LCSC)
+        ert = r['Mire'].split(' ×')[0]
+        if r['Forrás'] == 'TI-rendelés' and ert in TI_LCSC:
+            kod, db, tipus, usd = TI_LCSC[ert]
+            ar = usd * USD_HUF * AFA
+            r.update(Forrás='LCSC', Kód=kod, Termék=tipus, Vesz=db, Egységár=f'{ar:.1f}', Összesen=f'{ar * db:.0f}',
+                     Készlet='LCSC 11-10: készleten', Link=f'https://www.lcsc.com/product-detail/{kod}.html',
+                     Megjegyzés=('a TI-minta helyett (CS3639538 lezárva); ' + r['Megjegyzés']).rstrip('; '))
+    for r in ki:                                   # tartalék a nehezen forrasztható tokokból (VESZ_FELULIR)
+        if r['Forrás'] == 'LCSC' and r['Kód'] in VESZ_FELULIR:
+            r['Vesz'] = VESZ_FELULIR[r['Kód']]
+            if r['Egységár']:
+                r['Összesen'] = f"{float(r['Egységár']) * r['Vesz']:.0f}"
     rend = {'LCSC': 0, 'Hestore': 1, 'TI-rendelés': 2, 'kézben': 3, 'később': 4}
     ki.sort(key=lambda r: (rend[r['Forrás']], 'opcionális' in r['Megjegyzés'], r['Mire']))
     with open(os.path.join(H, 'bom', 'beszerzes.csv'), 'w', encoding='utf-8', newline='') as o:
