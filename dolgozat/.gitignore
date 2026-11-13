@@ -1,0 +1,22 @@
+# LaTeX build-kimenet (D115: a forrás kerül fel, a PDF nem)
+*.aux
+*.bbl
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.thm
+*.toc
+*.xdv
+*.pdf
+!figures/**/*.pdf
+build/
+pdf/
+
+# az eredeti sablon-csomag (kicsomagolva van)
+DiplomatervSablon_LaTeX_*.zip

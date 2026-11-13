@@ -21,7 +21,14 @@ docs/                    tervek, jegyzetek, szakdolgozat anyagok
 firmware/esphome-demo/   ESPHome vezérlő demó (C6) – saját CLAUDE.md
 firmware/matter-c6/      ESP-Matter, Thread (C6) – saját CLAUDE.md
 CHECKPOINTS.md           checkpoint napló
+dolgozat/                a szakdolgozat (BME VIK LaTeX-sablon, XeLaTeX – D115); beadás 2026-12-11 12:00
 ```
+
+## MI-használat naplója (D116)
+A beadott dolgozatban kötelező nyilatkozni a generatív MI használatáról. Ha egy munkamenet érdemben dolgozik
+(kód, hardver, a dolgozat szövege vagy vázlata, ötletek), a végén egy sort ír a `dolgozat/MI-HASZNALAT.md`
+naplójába (dátum, kategória, érintett rész, a prompt lényege, becsült arány). A dolgozat szövegén végzett
+munkát (vázlat, szövegblokk, átfogalmazás, LaTeX) is ide kell írni.
 Ha egy `firmware/*` alprojektben dolgozol, előbb olvasd el annak a `CLAUDE.md`-jét.
 
 ## Git munkamenet

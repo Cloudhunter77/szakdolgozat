@@ -1,0 +1,24 @@
+%----------------------------------------------------------------------------
+\chapter{Hardvertervezés}\label{ch:hardver}
+%----------------------------------------------------------------------------
+% #27 – MOST ÉRDEMES ÍRNI, amíg friss. Források: MODULMAG-SPEC.md, VEZERLO-SPEC.md, NYAK-ELOKESZITES.md,
+% hardware/out/*.pdf (kapcsolási rajzok), docs/komponenslista.md, docs/konzultacio/
+
+\section{Vezérlő}
+% Táp (LMR36015, LMR33630, LM66200, TPS2595 eFuse), ESP32-C6, W5500, TCAN1044AV, USB-C, polaritásvédelem.
+
+\section{Modulmag}
+% A minden modulon közös rész: STM32L433, AP2112K LDO, izolált CAN (CA-IS3052G), HW-ID, mérések.
+
+\section{LED-modul}
+% 6 csatorna low-side, UCC27524 + NCE6080K, árammérés INA181 + COMP2/DAC hardveres lekapcsolás,
+% biztosítékok (D99), hőmérés.
+
+\section{Relémodul}
+% 4 × RTD14024 + ULN2803A, 230 V-os szigetelési távolságok, marás.
+
+\section{Általános bemeneti modul}
+% 7 bemenet, védőáramkörök, két érzékelő-tápcsoport, HDC3020.
+
+\section{NYÁK-tervezés}
+% 4 réteg, JLC-szabályok, nagyáramú utak (D82, D91), ház (Gainta D4MG), gyártás és beszerzés.
