@@ -1,14 +1,29 @@
 %----------------------------------------------------------------------------
 \chapter{\bevezetes}\label{ch:bevezetes}
 %----------------------------------------------------------------------------
-% VÁZLAT (#26) – a konzulenssel egyeztetendő
+Motiváció:
+Mindig keresem a megoldásokat hétköznapi vagy kevésbé hétköznapi problémákra, pontosan emiatt választottam a mérnöki pályát. Ha valamire megoldás kell, akkor mérnök megtervezi és megvalósítja...
+Tóth Ervin Tanár Úr Gólyatáborban elhangzott szavaira emlékezve a mérnök terméke nem nyomtatott áramkör, programkód egy híd vagy épület. "A mérnök egy álmot árul." Egy álmot, hogy könnyebb legyen az életünk.
+A szakdolgozatomban pontosan ezen tanítás érvényesül: volt egy problémám, ami miatt elkezdtem arról álmodni, hogy egyszerűbb lehetne az életem, ha megoldást találnék rá.
 
-\section{Motiváció}
-% Miért kell moduláris okosotthon-csomópont? A kész eszközök korlátai (egy funkció / doboz,
-% gyártóhoz kötött ökoszisztéma), a DIN-sínes, elosztódobozba szerelhető, bővíthető megoldás előnye.
+A probléma:
+Egységes vezérlés.
+Ha otthon vagyok, szeretném, ha a telefonom segítségével tudnék zénét be- és kapcsolni, világítást vezérelni, a szoba hőmérsékletét szabályozni, leolvasni a víz-, gáz-, villanyóra állását stb.
+Erre létezik piaci megoldás, viszont mivel az okosotthon technológia még gyerekcipőben jár, ezért a legtöbb gyártó leginkább a saját eszközeit támogatja. Ez ahhoz vezet, hogy különböző feladatokhoz más-más applikávióra van szükség, ám így is előfordul, hogy egész egyszerűen nincs megoldás a felmerülő problémára a piacon.
+A Zigbee és a Matter feltörekvő technológiák (ezekről bővebben később), amik lehetővé teszik a különböző gyártótól származó eszközök eggyüttműködését, ám tapasztalataim szerint ebben is vannak hiányosságok.
 
-\section{Célkitűzés}
-% A feladatkiírás pontjai (Diplomaterv Portál adatlap) – ide szó szerint vagy pontokba szedve.
+Az ötlet:
+Saját eszközöket tervezek, ahol szükségem van rá.
+Viszont: ez azt jeleni, hogy minden egyes felhasználs külön terevezést igényel, nyák készítést, beültetést és programozást.
 
-\section{A dolgozat felépítése}
-% Fejezetenként egy-két mondat.
+A tervezés menete:
+Ekkor eszembe jutott, amit Rendszermodellezés tárgyon tanultam.
+Elkezdtem lebontani a feladatot, modelleket készítettem belőle, átgondoltam, hogy milyen megoldás lenne a legjobb.
+Itt pedig rögtön szembejön a mérnöki szemlélet azon része, hogy mégis mit jelent a "legjobb"? Legtöbb funkicóval rendelkezik? Sok diagnosztikai adatot lehet kiolvasni belőle? Egyszerűbb megépíteni? Legtöbb eszközzel kompatibilis?
+
+Elkezdtem összegyűjteni, hogy mit szeretnék, mire legyen képes az elkészült produktum. Elkezdtem a legfelső, leginkább absztrakt szinten, pl. legyen olcsó, egyszerű használni, legyen minősági az elkészült termék, stb.
+Ezekről a követelményekről a rendszerterv részben írok bővebben.
+
+
+\cite{KissPhD}
+\cite{Schreier00}

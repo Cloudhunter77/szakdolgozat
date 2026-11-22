@@ -14,6 +14,20 @@ Sablon:
 
 ---
 
+## 2026-11-22 – Dolgozat: írásmód, követelménygyűjtés, követelményfa
+- Csináltuk: D118 (a szöveget Balázs írja, Claude csak kérésre; a D117 félreértés volt); a fejezetek alpontjai törölve,
+  csak a 7 fejezetcím maradt; LaTeX-szintaxis és fordítás (`make watch`, CLion + TeXiFy; a CLion lassúsága: az egész
+  `~/dev` volt megnyitva).
+- Eredmény: `docs/kovetelmenyek-gyujtes.md` – Balázs követelményei D-számokkal, (B) = saját kérés; `docs/kovetelmeny-fa.md` –
+  a követelményfa: felső szint A, B, C (C1–C3), E (E1–E4, az E és H összevonva), F, G, I; a 2. kör (1–14) besorolva.
+- Nyitott: a fa 3. köre (15–32: LED-, relé-, bemeneti modul) – a javaslatok a chatben voltak, Balázs még nem válaszolt;
+  utána táp/busz, mechanika, projekt. `docs/konzultacio/2026-11-15-fejezetlista.md`: Claude vázlata, megtartás vagy törlés nyitott.
+
+## 2026-11-22 – 2. fejezet (háttér): kutatás és forrásgyűjtés (#28)
+- Csináltuk: kérdés–válasz kutatás forrásokkal az okosotthon történetéről (Drebbel ~1620, Johnson 1883, Butz 1885, Chronotherm 1935, ECHO IV 1966, X10 1975, NAHB 1984, KNX, Z-Wave, Zigbee 2004, Nest 2011, Matter 2022), ötletlisták a Matter, a Thread és az IEEE 802.15.4 tárgyalásához.
+- Eredmény: `docs/kutatas/hatter-jegyzetek.md` (idővonal, források, érdekességek, nyitott pontok); Balázs megírta a `02-hatter.tex` elejét (okos-definíció → termosztát → X10 → KNX/Z-Wave/Zigbee → Matter, adatmodell).
+- Nyitott: a `02-hatter.tex` két szakmai javítása (NTC-termisztor, „elektromos termosztát”) a szerkesztő mentése miatt elveszett; „▎” karakterek; Z-Wave „első” pontatlan; a BLE nem üzemi Matter-közeg; linkek → `\cite` + bib; a ScienceDirect-cikk adatai hiányoznak. Következő: Thread-alfejezet (802.15.4 → 6LoWPAN → mesh → border router).
+
 ## 2026-11-13 – Lezárt feladatok
 - Lezárva: #1 **NYÁK-ok (11-03):** ✅ **LED-modul huzalozva és átnézve** (D98, D99: F201 20 A, FET-hűtés In2 + B.Cu, C203 low-ESR, réz drót a nagyáramú – Mind a négy NYÁK huzalozva, átnézve és megrendelve (D106, JLC W2026111100140737)
 - Lezárva: #4 **Sample-kérések:** TI-kérelem elküldve (11 típus, `SAMPLE-KERESEK.md`); ha a TI elutasít: LMR36015 és W5500 megvenni – Elavult: a beszerzés a #17-ben (TI-jegy CS3690852, LMR36015F az LCSC-kosárban – D113)

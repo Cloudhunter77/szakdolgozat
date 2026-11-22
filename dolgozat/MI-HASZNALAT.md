@@ -27,4 +27,8 @@ javaslatok) · `vazlat` (szövegstruktúra, vázlatpontok) · `szoveg` (szövegb
 
 | Dátum | Kategória | Eszköz | Érintett rész | A prompt lényege | Arány (becslés) |
 |---|---|---|---|---|---|
+| 2026-11-22 | irodalom, vazlat | Claude Code | 2. fejezet (Háttér) – az okosotthon története | Forrásgyűjtés az okosotthon történetéhez (termosztát 1620/1883, X10, KNX, Zigbee, Nest, Matter), ötletlisták a Matter, a Thread és az IEEE 802.15.4 tárgyalásához (`docs/kutatas/hatter-jegyzetek.md`), egy mondat fordítása, Balázs kérésére vázlatbekezdések a fejezet folytatásához (a chatben, Balázs átírta), két szakmai javítás a `02-hatter.tex`-ben | jegyzet: 100 % MI; vázlat: ~100 % MI, a végleges szöveg Balázsé |
+| 2026-11-22 | egyeb: anyaggyűjtés | Claude Code | 1. fejezet (Motiváció / követelmények) | Balázs által korábban megfogalmazott követelmények összegyűjtése a döntésnaplóból és a chat-jegyzetekből, forrásmegjelöléssel (`docs/kovetelmenyek-gyujtes.md`); a szöveget Balázs írja | lista: 100 % MI, szöveg: 0 % |
+| 2026-11-15 | szoveg | Claude Code | 1. fejezet (Bevezetés), első mondat | Balázs kérésére egy nyitómondat a bevezetésbe (a LaTeX-szintaxis kipróbálásához is); Balázs a saját szövegére cserélte, nem maradt a dolgozatban | 0 % (törölve) |
+| 2026-11-15 | vazlat | Claude Code | teljes dolgozat (fejezetlista) | Fejezetlista oldalbecsléssel és kérdésekkel a konzulensnek, a projekt specifikációiból és döntésnaplójából (`docs/konzultacio/2026-11-15-fejezetlista.md`); Balázs átnézi | vázlat: ~90 % MI |
 | 2026-11-13 | egyeb: projektszervezés | Claude Code | – | Ütemterv és feladatbontás a dolgozathoz és a firmware-hez; a LaTeX-sablon előkészítése | – |

@@ -2,7 +2,7 @@
 
 > Ezt a fájlt a gyökér `CLAUDE.md` minden munkamenet elején betölti. Legyen **tömör és naprakész** (kb. 150 sor
 > alatt): ha valami változik, itt is frissüljön; a részletek a specifikációkban, a `DONTESEK.md`-ben és a
-> `beszelgetesek/`-ben. Utolsó frissítés: 2026-11-02.
+> `beszelgetesek/`-ben. Utolsó frissítés: 2026-11-22.
 
 ## Cél
 Szakdolgozat: **Moduláris okosotthon platform** (korábbi munkanév: ModuNode, D26). Egy **node** = ESP32-C6
@@ -28,6 +28,7 @@ endpointok. ESPHome csak gyors demókhoz. Audió nincs a rendszerben (D29). **12
 - 📦 `SAMPLE-KERESEK.md` – TI kérés + rendelés leadva (10-19)
 - 📋 `NYAK-ELOKESZITES.md` – ami a rajz/layout előtt még nyitott
 - ⏰ **NYÁK-rendelés: 2026-11-05** (D97; vezérlő + LED- + relé- + bemeneti modul) – ütemterv: `UTEMTERV.md`
+- ✍️ **Dolgozat (#23, D115–D118):** a szöveget Balázs írja (D118); a bevezetés elkezdve; követelmények: `docs/kovetelmenyek-gyujtes.md`, a fa: `docs/kovetelmeny-fa.md` (a 3. kör, a modulok, nyitott)
 - 📄 A régi Design Reference és BOM a Windows-os `Documents\szakdolgozat` mappában van (nincs a repóban); a beadható
   2 oldalas docx-specifikáció **elavult** (még I²C/I²S busz, MCU nélküli modulok, audió).
 
@@ -157,6 +158,7 @@ SCT-013-030 (v2) és az ULN2803A.
   - [ ] LED-modul: réz drót a nagyáramú sávokra (D99)
 - [ ] **3D-nyomtatott doboz** (OpenSCAD) – a vezérlő, a LED- és a relémodul rögzítése még döntésre vár (D105; a bemenetin 4 × M3 furat) <!-- #22 -->
 - [ ] **Szakdolgozat megírása** (LaTeX, dolgozat/ – D115; beadás 2026-12-11 12:00, nyomtatott + Diplomaterv Portál) (due 2026-12-11) <!-- #23 -->
+  - [x] Fejezetlista a konzulensnek (#26): docs/konzultacio/2026-11-15-fejezetlista.md
   - [ ] Design Reference + BOM bekerüljön-e a repóba <!-- #16 -->
   - [ ] Beadható specifikáció (docx) frissítése; névcsere (D26) a repóban (CLAUDE.md, README) és a dokumentumokban <!-- #14 -->
   - [x] LaTeX-környezet: a kari sablon a dolgozat/-ba, TeX Live telepítése, első PDF build <!-- #25 -->
@@ -190,6 +192,7 @@ SCT-013-030 (v2) és az ULN2803A.
 - `NYAK-ELOKESZITES.md` – rajz/layout előtti teendők, mechanika, 4 réteg
 - `UTEMTERV.md` – napra bontott ütemterv a NYÁK-rendelésig (10-14 → 11-05), pipálható
 - `V2-OTLETEK.md` – a v1-ből kihagyott ötletek
+- `../kutatas/hatter-jegyzetek.md` – a 2. fejezet (háttér) kutatási jegyzetei forrásokkal (történet, Matter, Thread, 802.15.4)
 - `NAPLO.md` – a helyi Claude Code munkanaplója · `../konzultacio/` – a konzulensnek szóló válaszok, jegyzetek
 - `beszelgetesek/` – a claude.ai chatek jegyzetei (csak ha a téma előkerül); legutóbbiak: `2026-10-14-alkatreszkeszlet-p78e05.md`,
   `2026-10-14-vezerlo-spec.md`, `2026-10-21-alkatreszkeszlet-2.md` (benne „D74” = a mi D78-unk)
