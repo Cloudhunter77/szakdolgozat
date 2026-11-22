@@ -14,6 +14,14 @@ Sablon:
 
 ---
 
+## 2026-11-22 – Követelményfa: a C és az E ág, az ábra (#29)
+- Csináltuk: grilling-körökben a fa C és E ágának átrendezése (D119): C = „Könnyen üzembe helyezhető és bővíthető”
+  (C1 Modulra bontás, C2 Automatikus csatlakozás, C3 Egy helyről karbantartható); E1–E4 (kiesés-tűrés + EMC, azonnali
+  reakció, minőségi kimenet, hibafelismerés/öndiagnosztika); a #13 fő helye az F; a 2. kör táblázata átsorolva.
+- Eredmény: `docs/kovetelmeny-fa.md`, `dolgozat/figures/kovetelmenyfa.drawio` – az ábrán a gyerekdobozok a szülő alatt,
+  egymás alatt (így a 7 ág egy oldalon elfér); draw.io-ban még nincs megnézve.
+- Nyitott: az F ág (tűz- és érintésvédelem: D30, D62, D76–D78, #13), utána G, A, B, I; az ábra exportja a LaTeX-be.
+
 ## 2026-11-22 – Dolgozat: írásmód, követelménygyűjtés, követelményfa
 - Csináltuk: D118 (a szöveget Balázs írja, Claude csak kérésre; a D117 félreértés volt); a fejezetek alpontjai törölve,
   csak a 7 fejezetcím maradt; LaTeX-szintaxis és fordítás (`make watch`, CLion + TeXiFy; a CLion lassúsága: az egész

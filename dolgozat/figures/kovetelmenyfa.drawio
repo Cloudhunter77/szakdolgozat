@@ -1,0 +1,97 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="kovetelmenyfa" name="Követelményfa">
+    <mxGraphModel dx="1400" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="451" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="R0" value="Moduláris okosotthon platform" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=12;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="490" y="20" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="A" value="&lt;b&gt;A&lt;/b&gt; – Olcsó" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="130" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="B" value="&lt;b&gt;B&lt;/b&gt; – Kompatibilis,&lt;br&gt;gyártófüggetlen" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="185" y="130" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="C" value="&lt;b&gt;C&lt;/b&gt; – Könnyen&lt;br&gt;üzembe helyezhető&lt;br&gt;és bővíthető" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="130" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="C1" value="&lt;b&gt;C1&lt;/b&gt; – Modulra bontás" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="205" width="135" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="C2" value="&lt;b&gt;C2&lt;/b&gt; – Automatikus&lt;br&gt;csatlakozás" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="259" width="135" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="C3" value="&lt;b&gt;C3&lt;/b&gt; – Egy helyről&lt;br&gt;karbantartható" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="313" width="135" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="E" value="&lt;b&gt;E&lt;/b&gt; – Megbízható,&lt;br&gt;jó minőségű" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="515" y="130" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="E1" value="&lt;b&gt;E1&lt;/b&gt; – Egy rész kiesése nem&lt;br&gt;állítja le a többit" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="545" y="205" width="135" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="E2" value="&lt;b&gt;E2&lt;/b&gt; – Azonnali reakció" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="545" y="259" width="135" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="E3" value="&lt;b&gt;E3&lt;/b&gt; – Jó minőségű kimenet" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="545" y="313" width="135" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="E4" value="&lt;b&gt;E4&lt;/b&gt; – Hibafelismerés,&lt;br&gt;öndiagnosztika" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="545" y="367" width="135" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="F" value="&lt;b&gt;F&lt;/b&gt; – Biztonságos" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="680" y="130" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="G" value="&lt;b&gt;G&lt;/b&gt; – Beépíthető" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="845" y="130" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="I" value="&lt;b&gt;I&lt;/b&gt; – Megvalósítható&lt;br&gt;a határidőig" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="130" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="eA" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="A">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eB" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="B">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="C">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eC1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.1;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C" target="C1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eC2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.1;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C" target="C2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eC3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.1;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C" target="C3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="E">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eE1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.1;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E" target="E1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eE2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.1;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E" target="E2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eE3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.1;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E" target="E3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eE4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.1;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E" target="E4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eF" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="F">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eG" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="G">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eI" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="I">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

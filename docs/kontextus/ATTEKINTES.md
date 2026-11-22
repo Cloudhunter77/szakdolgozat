@@ -28,7 +28,7 @@ endpointok. ESPHome csak gyors demókhoz. Audió nincs a rendszerben (D29). **12
 - 📦 `SAMPLE-KERESEK.md` – TI kérés + rendelés leadva (10-19)
 - 📋 `NYAK-ELOKESZITES.md` – ami a rajz/layout előtt még nyitott
 - ⏰ **NYÁK-rendelés: 2026-11-05** (D97; vezérlő + LED- + relé- + bemeneti modul) – ütemterv: `UTEMTERV.md`
-- ✍️ **Dolgozat (#23, D115–D118):** a szöveget Balázs írja (D118); a bevezetés elkezdve; követelmények: `docs/kovetelmenyek-gyujtes.md`, a fa: `docs/kovetelmeny-fa.md` (a 3. kör, a modulok, nyitott)
+- ✍️ **Dolgozat (#23, D115–D118):** a szöveget Balázs írja (D118); a bevezetés elkezdve; követelmények: `docs/kovetelmenyek-gyujtes.md`, a fa: `docs/kovetelmeny-fa.md` + ábra `dolgozat/figures/kovetelmenyfa.drawio` (a C és az E ág kész – D119; következik az F, G, A, B, I és a modulok)
 - 📄 A régi Design Reference és BOM a Windows-os `Documents\szakdolgozat` mappában van (nincs a repóban); a beadható
   2 oldalas docx-specifikáció **elavult** (még I²C/I²S busz, MCU nélküli modulok, audió).
 
