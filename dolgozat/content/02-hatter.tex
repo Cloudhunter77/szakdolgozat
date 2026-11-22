@@ -1,20 +1,39 @@
 %----------------------------------------------------------------------------
 \chapter{Háttér és kapcsolódó megoldások}\label{ch:hatter}
 %----------------------------------------------------------------------------
-% #28 – források: docs/osszefoglalo-2026-10-09-matter-thread.md, docs/matter-tanulasi-terv.md,
-% beszelgetesek/, adatlapok, szabványok (hivatkozás a bib/mybib.bib-be)
+Mit értünk "okos" alatt? A köznyelvi jelentése némileg eltér a ma pl. telefonokra alkalmazott jelzőnek.
+A WikiSzótár értelmezése szerint aki okos, az: gyors felfogású, könnyen tanuló, eszes (személy), aki könnyen megért és megjegyez ismereteket, adatokat.
+https://wikiszotar.hu/ertelmezo-szotar/Okos
 
-\section{Okosotthon-rendszerek és -protokollok}
-% Zigbee, Z-Wave, Wi-Fi-s eszközök, Matter; Home Assistant szerepe.
+Ezzel szemben pl. az okostelfon esetében az "okos" (szerintem kissé balszerencsés módon) nem ezekre a tulajdonságokra utal. Sokkal inkább egy marketing kifejezés, ami először azoakt az eszközöket jellemezte, amik egy időszakban más készülékeknél fejlettebb, összetettebb funkciókkal rendelkeztek.
+Wikipédia:
+Nincs egyértelmű meghatározás arra, hogy mi az okostelefon.[1][2] Egyesek szerint okostelefon az a mobil, aminek teljes értékű operációs rendszere szabványosított interfészeket és platformot nyújt az alkalmazásfejlesztők számára.[3] Mások meghatározásában az okostelefon egyszerűen egy olyan készülék, ami olyan fejlett funkciókat tartalmaz, mint e-mail, Internet és e-könyv-olvasó, és/vagy teljes értékű billentyűzet, vagy külső USB-s billentyűzet és VGA csatlakozó. Más szavakkal, egy olyan miniatűr számítógép, ami telefonként is képes működni.
+https://hu.wikipedia.org/wiki/Okostelefon
 
-\section{Matter és Thread}
-% Adatmodell (node, endpoint, cluster), Bridge / Aggregator, commissioning; Thread, border router.
+Mit jelent ez az okos otthon témára nézve?
+Ebben a környezetben valamivel jobban meghatározható, egy publikáció ezt írja: Az okosotthon-megoldások célja, hogy egyszerűsítsék a háztartási teendőket, értékelhető információt adjanak, javítsák az energiahatékonyságot, és hosszú távon is előnyösek legyenek a felhasználóknak.
+https://www.sciencedirect.com/science/article/pii/S2542660523002676
 
-\section{CAN-busz}
-% Fizikai réteg, arbitráció, bitráta / kábelhossz, lezárás; CANopen-fogalmak (heartbeat, SDO/PDO, LSS).
+Ezen legtágabb definíció szerint az első ilyen megoldás az egyszerű termosztát. Ha belegondolunk, ez minden házban megtalálható, legyen új építésű vagy vályogház, modern hőszivattyús fűtéssel vagy egyszerű konvektorral, elektronikus hőelem vagy mechanikus bimetál érzékelővel.
+Az első említés automatikus hőmérsékelt szabályozásról 1620 körülre datálódik, ahol egy holland feltaláló egy tojás keltetőre épített automatizált hőmérséklet szabályozást.
+Ezek után az 19. század végén megjelentek az első elektronikus termosztátok, majd ezek egyre több, jobb funkcióval bővültek az évtizedek alatt, például napszakhoz igazodó funkciók az 1930-as években.
 
-\section{Mikrovezérlők}
-% ESP32-C6 (802.15.4 + Wi-Fi 6 + TWAI, nincs Ethernet-MAC), STM32L433.
 
-\section{Kapcsolódó moduláris megoldások}
-% Hasonló termékek / nyílt projektek összevetése, miben más ez a platform.
+A termosztát azonban csak egy feladatot lát el, egy helyen. Az otthon többi eszközének közös vezérlése az 1970-es években jelent meg. A skót Pico Electronics 1975-ben fejlesztette ki az X10-et, amely a meglévő villamos hálózaton küldött jelekkel kapcsolt lámpákat és készülékeket, új vezeték nélkül.
+Az "okos ház" kifejezés az amerikai "smart house"-ból érkezett, amit a 80-as években az Amerikai Lakásépítők Szövetsége (NAHB) kezdett használni. Az okos ház program keretén belül az új házakat eleve automatizálásra előkészített vezetékezéssel építették.
+
+Az 1990-es és 2000-es években sorra jelentek meg az erre seszolgáló szabványok. Európában a vezetékes KNX terjedt el. 1999-ben került piacra az első vezeték nélküli rendszer, a Z-Wave és az IEEE 802.15.4-re épülő Zigbee pár évvel később, 2004-ben. Ezek egymással nem▎ kompatibilisek, ezért egy otthonban gyakran több rendszer működött egymás mellett, mindegyik a saját▎ alkalmazásával és átjárójával.
+
+A MATTER
+Ezen töredezettség miatt 2019-ben létrejött a "Project CHIP" (Connected Home over IP), amelyet az Amazon, az Apple, a Google és a Zigbee Alliance közösen hoztak létre. A Projekt célja egy nyílt, egységes, modern követelményeknek megfelelő szabvány létrehozása volt.
+Ez vezetett a Matter 2022-es megjelenéséhez.
+A Zwave-el és Zigbee-vel ellentétben a Matter nem rádió, hanem alkalmazás rétegbeli szabvány IP fölött [insert OSI modell diagram]. Ez azt jelenti, hogy maga kommunikáció több médiumon keresztül is folyhat, pl. nagy szávsélességű felhasználásokban lehet Ethernet vagy WiFi, alacsony fogyasztású eszközöknél pedig Thread.
+
+Adatmodell
+A hierarchia: Node → Endpoint → Cluster → Attribute / Command / Event.
+[insert diagram]
+Bridge, aggregator
+
+A THREAD
+Mivel a Matter egy alkalmazás rétegbeli szabvány, az alacsony fogyasztású eszközök esetén pedig a WiFi nem hatékony, ezért kellett egy átviteli rétegbeli szabvány, amire a Matter épülhet. A Threadet a Google a Nest eszközeihez fejlesztette és sokáig zárt ajtók mögött tartotta a szabványt, majd 2016-ban Nest OpenThread néven nyílt forrásúvá tette a megvalósítást.
+A rádiós funkionalitást ugyanaz az IEEE 802.15.4 látja el, mint a Zigbee alatt.
