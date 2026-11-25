@@ -2,7 +2,7 @@
 
 > Ezt a fájlt a gyökér `CLAUDE.md` minden munkamenet elején betölti. Legyen **tömör és naprakész** (kb. 150 sor
 > alatt): ha valami változik, itt is frissüljön; a részletek a specifikációkban, a `DONTESEK.md`-ben és a
-> `beszelgetesek/`-ben. Utolsó frissítés: 2026-11-22.
+> `beszelgetesek/`-ben. Utolsó frissítés: 2026-11-25.
 
 ## Cél
 Szakdolgozat: **Moduláris okosotthon platform** (korábbi munkanév: ModuNode, D26). Egy **node** = ESP32-C6
@@ -28,7 +28,7 @@ endpointok. ESPHome csak gyors demókhoz. Audió nincs a rendszerben (D29). **12
 - 📦 `SAMPLE-KERESEK.md` – TI kérés + rendelés leadva (10-19)
 - 📋 `NYAK-ELOKESZITES.md` – ami a rajz/layout előtt még nyitott
 - ⏰ **NYÁK-rendelés: 2026-11-05** (D97; vezérlő + LED- + relé- + bemeneti modul) – ütemterv: `UTEMTERV.md`
-- ✍️ **Dolgozat (#23, D115–D118):** a szöveget Balázs írja (D118); a bevezetés elkezdve; követelmények: `docs/kovetelmenyek-gyujtes.md`, a fa: `docs/kovetelmeny-fa.md` + ábra `dolgozat/figures/kovetelmenyfa.drawio` (a C és az E ág kész – D119; következik az F, G, A, B, I és a modulok)
+- ✍️ **Dolgozat (#23, D115–D118):** a szöveget Balázs írja (D118); a bevezetés elkezdve; követelmények: `docs/kovetelmenyek-gyujtes.md`, a fa: `docs/kovetelmeny-fa.md` + ábra `dolgozat/figures/kovetelmenyfa.drawio` (mind a 7 ág kész, betűk A–G – D119–D123); **a 3.1 Követelmények szövege kész** (`03-rendszerterv.tex`, a B–G ág Claude-tól Balázs utasításai alapján), az ábrák: `make abrak` (draw.io flatpak), forrásuk `figures/kovetelmenyfa.py`; következik a 3.2 Architektúra és a 3.3–3.5; szöveg: funkciónév, nem típusszám
 - 📄 A régi Design Reference és BOM a Windows-os `Documents\szakdolgozat` mappában van (nincs a repóban); a beadható
   2 oldalas docx-specifikáció **elavult** (még I²C/I²S busz, MCU nélküli modulok, audió).
 
@@ -183,9 +183,10 @@ SCT-013-030 (v2) és az ULN2803A.
   - [ ] Vezérlő (C6): TWAI/CAN + Matter-híd (bridged endpointok a modulokhoz), V_BUS-kezelés <!-- #36 -->
   - [ ] CAN-bootloader (firmware-frissítés a buszon) <!-- #37 -->
   - [ ] Relé- és bemeneti modul firmware <!-- #38 -->
+  - [ ] Vezérlő (C6): flash 4 → 8 MB (N8), partíciótábla: hely a modulok firmware-képeinek (a dolgozat C3-a erre épít) <!-- #39 -->
 
 ## Hol mi van
-- `DONTESEK.md` – döntésnapló, D01–D110 (a 2026-10-14-i számozás-összefésülés a fejlécben)
+- `DONTESEK.md` – döntésnapló, D01–D125 (a 2026-10-14-i számozás-összefésülés a fejlécben)
 - `MODULMAG-SPEC.md` – a modulmag kapcsolási specifikációja (táp a buszról, STM32L433, izolált CAN, busz, HW-ID, lábkiosztás, BOM)
 - `VEZERLO-SPEC.md` – a vezérlő kapcsolási specifikációja (táp + USB, LMR33630, LM66200, TPS2595, C6, W5500, CAN, USB-C, BOM)
 - `SAMPLE-KERESEK.md` – sample-lista gyártónként + ami kézben van + amit meg kell venni

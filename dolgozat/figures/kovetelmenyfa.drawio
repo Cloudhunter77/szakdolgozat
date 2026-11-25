@@ -1,95 +1,952 @@
 <mxfile host="app.diagrams.net">
   <diagram id="kovetelmenyfa" name="Követelményfa">
-    <mxGraphModel dx="1400" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="451" math="0" shadow="0">
+    <mxGraphModel dx="1400" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1366" pageHeight="636" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="R0" value="Moduláris okosotthon platform" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=12;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="490" y="20" width="220" height="50" as="geometry" />
+        <mxCell id="R0" value="Moduláris okosotthon platform" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=18;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="527" y="20" width="300" height="56" as="geometry" />
         </mxCell>
-        <mxCell id="A" value="&lt;b&gt;A&lt;/b&gt; – Olcsó" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="20" y="130" width="150" height="50" as="geometry" />
+        <mxCell id="A" value="&lt;b&gt;A&lt;/b&gt; – Olcsó" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="20" y="130" width="175" height="73" as="geometry" />
         </mxCell>
-        <mxCell id="B" value="&lt;b&gt;B&lt;/b&gt; – Kompatibilis,&lt;br&gt;gyártófüggetlen" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="185" y="130" width="150" height="50" as="geometry" />
+        <mxCell id="eA" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="A">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="677.0" y="103.0" /><mxPoint x="107.5" y="103.0" /></Array></mxGeometry>
         </mxCell>
-        <mxCell id="C" value="&lt;b&gt;C&lt;/b&gt; – Könnyen&lt;br&gt;üzembe helyezhető&lt;br&gt;és bővíthető" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="350" y="130" width="150" height="50" as="geometry" />
+        <mxCell id="A1" value="&lt;b&gt;A1&lt;/b&gt; – Olcsó alkatrészek és beszerzés" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="46" y="228" width="160" height="88" as="geometry" />
         </mxCell>
-        <mxCell id="C1" value="&lt;b&gt;C1&lt;/b&gt; – Modulra bontás" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="380" y="205" width="135" height="44" as="geometry" />
+        <mxCell id="eA1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="A" target="A1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="272.0" /></Array></mxGeometry>
         </mxCell>
-        <mxCell id="C2" value="&lt;b&gt;C2&lt;/b&gt; – Automatikus&lt;br&gt;csatlakozás" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="380" y="259" width="135" height="44" as="geometry" />
+        <mxCell id="A2" value="&lt;b&gt;A2&lt;/b&gt; – Csak az kerül rá, ami kell" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="46" y="328" width="160" height="88" as="geometry" />
         </mxCell>
-        <mxCell id="C3" value="&lt;b&gt;C3&lt;/b&gt; – Egy helyről&lt;br&gt;karbantartható" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="380" y="313" width="135" height="44" as="geometry" />
+        <mxCell id="eA2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="A" target="A2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="372.0" /></Array></mxGeometry>
         </mxCell>
-        <mxCell id="E" value="&lt;b&gt;E&lt;/b&gt; – Megbízható,&lt;br&gt;jó minőségű" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="515" y="130" width="150" height="50" as="geometry" />
+        <mxCell id="A3" value="&lt;b&gt;A3&lt;/b&gt; – Olcsó bővíthetőség" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="46" y="428" width="160" height="88" as="geometry" />
         </mxCell>
-        <mxCell id="E1" value="&lt;b&gt;E1&lt;/b&gt; – Egy rész kiesése nem&lt;br&gt;állítja le a többit" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="545" y="205" width="135" height="44" as="geometry" />
+        <mxCell id="eA3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="A" target="A3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="472.0" /></Array></mxGeometry>
         </mxCell>
-        <mxCell id="E2" value="&lt;b&gt;E2&lt;/b&gt; – Azonnali reakció" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="545" y="259" width="135" height="44" as="geometry" />
+        <mxCell id="A4" value="&lt;b&gt;A4&lt;/b&gt; – Egyszer tervezve, sokszor felhasználva" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="46" y="528" width="160" height="88" as="geometry" />
         </mxCell>
-        <mxCell id="E3" value="&lt;b&gt;E3&lt;/b&gt; – Jó minőségű kimenet" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="545" y="313" width="135" height="44" as="geometry" />
+        <mxCell id="eA4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="A" target="A4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="572.0" /></Array></mxGeometry>
         </mxCell>
-        <mxCell id="E4" value="&lt;b&gt;E4&lt;/b&gt; – Hibafelismerés,&lt;br&gt;öndiagnosztika" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="545" y="367" width="135" height="44" as="geometry" />
+        <mxCell id="B" value="&lt;b&gt;B&lt;/b&gt; – Kompatibilis, gyártófüggetlen" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="210" y="130" width="175" height="73" as="geometry" />
         </mxCell>
-        <mxCell id="F" value="&lt;b&gt;F&lt;/b&gt; – Biztonságos" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="680" y="130" width="150" height="50" as="geometry" />
+        <mxCell id="eB" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="B">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="677.0" y="103.0" /><mxPoint x="297.5" y="103.0" /></Array></mxGeometry>
         </mxCell>
-        <mxCell id="G" value="&lt;b&gt;G&lt;/b&gt; – Beépíthető" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="845" y="130" width="150" height="50" as="geometry" />
+        <mxCell id="B1" value="&lt;b&gt;B1&lt;/b&gt; – Szabványos okosotthon-protokoll" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="236" y="228" width="160" height="88" as="geometry" />
         </mxCell>
-        <mxCell id="I" value="&lt;b&gt;I&lt;/b&gt; – Megvalósítható&lt;br&gt;a határidőig" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="1010" y="130" width="150" height="50" as="geometry" />
+        <mxCell id="eB1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="B" target="B1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="223.0" y="272.0" /></Array></mxGeometry>
         </mxCell>
-        <mxCell id="eA" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="A">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="B2" value="&lt;b&gt;B2&lt;/b&gt; – Többféle hálózat" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="236" y="328" width="160" height="88" as="geometry" />
         </mxCell>
-        <mxCell id="eB" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="B">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="eB2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="B" target="B2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="223.0" y="372.0" /></Array></mxGeometry>
         </mxCell>
-        <mxCell id="eC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="C">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="B3" value="&lt;b&gt;B3&lt;/b&gt; – Nyitott modulbusz" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="236" y="428" width="160" height="88" as="geometry" />
         </mxCell>
-        <mxCell id="eC1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.1;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C" target="C1">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="eB3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="B" target="B3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="223.0" y="472.0" /></Array></mxGeometry>
         </mxCell>
-        <mxCell id="eC2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.1;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C" target="C2">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="B4" value="&lt;b&gt;B4&lt;/b&gt; – Szabványos terhelés és érzékelők" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="236" y="528" width="160" height="88" as="geometry" />
         </mxCell>
-        <mxCell id="eC3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.1;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C" target="C3">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="eB4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="B" target="B4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="223.0" y="572.0" /></Array></mxGeometry>
         </mxCell>
-        <mxCell id="eE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="E">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="C" value="&lt;b&gt;C&lt;/b&gt; – Könnyen üzembe helyezhető és bővíthető" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="400" y="130" width="175" height="73" as="geometry" />
         </mxCell>
-        <mxCell id="eE1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.1;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E" target="E1">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="eC" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="C">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="677.0" y="103.0" /><mxPoint x="487.5" y="103.0" /></Array></mxGeometry>
         </mxCell>
-        <mxCell id="eE2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.1;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E" target="E2">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="C1" value="&lt;b&gt;C1&lt;/b&gt; – Modulra bontás" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="426" y="228" width="160" height="88" as="geometry" />
         </mxCell>
-        <mxCell id="eE3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.1;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E" target="E3">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="eC1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C" target="C1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="413.0" y="272.0" /></Array></mxGeometry>
         </mxCell>
-        <mxCell id="eE4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.1;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E" target="E4">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="C2" value="&lt;b&gt;C2&lt;/b&gt; – Automatikus csatlakozás" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="426" y="328" width="160" height="88" as="geometry" />
         </mxCell>
-        <mxCell id="eF" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="F">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="eC2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C" target="C2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="413.0" y="372.0" /></Array></mxGeometry>
         </mxCell>
-        <mxCell id="eG" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="G">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="C3" value="&lt;b&gt;C3&lt;/b&gt; – Egy helyről karbantartható" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="426" y="428" width="160" height="88" as="geometry" />
         </mxCell>
-        <mxCell id="eI" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="I">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="eC3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C" target="C3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="413.0" y="472.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D" value="&lt;b&gt;D&lt;/b&gt; – Megbízható, jó minőségű működés" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="590" y="130" width="175" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eD" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="D">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="677.0" y="103.0" /><mxPoint x="677.5" y="103.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D1" value="&lt;b&gt;D1&lt;/b&gt; – Egy rész kiesése nem állítja le a többit" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="616" y="228" width="160" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eD1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="D" target="D1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="603.0" y="272.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D2" value="&lt;b&gt;D2&lt;/b&gt; – Azonnali reakció" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="616" y="328" width="160" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eD2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="D" target="D2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="603.0" y="372.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D3" value="&lt;b&gt;D3&lt;/b&gt; – Jó minőségű kimenet" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="616" y="428" width="160" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eD3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="D" target="D3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="603.0" y="472.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D4" value="&lt;b&gt;D4&lt;/b&gt; – Hibafelismerés, öndiagnosztika" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="616" y="528" width="160" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eD4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="D" target="D4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="603.0" y="572.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E" value="&lt;b&gt;E&lt;/b&gt; – Biztonságos" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="780" y="130" width="175" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eE" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="E">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="677.0" y="103.0" /><mxPoint x="867.5" y="103.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E1" value="&lt;b&gt;E1&lt;/b&gt; – Érintésvédelem" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="806" y="228" width="160" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eE1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E" target="E1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="793.0" y="272.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E2" value="&lt;b&gt;E2&lt;/b&gt; – Tűzvédelem" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="806" y="328" width="160" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eE2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E" target="E2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="793.0" y="372.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E3" value="&lt;b&gt;E3&lt;/b&gt; – Biztonságos alapállapot" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="806" y="428" width="160" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eE3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E" target="E3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="793.0" y="472.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E4" value="&lt;b&gt;E4&lt;/b&gt; – Védelem hibás bekötés ellen" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="806" y="528" width="160" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eE4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E" target="E4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="793.0" y="572.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F" value="&lt;b&gt;F&lt;/b&gt; – Beépíthető" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="970" y="130" width="175" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eF" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="F">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="677.0" y="103.0" /><mxPoint x="1057.5" y="103.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F1" value="&lt;b&gt;F1&lt;/b&gt; – Szabványos házban, elosztószekrényben" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="996" y="228" width="160" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eF1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="F" target="F1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="983.0" y="272.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F2" value="&lt;b&gt;F2&lt;/b&gt; – Egyszerű bekötés a terepen" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="996" y="328" width="160" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eF2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="F" target="F2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="983.0" y="372.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F3" value="&lt;b&gt;F3&lt;/b&gt; – Beépítve is működik a rádió" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="996" y="428" width="160" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eF3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="F" target="F3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="983.0" y="472.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F4" value="&lt;b&gt;F4&lt;/b&gt; – Beépítve is látható az állapot" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="996" y="528" width="160" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eF4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="F" target="F4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="983.0" y="572.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G" value="&lt;b&gt;G&lt;/b&gt; – Megvalósítható a határidőig" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="130" width="175" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eG" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="R0" target="G">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="677.0" y="103.0" /><mxPoint x="1247.5" y="103.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G1" value="&lt;b&gt;G1&lt;/b&gt; – Kész, ismert alapokra épül" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="1186" y="228" width="160" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eG1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="G" target="G1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1173.0" y="272.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G2" value="&lt;b&gt;G2&lt;/b&gt; – Egyszerű v1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="1186" y="328" width="160" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eG2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="G" target="G2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1173.0" y="372.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G3" value="&lt;b&gt;G3&lt;/b&gt; – Saját kézzel gyártható és beültethető" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="1186" y="428" width="160" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eG3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="G" target="G3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1173.0" y="472.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G4" value="&lt;b&gt;G4&lt;/b&gt; – Fokozatosan bemutatható" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="1186" y="528" width="160" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eG4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0743;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="G" target="G4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1173.0" y="572.0" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="ag-A" name="A – Olcsó">
+    <mxGraphModel dx="1400" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="820" pageHeight="489" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="A" value="&lt;b&gt;A&lt;/b&gt; – Olcsó" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=18;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="320" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="A1" value="&lt;b&gt;A1&lt;/b&gt; – Olcsó alkatrészek és beszerzés" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="20" y="116" width="180" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eA1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="A" target="A1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="110.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="A1m0" value="Kézben lévő készlet (STM32L433, relék)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="213" width="154" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eA1m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="A1" target="A1m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="257.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="A1m1" value="Egy rendelés: NYÁK + alkatrészek" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="311" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eA1m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="A1" target="A1m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="346.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="A1m2" value="Stencil + saját beültetés" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="391" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eA1m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="A1" target="A1m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="417.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="A2" value="&lt;b&gt;A2&lt;/b&gt; – Csak az kerül rá, ami kell" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="220" y="116" width="180" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eA2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="A" target="A2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="310.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="A2m0" value="Ethernet opcionálisan beültetve" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="213" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eA2m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="A2" target="A2m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="248.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="A2m1" value="Csak &lt;span style=&quot;white-space:nowrap&quot;&gt;össz-áram&lt;/span&gt; mérés" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="293" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eA2m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="A2" target="A2m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="319.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="A2m2" value="Leválasztás csak a LED-modulon" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="355" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eA2m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="A2" target="A2m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="381.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="A2m3" value="Fogyasztásmérés, PoE: v2" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="417" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eA2m3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="A2" target="A2m3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="443.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="A3" value="&lt;b&gt;A3&lt;/b&gt; – Olcsó bővíthetőség" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="420" y="116" width="180" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eA3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="A" target="A3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="510.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="A3m0" value="Beültetés nélküli helyek" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="213" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eA3m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="A3" target="A3m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="239.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="A3m1" value="LoRa, bővítő csatlakozó" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="275" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eA3m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="A3" target="A3m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="301.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="A3m2" value="Mérőpontok, EMC-alkatrészek helye" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="337" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eA3m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="A3" target="A3m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="372.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="A4" value="&lt;b&gt;A4&lt;/b&gt; – Egyszer tervezve, sokszor felhasználva" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="620" y="116" width="180" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eA4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="A" target="A4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="710.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="A4m0" value="Közös modulmag" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="213" width="154" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="eA4m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="A4" target="A4m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="235.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="A4m1" value="Egy NYÁK-méret (86,5 × 68 mm)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="267" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eA4m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="A4" target="A4m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="293.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="A4m2" value="Egy ház mind a négy laphoz" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="329" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eA4m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="A4" target="A4m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="355.0" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="ag-B" name="B – Kompatibilis, gyártófüggetlen">
+    <mxGraphModel dx="1400" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="820" pageHeight="439" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="B" value="&lt;b&gt;B&lt;/b&gt; – Kompatibilis, gyártófüggetlen" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=18;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="320" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="B1" value="&lt;b&gt;B1&lt;/b&gt; – Szabványos okosotthon-protokoll" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="20" y="116" width="180" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eB1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="B" target="B1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="110.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="B1m0" value="Matter-híd (Aggregator + Bridged Node)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="213" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eB1m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="B1" target="B1m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="248.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="B1m1" value="Bármely Matter-vezérlővel" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="293" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eB1m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="B1" target="B1m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="319.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="B2" value="&lt;b&gt;B2&lt;/b&gt; – Többféle hálózat" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="220" y="116" width="180" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eB2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="B" target="B2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="310.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="B2m0" value="Thread" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="213" width="154" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="eB2m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="B2" target="B2m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="235.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="B2m1" value="&lt;span style=&quot;white-space:nowrap&quot;&gt;Wi-Fi&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="267" width="154" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="eB2m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="B2" target="B2m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="289.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="B2m2" value="Ethernet" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="321" width="154" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="eB2m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="B2" target="B2m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="343.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="B2m3" value="LoRa" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="375" width="154" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="eB2m3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="B2" target="B2m3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="397.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="B3" value="&lt;b&gt;B3&lt;/b&gt; – Nyitott modulbusz" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="420" y="116" width="180" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eB3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="B" target="B3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="510.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="B3m0" value="CAN, CANopen-fogalmakkal" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="213" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eB3m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="B3" target="B3m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="239.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="B3m1" value="Egységes regisztertábla" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="275" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eB3m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="B3" target="B3m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="301.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="B3m2" value="MCU-független protokoll" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="337" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eB3m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="B3" target="B3m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="363.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="B4" value="&lt;b&gt;B4&lt;/b&gt; – Szabványos terhelés és érzékelők" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="620" y="116" width="180" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eB4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="B" target="B4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="710.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="B4m0" value="12/24 V-os LED-szalag: RGB, CCT, egyszínű" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="213" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eB4m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="B4" target="B4m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="248.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="B4m1" value="&lt;span style=&quot;white-space:nowrap&quot;&gt;Kapcsoló-&lt;/span&gt; és analóg érzékelők" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="293" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eB4m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="B4" target="B4m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="319.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="B4m2" value="Külső I²C-érzékelő" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="355" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eB4m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="B4" target="B4m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="381.0" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="ag-C" name="C – Könnyen üzembe helyezhető és bővíthető">
+    <mxGraphModel dx="1400" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="620" pageHeight="472" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="C" value="&lt;b&gt;C&lt;/b&gt; – Könnyen üzembe helyezhető és bővíthető" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=18;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="150" y="20" width="320" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="C1" value="&lt;b&gt;C1&lt;/b&gt; – Modulra bontás" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="20" y="116" width="180" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="eC1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="C" target="C1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="310.0" y="96.0" /><mxPoint x="110.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="C1m0" value="Egy modul = egy feladat" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="196" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eC1m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C1" target="C1m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="222.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="C1m1" value="Közös modulmag" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="258" width="154" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="eC1m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C1" target="C1m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="280.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="C1m2" value="Több bemenet → még egy modul" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="312" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eC1m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C1" target="C1m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="338.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="C1m3" value="Vezérlő a lánc végén vagy közepén" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="374" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eC1m3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C1" target="C1m3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="409.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="C2" value="&lt;b&gt;C2&lt;/b&gt; – Automatikus csatlakozás" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="220" y="116" width="180" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="eC2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="C" target="C2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="310.0" y="96.0" /><mxPoint x="310.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="C2m0" value="Címkiosztás UID alapján" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="196" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eC2m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C2" target="C2m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="222.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="C2m1" value="A modul leírja magát" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="258" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eC2m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C2" target="C2m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="284.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="C2m2" value="Új modul újrapárosítás nélkül" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="320" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eC2m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C2" target="C2m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="355.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="C2m3" value="Kiesett modul: „nem elérhető”" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="400" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eC2m3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C2" target="C2m3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="426.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="C3" value="&lt;b&gt;C3&lt;/b&gt; – Egy helyről karbantartható" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="420" y="116" width="180" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="eC3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="C" target="C3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="310.0" y="96.0" /><mxPoint x="510.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="C3m0" value="Firmware-frissítés a buszon" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="196" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eC3m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C3" target="C3m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="231.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="C3m1" value="Diagnosztika a regisztertáblából" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="276" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eC3m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="C3" target="C3m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="302.0" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="ag-D" name="D – Megbízható, jó minőségű működés">
+    <mxGraphModel dx="1400" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="820" pageHeight="482" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="D" value="&lt;b&gt;D&lt;/b&gt; – Megbízható, jó minőségű működés" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=18;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="320" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="D1" value="&lt;b&gt;D1&lt;/b&gt; – Egy rész kiesése nem állítja le a többit" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="20" y="116" width="180" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="eD1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="D" target="D1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="110.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D1m0" value="A modul tartja az állapotát" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="232" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eD1m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="D1" target="D1m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="258.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D1m1" value="Internet nélkül is működik" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="294" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eD1m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="D1" target="D1m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="320.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D1m2" value="eFuse a buszon" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="356" width="154" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="eD1m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="D1" target="D1m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="378.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D1m3" value="Áramszünet után Matter szerint" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="410" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eD1m3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="D1" target="D1m3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="436.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D2" value="&lt;b&gt;D2&lt;/b&gt; – Azonnali reakció" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="220" y="116" width="180" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="eD2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="D" target="D2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="310.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D2m0" value="A modul magától jelez eseményt" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="232" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eD2m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="D2" target="D2m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="258.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D3" value="&lt;b&gt;D3&lt;/b&gt; – Jó minőségű kimenet" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="420" y="116" width="180" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="eD3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="D" target="D3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="510.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D3m0" value="PWM 20 kHz felett" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="232" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eD3m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="D3" target="D3m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="258.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D3m1" value="Sima halványítás kis fényerőn" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="294" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eD3m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="D3" target="D3m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="320.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D3m2" value="Bekapcsoláskor nincs villanás" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="356" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eD3m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="D3" target="D3m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="382.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D4" value="&lt;b&gt;D4&lt;/b&gt; – Hibafelismerés, öndiagnosztika" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="620" y="116" width="180" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="eD4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="D" target="D4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="710.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D4m0" value="Kiégett biztosíték, átütött FET, hiányzó szalag" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="232" width="154" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eD4m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="D4" target="D4m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="276.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D4m1" value="Hőmérés" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="330" width="154" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="eD4m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="D4" target="D4m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="352.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="D4m2" value="Tápfeszültségek mérése" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="384" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eD4m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="D4" target="D4m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="410.0" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="ag-E" name="E – Biztonságos">
+    <mxGraphModel dx="1400" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="820" pageHeight="490" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="E" value="&lt;b&gt;E&lt;/b&gt; – Biztonságos" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=18;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="320" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="E1" value="&lt;b&gt;E1&lt;/b&gt; – Érintésvédelem" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="20" y="116" width="180" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="eE1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="E" target="E1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="110.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E1m0" value="Törpefeszültség (SELV, 12–26 V)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="196" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eE1m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E1" target="E1m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="222.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E1m1" value="230 V csak a relémodulon, &lt;span style=&quot;white-space:nowrap&quot;&gt;≥ 8 mm-re&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="258" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eE1m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E1" target="E1m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="293.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E1m2" value="Relémodul elosztódobozban" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="338" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eE1m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E1" target="E1m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="364.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E2" value="&lt;b&gt;E2&lt;/b&gt; – Tűzvédelem" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="220" y="116" width="180" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="eE2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="E" target="E2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="310.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E2m0" value="1. Biztosítékok: ≤ 10 A csatornánként, ≤ 15 A összesen" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="196" width="154" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eE2m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E2" target="E2m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="240.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E2m1" value="2. Hardveres túláram-lekapcsolás" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="294" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eE2m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E2" target="E2m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="329.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E2m2" value="3. Firmware-hőmérés" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="374" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eE2m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E2" target="E2m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="400.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E3" value="&lt;b&gt;E3&lt;/b&gt; – Biztonságos alapállapot" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="420" y="116" width="180" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="eE3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="E" target="E3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="510.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E3m0" value="Bekapcsoláskor minden kimenet KI" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="196" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eE3m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E3" target="E3m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="231.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E3m1" value="Firmware nélkül is KI" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="276" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eE3m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E3" target="E3m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="302.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E3m2" value="Ismeretlen modultípus → KI" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="338" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eE3m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E3" target="E3m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="364.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E3m3" value="&lt;span style=&quot;white-space:nowrap&quot;&gt;12 V-on&lt;/span&gt; a &lt;span style=&quot;white-space:nowrap&quot;&gt;24 V-os&lt;/span&gt; relé tiltva" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="400" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eE3m3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E3" target="E3m3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="435.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E4" value="&lt;b&gt;E4&lt;/b&gt; – Védelem hibás bekötés ellen" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="620" y="116" width="180" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="eE4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="E" target="E4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="710.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E4m0" value="Fordított polaritás: &lt;span style=&quot;white-space:nowrap&quot;&gt;N-FET&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="196" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eE4m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E4" target="E4m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="222.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E4m1" value="Busz-zárlat: eFuse, 2 A" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="258" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eE4m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E4" target="E4m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="284.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="E4m2" value="&lt;span style=&quot;white-space:nowrap&quot;&gt;LED-modul&lt;/span&gt; leválasztva a busztól" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="320" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eE4m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="E4" target="E4m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="355.0" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="ag-F" name="F – Beépíthető">
+    <mxGraphModel dx="1400" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="820" pageHeight="525" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="F" value="&lt;b&gt;F&lt;/b&gt; – Beépíthető" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=18;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="320" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="F1" value="&lt;b&gt;F1&lt;/b&gt; – Szabványos házban, elosztószekrényben" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="20" y="116" width="180" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eF1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="F" target="F1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="110.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F1m0" value="&lt;span style=&quot;white-space:nowrap&quot;&gt;DIN-sín,&lt;/span&gt; 4 modulszélesség" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="213" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eF1m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="F1" target="F1m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="239.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F1m1" value="Egyelőre 3D-nyomtatott házban" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="275" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eF1m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="F1" target="F1m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="310.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F1m2" value="Modulok rövid láncban" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="355" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eF1m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="F1" target="F1m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="381.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F2" value="&lt;b&gt;F2&lt;/b&gt; – Egyszerű bekötés a terepen" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="220" y="116" width="180" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eF2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="F" target="F2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="310.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F2m0" value="Felül táp és busz, alul terepi csatlakozók" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="213" width="154" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eF2m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="F2" target="F2m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="257.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F2m1" value="Sorkapocs érvéghüvellyel" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="311" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eF2m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="F2" target="F2m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="337.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F2m2" value="Érzékelőnként külön csatlakozó" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="373" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eF2m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="F2" target="F2m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="399.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F2m3" value="A busz és az érzékelő nem dugható össze" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="435" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eF2m3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="F2" target="F2m3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="470.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F3" value="&lt;b&gt;F3&lt;/b&gt; – Beépítve is működik a rádió" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="420" y="116" width="180" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eF3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="F" target="F3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="510.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F3m0" value="Külső antennás modul fém szekrénybe" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="213" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eF3m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="F3" target="F3m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="248.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F3m1" value="Az antenna alatt nincs réz" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="293" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eF3m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="F3" target="F3m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="319.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F3m2" value="Vagy Ethernet" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="355" width="154" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="eF3m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="F3" target="F3m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="377.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F4" value="&lt;b&gt;F4&lt;/b&gt; – Beépítve is látható az állapot" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="620" y="116" width="180" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eF4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="F" target="F4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="710.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F4m0" value="Állapot-LED-ek fényvezetővel" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="213" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eF4m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="F4" target="F4m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="239.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F4m1" value="&lt;span style=&quot;white-space:nowrap&quot;&gt;RGB-&lt;/span&gt; és &lt;span style=&quot;white-space:nowrap&quot;&gt;táp-LED&lt;/span&gt; a vezérlőn" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="275" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eF4m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="F4" target="F4m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="301.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="F4m2" value="Csatornánkénti &lt;span style=&quot;white-space:nowrap&quot;&gt;LED-ek&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="337" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eF4m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="F4" target="F4m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="363.0" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="ag-G" name="G – Megvalósítható a határidőig">
+    <mxGraphModel dx="1400" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="820" pageHeight="499" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="G" value="&lt;b&gt;G&lt;/b&gt; – Megvalósítható a határidőig" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=18;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="320" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="G1" value="&lt;b&gt;G1&lt;/b&gt; – Kész, ismert alapokra épül" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="20" y="116" width="180" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eG1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="G" target="G1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="110.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G1m0" value="Matter-fejlesztőkészlet kész példákkal" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="46" y="213" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eG1m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="G1" target="G1m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="33.0" y="248.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G2" value="&lt;b&gt;G2&lt;/b&gt; – Egyszerű v1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="220" y="116" width="180" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eG2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="G" target="G2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="310.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G2m0" value="Ami nem fér bele: v2" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="213" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eG2m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="G2" target="G2m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="239.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G2m1" value="Az audió kimaradt" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="246" y="275" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eG2m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="G2" target="G2m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="233.0" y="301.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G3" value="&lt;b&gt;G3&lt;/b&gt; – Saját kézzel gyártható és beültethető" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="420" y="116" width="180" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eG3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="G" target="G3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="510.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G3m0" value="4 réteg, SMD csak felül" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="213" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eG3m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="G3" target="G3m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="239.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G3m1" value="Stencil + reflow-kemence" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="275" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eG3m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="G3" target="G3m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="301.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G3m2" value="A gyártó szabályai szerint" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="337" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eG3m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="G3" target="G3m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="372.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G3m3" value="Mérőpontok az élesztéshez" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="446" y="417" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eG3m3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="G3" target="G3m3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="433.0" y="443.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G4" value="&lt;b&gt;G4&lt;/b&gt; – Fokozatosan bemutatható" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="620" y="116" width="180" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="eG4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.5000;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="G" target="G4">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410.0" y="96.0" /><mxPoint x="710.0" y="96.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G4m0" value="Hardveren tesztelt mérföldkövek" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="213" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eG4m0" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="G4" target="G4m0">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="248.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G4m1" value="ESPHome-demó" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="293" width="154" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="eG4m1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="G4" target="G4m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="315.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G4m2" value="Matter/Thread a Home Assistantben" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="347" width="154" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eG4m2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="G4" target="G4m2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="382.0" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="G4m3" value="(+ A4: közös modulmag)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;spacingLeft=4;spacingRight=4;fontSize=15;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="646" y="427" width="154" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eG4m3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;exitPerimeter=0;entryPerimeter=0;exitX=0.0722;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="G4" target="G4m3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="633.0" y="453.0" /></Array></mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>

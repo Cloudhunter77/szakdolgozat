@@ -14,6 +14,18 @@ Sablon:
 
 ---
 
+## 2026-11-23–25 – Követelményfa kész, a 3.1 Követelmények megírva (#29)
+- Csináltuk: a fa F, G, A, B, I ága (D120–D122), átbetűzés A–G-re (D123); az ábra szkripttel (`dolgozat/figures/kovetelmenyfa.py` →
+  `kovetelmenyfa.drawio`, 8 lap: teljes fa + 7 ág; export `make abrak`, draw.io flatpak `--user`); a 3.1 szövege: Balázs vázlatából az A,
+  a B–G Claude-tól Balázs utasításai szerint; a dolgozatban típusszám helyett funkciónév (memória).
+- Döntések: D124 – a PWM frekvencia-ditheringje kimarad (a D24 csak részben módosult); D125 – a LED-önteszt egy csatorna első
+  felkapcsolásakor fut, nem induláskor; a modulonkénti követelmények nem a fába, hanem a hardverfejezetbe kerülnek (paramétertábla).
+- Tanultuk: a `make` és a `make watch` ne fusson egyszerre ugyanabba a `build/`-be (a „BibTeX-hiba” ebből jött); a 0,5 m-es lánc
+  csak feltevés volt, a V_BUS esése kb. 3 m-t engedne; a „≤ 100 W/ág” csak telepítési javaslat (a lap 10 A/csatorna, 15 A össz).
+- Új feladat: #39 – a C6 flashe 8 MB-ra + partíció a modulképeknek (a dolgozat C3-a erre épít).
+- Nyitott: a 3.2–3.5 (architektúra-blokkdiagram, busz, azonosítás, döntések); a 02-hatter Thread-szakasza (`\label{sec:thread}` már ott);
+  a 2026-os uniós vámszabály forrása (A1, TODO); fotó a prototípusról (G4, TODO); a C2 HA-tesztje (#12).
+
 ## 2026-11-22 – Követelményfa: a C és az E ág, az ábra (#29)
 - Csináltuk: grilling-körökben a fa C és E ágának átrendezése (D119): C = „Könnyen üzembe helyezhető és bővíthető”
   (C1 Modulra bontás, C2 Automatikus csatlakozás, C3 Egy helyről karbantartható); E1–E4 (kiesés-tűrés + EMC, azonnali

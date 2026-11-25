@@ -67,7 +67,7 @@ közben fogadta el. A `→` azt jelzi, ha a követelmény menet közben változo
 
 - **„Legyen a lehető legolcsóbb”**, a kézben lévő alkatrészekből, ahol lehet (B) (D56, D84, D85)
 - A v1 maradjon egyszerű: a fogyasztásmérés és a PoE v2-re (B) (D37)
-- Védésre legalább a vezérlő + 3 modul (LED, relé, bemeneti) (B) (D25)
+- Védésre legalább a vezérlő + 3 modul (LED, relé, bemeneti) (B) (D25) → a fában nem követelmény (D122)
 - Közös „modulmag”: egyszer megtervezve, minden modulon ugyanaz (D25)
 - Határidő: NYÁK-rendelés 10-31 → 11-05 (B) (D25 → D97); beadás 2026-12-11 (D115)
 - Későbbi bővíthetőség olcsón, beültetés nélküli helyekkel (LoRa, bővítő, mérőpontok) (B) (D68, D69)
