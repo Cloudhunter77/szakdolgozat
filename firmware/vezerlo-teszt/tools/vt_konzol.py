@@ -7,13 +7,24 @@
 
 A port megnyitása a beépített USB-n (303a:1001) újraindítja a C6-ot – ezért minden futás az öntesztet is mutatja.
 """
+import re
 import sys
 import time
 
 import serial
 
-PROMPT = b"vezerlo>"
 args = sys.argv[1:]
+PROMPT = b"vezerlo>"
+if "--prompt" in args:  # a vezerlo-c6 CHIP shellje: "> " (színkódokkal)
+    i = args.index("--prompt")
+    PROMPT = args[i + 1].encode()
+    del args[i : i + 2]
+boot_wait = 12.0
+if "--boot" in args:
+    i = args.index("--boot")
+    boot_wait = float(args[i + 1])
+    del args[i : i + 2]
+ANSI = re.compile(rb"\x1b\[[0-9;]*m")
 port = args.pop(0) if args and not args[0].startswith("--") else "/dev/ttyACM0"
 timeout = 20.0
 if "--timeout" in args:
@@ -39,7 +50,7 @@ def read_until_prompt(limit):
             buf += chunk
             sys.stdout.write(chunk.decode(errors="replace"))
             sys.stdout.flush()
-            if buf.rstrip().endswith(PROMPT):
+            if ANSI.sub(b"", buf).rstrip().endswith(PROMPT.rstrip()):
                 return True
         elif not nudged and not buf and time.time() > end - limit + 3:
             s.write(b"\n")  # ha nem indult újra, kérjünk új promptot
@@ -48,9 +59,12 @@ def read_until_prompt(limit):
 
 
 try:
-    if not read_until_prompt(12):
-        print("\n[nincs prompt 12 s alatt]")
-        sys.exit(1)
+    if not read_until_prompt(boot_wait):
+        # a prompt után még jöhetett log (pl. a vezerlo-c6-nál): egy Enter → új prompt
+        s.write(b"\n")
+        if not read_until_prompt(5):
+            print(f"\n[nincs prompt {boot_wait:.0f} s alatt]")
+            sys.exit(1)
     for c in cmds:
         s.write((c + "\n").encode())
         if not read_until_prompt(timeout):

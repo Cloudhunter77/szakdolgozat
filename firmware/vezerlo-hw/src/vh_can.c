@@ -4,8 +4,11 @@
  *   SELFTEST – nyugta nélkül ad, és a saját keretét a buszról (a transceiveren át) visszaolvassa: a GPIO-k, a
  *              TCAN1044AV és a tápja (JP2/JP3) ellenőrzése más node nélkül;
  *   LISTEN   – csak hallgat (nem nyugtáz, nem ad).
- * A vett keretek egy FreeRTOS-sorba kerülnek (mp_frame_t). Az adás mutatót ad át a meghajtónak, ezért a keretek
- * egy körpufferben élnek, amíg ki nem mentek.
+ * A vett keretek egy FreeRTOS-sorba kerülnek (mp_frame_t).
+ * Adás: saját szoftveres sor + egy kis „pumpa” feladat, amely csak akkor ad át keretet a meghajtónak, amikor az
+ * előző már kiment (on_tx_done). Így a meghajtó saját adási sora mindig üres: az IDF 5.5.5 esp_twai_onchip-jében
+ * a sorba tett keret és a „második esély” ellenőrzése között versenyhelyzet van (ha a megszakítás közben kiveszi
+ * ÉS le is zárja a keretet – pl. nyugta nélküli buszon –, assert: „should always get frame at this moment”).
  */
 #include <string.h>
 
@@ -13,11 +16,14 @@
 #include "esp_twai_onchip.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
+#include "freertos/semphr.h"
+#include "freertos/task.h"
 #include "vh.h"
 
 #define RXQ_LEN 64
-#define TX_DEPTH 8
-#define TX_SLOTS 16 /* > TX_DEPTH + 1 (egy a hardverben) */
+#define TX_DEPTH 4  /* a meghajtó sora – a pumpa miatt üres marad */
+#define SOFTQ_LEN 32 /* a saját adási sor */
+#define TX_STUCK_MS 100 /* ha ennyi ideig nincs on_tx_done (pl. bus-off), a pumpa továbblép */
 
 typedef struct {
     twai_frame_t f;
@@ -26,8 +32,13 @@ typedef struct {
 
 static twai_node_handle_t s_node;
 static QueueHandle_t s_rxq;
-static tx_slot_t s_tx[TX_SLOTS];
-static unsigned s_tx_next;
+static tx_slot_t s_tx; /* a meghajtónál lévő (egyetlen) keret – a mutatóját a meghajtó tartja */
+static mp_frame_t s_softq[SOFTQ_LEN];
+static volatile unsigned s_sq_head, s_sq_tail;
+static portMUX_TYPE s_sq_mux = portMUX_INITIALIZER_UNLOCKED;
+static volatile bool s_busy; /* keret a meghajtónál, még nincs on_tx_done */
+static SemaphoreHandle_t s_kick, s_lock;
+static TaskHandle_t s_pump;
 static volatile vh_can_status_t s_st;
 
 static bool IRAM_ATTR on_rx(twai_node_handle_t h, const twai_rx_done_event_data_t *ed, void *ctx)
@@ -59,7 +70,76 @@ static bool IRAM_ATTR on_tx(twai_node_handle_t h, const twai_tx_done_event_data_
         s_st.tx_ok++;
     else
         s_st.tx_fail++;
-    return false;
+    s_busy = false;
+    BaseType_t woken = pdFALSE;
+    if (s_kick) xSemaphoreGiveFromISR(s_kick, &woken);
+    return woken == pdTRUE;
+}
+
+static bool sq_pop(mp_frame_t *f)
+{
+    bool ok = false;
+    portENTER_CRITICAL(&s_sq_mux);
+    if (s_sq_tail != s_sq_head) {
+        *f = s_softq[s_sq_tail];
+        s_sq_tail = (s_sq_tail + 1) % SOFTQ_LEN;
+        ok = true;
+    }
+    portEXIT_CRITICAL(&s_sq_mux);
+    return ok;
+}
+
+static bool sq_push(const mp_frame_t *f)
+{
+    bool ok = false;
+    portENTER_CRITICAL(&s_sq_mux);
+    unsigned n = (s_sq_head + 1) % SOFTQ_LEN;
+    if (n != s_sq_tail) {
+        s_softq[s_sq_head] = *f;
+        s_sq_head = n;
+        ok = true;
+    }
+    portEXIT_CRITICAL(&s_sq_mux);
+    return ok;
+}
+
+static bool sq_empty(void) { return s_sq_tail == s_sq_head; }
+
+/* a pumpa: egyszerre egy keret a meghajtónál */
+static void pump_task(void *arg)
+{
+    (void)arg;
+    TickType_t busy_since = 0;
+    for (;;) {
+        xSemaphoreTake(s_kick, pdMS_TO_TICKS(20));
+        if (s_busy) {
+            if ((xTaskGetTickCount() - busy_since) < pdMS_TO_TICKS(TX_STUCK_MS)) continue;
+            s_busy = false; /* elveszett az on_tx_done (bus-off, leállítás) */
+        }
+        xSemaphoreTake(s_lock, portMAX_DELAY);
+        mp_frame_t f;
+        while (!s_busy && sq_pop(&f)) {
+            if (!s_node) continue; /* nincs meghajtó: eldobjuk */
+            if (s_st.state == TWAI_ERROR_BUS_OFF) { /* bus-off: csendben eldobjuk (a meghajtó hibát logolna) */
+                s_st.tx_fail++;
+                continue;
+            }
+            memset(&s_tx, 0, sizeof s_tx);
+            memcpy(s_tx.data, f.data, f.len);
+            s_tx.f.header.id = f.id;
+            s_tx.f.header.ide = f.ext ? 1 : 0;
+            s_tx.f.header.dlc = f.len;
+            s_tx.f.buffer = s_tx.data;
+            s_tx.f.buffer_len = f.len;
+            s_busy = true;
+            busy_since = xTaskGetTickCount();
+            if (twai_node_transmit(s_node, &s_tx.f, 0) != ESP_OK) {
+                s_busy = false;
+                s_st.tx_fail++;
+            }
+        }
+        xSemaphoreGive(s_lock);
+    }
 }
 
 static bool IRAM_ATTR on_err(twai_node_handle_t h, const twai_error_event_data_t *ed, void *ctx)
@@ -89,6 +169,12 @@ esp_err_t vh_can_start(vh_can_mode_t mode, uint32_t bitrate)
     if (!s_rxq) s_rxq = xQueueCreate(RXQ_LEN, sizeof(mp_frame_t));
     if (!s_rxq) return ESP_ERR_NO_MEM;
     xQueueReset(s_rxq);
+    if (!s_kick) s_kick = xSemaphoreCreateBinary();
+    if (!s_lock) s_lock = xSemaphoreCreateMutex();
+    if (!s_kick || !s_lock) return ESP_ERR_NO_MEM;
+    if (!s_pump && xTaskCreate(pump_task, "can_tx", 2560, NULL, 12, &s_pump) != pdPASS) return ESP_ERR_NO_MEM;
+    s_sq_head = s_sq_tail = 0;
+    s_busy = false;
     memset((void *)&s_st, 0, sizeof s_st);
 
     twai_onchip_node_config_t c = {
@@ -121,26 +207,30 @@ esp_err_t vh_can_start(vh_can_mode_t mode, uint32_t bitrate)
 void vh_can_stop(void)
 {
     if (!s_node) return;
+    for (int i = 0; i < 20 && (!sq_empty() || s_busy); i++) vTaskDelay(pdMS_TO_TICKS(5)); /* kiürül a sor */
+    xSemaphoreTake(s_lock, portMAX_DELAY);
     twai_node_transmit_wait_all_done(s_node, 100);
     twai_node_disable(s_node);
     twai_node_delete(s_node);
     s_node = NULL;
+    s_busy = false;
+    s_sq_head = s_sq_tail = 0;
     s_st.running = false;
+    xSemaphoreGive(s_lock);
 }
 
+/* sorba teszi a keretet (a pumpa adja ki); ESP_OK = a sorban van, nem azt jelenti, hogy ki is ment */
 esp_err_t vh_can_send(const mp_frame_t *f, int timeout_ms)
 {
     if (!s_node) return ESP_ERR_INVALID_STATE;
     if (f->len > 8) return ESP_ERR_INVALID_ARG;
-    tx_slot_t *s = &s_tx[s_tx_next++ % TX_SLOTS];
-    memset(s, 0, sizeof *s);
-    memcpy(s->data, f->data, f->len);
-    s->f.header.id = f->id;
-    s->f.header.ide = f->ext ? 1 : 0;
-    s->f.header.dlc = f->len;
-    s->f.buffer = s->data;
-    s->f.buffer_len = f->len;
-    return twai_node_transmit(s_node, &s->f, timeout_ms);
+    TickType_t t0 = xTaskGetTickCount();
+    while (!sq_push(f)) {
+        if (timeout_ms >= 0 && (xTaskGetTickCount() - t0) >= pdMS_TO_TICKS(timeout_ms)) return ESP_ERR_TIMEOUT;
+        vTaskDelay(1);
+    }
+    xSemaphoreGive(s_kick);
+    return ESP_OK;
 }
 
 bool vh_can_recv(mp_frame_t *f, int timeout_ms)
