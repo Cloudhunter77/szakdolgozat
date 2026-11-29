@@ -1,0 +1,7 @@
+-std=c99
+-Iinclude
+-I../modul-protokoll/include
+-I../modul-fw/core
+-I../modul-fw/test
+-Wall
+-Wextra

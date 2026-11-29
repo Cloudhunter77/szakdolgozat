@@ -1,0 +1,6 @@
+-std=c99
+-Icore
+-Itest
+-I../modul-protokoll/include
+-Wall
+-Wextra
