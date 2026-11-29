@@ -1,0 +1,6 @@
+CONFIG_IDF_TARGET="esp32c6"
+# a spec szerint 4 MB-ra állítva (D84); a valódi méretet a POST kiírja (N8: 8 MB)
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+# konzol a beépített USB Serial/JTAG-on (a J5 UART0 nincs használva)
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
