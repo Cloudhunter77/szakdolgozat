@@ -1,0 +1,28 @@
+%----------------------------------------------------------------------------
+% A 3. fejezet ág-ábrái (D139: a 3. fejezet rövidítése, 2026-11-30)
+%----------------------------------------------------------------------------
+\newcommand{\kovag}[2]{%
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{figures/kovetelmenyfa-#1.pdf}
+	\caption{#2}
+	\label{fig:kovetelmenyfa-#1}
+\end{figure}}
+
+\section{A követelményfa ágai}\label{sec:fugg-kovetelmenyfa}
+A \ref{sec:kovetelmenyek}.~szakaszban tárgyalt követelményfa (\ref{fig:kovetelmenyfa}.~ábra) ágai egyenként, az
+első változatban választott megoldásokkal.
+
+\kovag{A}{Az A ág (olcsó): követelmények és az első változat megoldásai}
+
+\kovag{B}{A B ág (kompatibilis, gyártófüggetlen): követelmények és az első változat megoldásai}
+
+\kovag{C}{A C ág (könnyen üzembe helyezhető és bővíthető): követelmények és az első változat megoldásai}
+
+\kovag{D}{A D ág (megbízható, jó minőségű működés): követelmények és az első változat megoldásai}
+
+\kovag{E}{Az E ág (biztonságos): követelmények és az első változat megoldásai}
+
+\kovag{F}{Az F ág (beépíthető): követelmények és az első változat megoldásai}
+
+\kovag{G}{A G ág (megvalósítható a határidőig): követelmények és az első változat megoldásai}

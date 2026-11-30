@@ -1,0 +1,615 @@
+%----------------------------------------------------------------------------
+\chapter{Követelmények és rendszerterv}\label{ch:rendszerterv}
+%----------------------------------------------------------------------------
+
+% --- Követelményfa-ábrák: figures/kovetelmenyfa.drawio (generálva: figures/kovetelmenyfa.py), export: make abrak
+% --- A 3.1 bevezetője és az A ág: Balázs vázlatából átfogalmazva (Claude, kérésre, 2026-11-24 – D118, MI-napló)
+
+\newcommand{\kovag}[2]{%
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{figures/kovetelmenyfa-#1.pdf}
+	\caption{#2}
+	\label{fig:kovetelmenyfa-#1}
+\end{figure}}
+
+Ebben a fejezetben a rendszer követelményeit és a belőlük levezetett rendszertervet mutatom be. A tervezés a
+bevezetőben (\ref{ch:bevezetes}.~fejezet) leírt megközelítést követte: a feladatot a legfelső, legelvontabb
+szintről kiindulva bontottam le egyre konkrétabb követelményekre. A tervezés során számos eldöntendő kérdés merült
+fel -- például hogy a rendszer 12 és 24~V-os tápról is működjön-e, vagy hogy minden modul saját mikrokontrollert
+kapjon-e. Ezeket a döntéseket és indoklásukat a tervezés teljes ideje alatt dokumentáltam; a fejezet ezek
+rendszerezett összefoglalása.
+
+%----------------------------------------------------------------------------
+\section{Követelmények}\label{sec:kovetelmenyek}
+%----------------------------------------------------------------------------
+
+A követelményeket fába rendeztem (\ref{fig:kovetelmenyfa}.~ábra). A legfelső szinten hét fő szempont áll (\mbox{A--G}),
+ezeket konkrétabb követelményekre bontottam, és mindegyikhez hozzárendeltem az első változatban (v1) választott
+megoldást. Egy követelmény több ághoz is kapcsolódhat; ilyenkor a fő helyén tárgyalom. Az alábbi alfejezetek az
+ágakat egyenként mutatják be; a sorrend a fa szerkezetét követi, nem a tervezés időrendjét.
+
+\begin{sidewaysfigure}
+	\centering
+	\includegraphics[width=\textwidth]{figures/kovetelmenyfa-teljes.pdf}
+	\caption{A rendszer követelményfája}
+	\label{fig:kovetelmenyfa}
+\end{sidewaysfigure}
+
+%----------------------------------------------------------------------------
+\subsection{A -- Olcsó}\label{sec:kov-A}
+%----------------------------------------------------------------------------
+
+\kovag{A}{Az A ág (olcsó): követelmények és a v1 megoldásai}
+
+A saját rendszer fejlesztésének egyik fő oka az volt, hogy a kereskedelmi okosotthon-eszközök ára gyakran nincs
+arányban azzal, amit nyújtanak, és sok olyan funkciót is tartalmaznak, amelyre egy adott telepítésben nincs
+szükség. Az A ág (\ref{fig:kovetelmenyfa-A}.~ábra) követelményei ezért arra irányulnak, hogy a rendszer
+előállítási költsége a lehető legalacsonyabb legyen, a többi ág követelményeinek megsértése nélkül. Egy teljes
+node (a vezérlő és a három modul) alkatrész-, NYÁK- és házköltsége a prototípus kis darabszámú beszerzési árain
+kb. 35\,000~Ft, a már meglévő alkatrészek nélkül.
+% A szám forrása: hardware/bom/beszerzes.csv (2026-11-23): alkatrészek ~18,4 eFt (vezérlő 9,3, LED 5,0, relé 1,5,
+% bemeneti 2,6), NYÁK ~4 × 2 eFt, ház 4 × 1,9 eFt; ÁFA-val, 1 USD = 360 Ft.
+
+\paragraph{A1 -- Olcsó alkatrészek és beszerzés.}
+\emph{Meglévő alkatrészkészlet.} A tervezés kezdetén felmértem a rendelkezésemre álló alkatrészeket, és a
+későbbi alkatrész-választásoknál ezeket részesítettem előnyben. Így például a modulok mikrokontrollereit
+és a relémodul reléit nem kellett megvásárolni, ami a beszerzési költség számottevő részét jelentette
+volna.
+
+\emph{Összevont rendelés.} Az Európai Unióba érkező kis értékű küldeményekre 2026-tól érvényes vámszabályok
+jelentősen megnövelték a Kínából történő beszerzés költségét.% TODO forrás a vámszabályra
+\ A szállítási és vámkezelési költségek csökkentése érdekében a nyomtatott áramköröket (mind a négy lapból öt-öt
+darabot) egyetlen rendelésben gyártattam, az alkatrészeket pedig egy összevont rendelésben szereztem be; ahol a
+mennyiségi kedvezmény ezt indokolta, a szükségesnél nagyobb tételt rendeltem.
+
+\emph{Saját beültetés.} A NYÁK-gyártó gépi beültetési szolgáltatása a négy lapra kb. 330--550~USD többletköltséget
+jelentett volna, a forrasztópaszta-sablon (stencil) ára viszont mindössze kb. 7~USD. A beültetést ezért stencillel
+és a Schönherz Elektronikai Műhelyben található reflow-kemence segítségével magam végzem.
+
+\paragraph{A2 -- Csak az kerül a lapra, ami kell.}
+Az egyes funkciókra nem minden telepítésben van szükség, ezért nem készítettem belőlük külön NYÁK-változatokat:
+a lapokon minden opcionális részegység helye megvan, de csak az kerül beültetésre, amelyre az adott helyen
+szükség van. Ilyen például a vezérlő Ethernet-csatlakozása (Ethernet-vezérlő IC és RJ45-aljzat); ennek elhagyásával
+egy vezérlő alkatrészköltsége kb. 2\,100~Ft-tal csökken.
+
+\emph{Közös árammérés a LED-modulon.} A tervezés során azt az elvet követtem, hogy ami szoftverből megoldható,
+azt nem valósítom meg külön hardverrel: a mikrokontroller már adott, minden további alkatrész viszont költséget
+és helyet jelent.\footnote{Ezt az elvet a \emph{Mikrokontrollerek alkalmazástechnikája} tárgyban tanultam.}
+Ennek megfelelően a LED-modul hat csatornája nem kapott külön árammérőt -- ez hat söntellenállást, hat erősítőt
+és a hozzájuk tartozó huzalozást igényelt volna --, hanem egyetlen sönt és erősítő méri a csatornák összáramát.
+Az egyes csatornák áramát a firmware becsli: egy csatorna első felkapcsolásakor -- amikor a szalag amúgy is világítani
+kezd -- megméri, mennyivel nő az összáram, üzem közben pedig ezt az aktuális kitöltési tényezővel (duty cycle) arányosan számolja
+(részletesen: \ref{ch:firmware}.~fejezet).
+
+\emph{Galvanikus leválasztás csak a LED-modulon.} A modulbusz leválasztása jól mutatja, hogyan változhat egy
+döntés a tervezés során. Az eredeti cél az volt, hogy minden modul galvanikusan le legyen választva a buszról:
+így bármelyik modul tetszőleges tápról működhet, és egy modul földhibája nem terjedhet át a buszra. Miután a
+modulok logikai tápja a konzultáció nyomán központi, a vezérlőről érkező 5~V lett, a leválasztáshoz modulonként
+izolált CAN-adó-vevő és izolált DC-DC átalakító is kellett volna; ezért a leválasztást elhagytam, és helyette
+a modulok földjét közösen a buszra kötöttem. Egy későbbi hibaelemzés azonban megmutatta,
+hogy a LED-modulon -- ahol akár 15~A is folyik -- a tápföld szakadásakor a terhelés árama a buszon keresztül
+záródhat, és a többi modul tápfeszültségét a megengedett érték fölé emelheti. Ezért végül csak a LED-modul kapott
+leválasztást, a busz csatlakozásánál, ahol csak a CAN-jelek és a logikai táp lép át a leválasztási határon. A
+modulmag mindhárom modulon azonos; a relé- és a bemeneti modulon a két oldalt 0~$\Omega$-os ellenállások kötik
+össze. A busz felépítését a \ref{sec:modulbusz}.~szakasz mutatja be.
+
+\paragraph{A3 -- Olcsó bővíthetőség.}
+Egy új NYÁK-változat tervezése, gyártatása és beültetése a prototípus költségének és átfutási idejének jelentős
+része, egy be nem ültetett alkatrész helye (footprint) viszont csak lapfelületbe kerül. Ezért a később tervezett
+bővítések helyét már az első változat lapjain kialakítottam, beültetés nélkül:
+\begin{itemize}
+	\item \emph{LoRa-kapcsolat a vezérlőn:} egy 868~MHz-es LoRa rádiómodul és antennacsatlakozójának
+	helye, az Ethernet-vezérlővel közös SPI-buszon -- ez hasznos lehet távolabbra telepített, pl. kertben elhelyezett eszközök eléréséhez;
+	\item \emph{fogyasztásmérés a relémodulon:} a relémodulhoz egy lakatfogós áramváltó csatlakoztatható, amely a
+	mérendő vezetékre pattintva, annak megbontása és a 230~V-os oldallal való galvanikus kapcsolat nélkül méri az
+	áramot; a jelét a modul mikrokontrollere digitalizálja. A hálózati feszültséget biztonsági megfontolásból nem
+	mérem -- ehhez a 230~V-os oldalt közvetlenül a mérőáramkörhöz kellene kötni --, ezért a teljesítményt a
+	névleges hálózati feszültséggel becsülöm;
+	\item \emph{bővítőcsatlakozók:} a vezérlőn egy ADC-képes GPIO, a modulmagon pedig a mikrokontroller szabad lábai
+	(SPI, I\textsuperscript{2}C) vannak kivezetve, így egy modul új funkcióval a modulmag újratervezése nélkül
+	bővíthető;
+	\item \emph{EMC-alkatrészek:} a LED-modul kapcsolóinak RC-csillapító tagjai (snubber) és a CAN-busz közös módusú
+	fojtója csak helyként szerepel; ezeket csak akkor ültetem be, ha mérés indokolja.
+\end{itemize}
+Egy új funkció így a meglévő lapok beültetésével és a firmware bővítésével adható hozzá. A fogyasztásmérés és a
+LoRa-kapcsolat nem része az első változat követelményeinek; a helyük azt biztosítja, hogy a második változatban
+ezek új NYÁK nélkül kipróbálhatók legyenek.
+
+\paragraph{A4 -- Egyszer tervezve, többször felhasználva.}
+A modulok közös részét -- a mikrokontrollert, a tápellátást, a CAN-csatolást és a modulazonosítást -- egyetlen,
+mindhárom modulon azonos áramköri blokként (modulmag) terveztem meg. Mind a négy lap mérete azonos
+(86,5~$\times$~68~mm), így ugyanabba a házba illeszkednek, és a rögzítésüket is elég egyszer megtervezni. Ez a tervezési
+és az élesztési munkát is csökkenti, ezért a G ághoz (megvalósíthatóság) is kapcsolódik.
+
+%----------------------------------------------------------------------------
+\subsection{B -- Kompatibilis, gyártófüggetlen}\label{sec:kov-B}
+%----------------------------------------------------------------------------
+\kovag{B}{A B ág (kompatibilis, gyártófüggetlen): követelmények és a v1 megoldásai}
+
+A bevezetőben leírt fő probléma, hogy a kereskedelmi okosotthon-eszközök többnyire csak a saját gyártójuk
+rendszerével működnek együtt, ezért különböző feladatokhoz különböző alkalmazásokra van szükség. A B ág
+(\ref{fig:kovetelmenyfa-B}.~ábra) követelményei azt biztosítják, hogy a rendszer ne kösse a felhasználót egyetlen
+gyártóhoz: sem a vezérlés, sem a hálózati kapcsolat, sem a bekötött eszközök oldaláról.
+
+\paragraph{B1 -- Szabványos okosotthon-protokoll.}
+A node a Matter szabványon keresztül kapcsolódik az okosotthon-vezérlőhöz (\ref{ch:hatter}.~fejezet). A node
+Matter-hídként (bridge) működik: a hídon belül minden modul külön eszközként jelenik meg, így egy LED-modul
+ugyanúgy lámpaként, egy bemeneti modul ugyanúgy érzékelőként látszik, mint bármely más gyártó Matter-eszköze. A
+szabvány szerint a node így bármely Matter-vezérlővel (például Home Assistant, Google Home, Apple Home)
+használható. \emph{Korlát:} az első változatot csak Home Assistanttel teszteltem, és a node tesztelésre szánt
+gyártó- és termékazonosítóval, Matter-tanúsítvány nélkül működik; ilyen eszközt a vezérlők egy része csak
+fejlesztői beállítás mellett párosít.
+
+\paragraph{B2 -- Többféle hálózat.}
+A node-nak a telepítés helyétől függően többféle hálózaton kell tudnia kapcsolódni. A vezérlő mikrokontrollere
+Wi-Fi- és Thread-rádiót is tartalmaz, a lapra pedig opcionálisan Ethernet-csatlakozás is beültethető, így a
+node Thread-, Wi-Fi- vagy vezetékes Ethernet-kapcsolattal is működhet. A Thread kis fogyasztású hálós (mesh) hálózat, amelyhez határátjáró (border router) szükséges
+(\ref{sec:thread}.~szakasz). A
+Wi-Fi és a Thread ugyanazon a 2,4~GHz-es rádión osztozik, ezért egyszerre csak időosztással működhetnek, az
+Ethernet és a Thread viszont párhuzamosan is használható. A vezérlőn ezen felül egy LoRa-rádió helye is ki van
+alakítva. A LoRa nagy hatótávolságú, kis adatsebességű és kis fogyasztású rádiókapcsolat, amellyel két
+LoRa-rádióval felszerelt vezérlő közvetlenül kommunikálhat egymással. Így egy olyan távoli node is a rendszer
+része lehet -- például egy kertben, a Wi-Fi és a Thread hatótávolságán kívül --, amely csak LoRa-kapcsolattal
+rendelkezik: a házi hálózatra csatlakozó vezérlő átjáróként továbbítja az üzeneteit a Matter-hálózat felé. Az
+első változatban a LoRa-rádió nincs beültetve.
+
+\paragraph{B3 -- Nyitott modulbusz.}
+A modulok és a vezérlő CAN-buszon, saját protokollal kommunikálnak. A protokoll a CANopen ipari szabvány
+fogalmaira épül (életjel, regiszterelérés, eseményüzenetek, azonosító alapú címkiosztás), de nem valósítja meg a
+teljes szabványt. Minden modul egységes regisztertáblában írja le magát: ebből olvasható ki a típusa, hardver- és
+firmware-verziója, képességei és állapota. A protokoll független a modulok mikrokontrollerétől: a hardverfüggő
+részek (CAN, PWM, flash) egy vékony rétegben különülnek el, így új modul más mikrokontrollerrel is készülhet. A
+protokoll leírását a \ref{ch:firmware}.~fejezet tartalmazza, így a rendszerhez más is fejleszthet modult.
+
+\paragraph{B4 -- Szabványos terhelés és érzékelők.}
+A modulok széles körben kapható, szabványos eszközök bekötését teszik lehetővé, nem egy adott gyártó termékeit.
+A LED-modul bármilyen 12 vagy 24~V-os LED-szalagot meghajt: hat csatornája két RGB-, három kétszínű fehér (CCT), hat egyszínű szalagként, vagy bármilyen egyéb, tetszőleges módon csoportosítható. A relémodul érintkezői potenciálmentesek (a modul áramköreitől elválasztottak), így bármilyen, a relé
+terhelhetőségén belüli fogyasztót kapcsolhatnak. Az általános bemeneti modul kapcsoló jellegű (Hall-érzékelő,
+reed-kapcsoló, mozgásérzékelő, nyomógomb) és analóg érzékelőket is fogad; az 5, 12 vagy 24~V-os jelekhez a
+bemenetenként előkészített feszültségosztót kell beültetni. Ezen felül egy I\textsuperscript{2}C-csatlakozón külső
+digitális érzékelő is köthető rá.
+
+%----------------------------------------------------------------------------
+\subsection{C -- Könnyen üzembe helyezhető és bővíthető}\label{sec:kov-C}
+%----------------------------------------------------------------------------
+\kovag{C}{A C ág (könnyen üzembe helyezhető és bővíthető): követelmények és a v1 megoldásai}
+
+A C ág (\ref{fig:kovetelmenyfa-C}.~ábra) arra vonatkozik, hogy a rendszert kevés kézi beállítással lehessen
+üzembe helyezni, később bővíteni és karbantartani. Az üzembe helyezés itt a logikai oldalt jelenti -- a modulok
+felismerését és a vezérlőhöz való csatlakozását --, a fizikai beépítéssel az F ág foglalkozik. A
+modularitás ebben a megközelítésben nem önálló követelmény, hanem a bővíthetőség eszköze.
+
+\paragraph{C1 -- Modulra bontás.}
+Egy node egy vezérlőből és a hozzá láncba fűzött modulokból áll, és minden modul egyetlen feladatot lát el
+(LED-meghajtás, relés kapcsolás, bemenetek figyelése). Egy új funkcióhoz így nem kell a meglévő eszközt
+áttervezni, elég egy újabb modult a láncra fűzni; ha például több bemenetre van szükség, egy második bemeneti
+modul kerül a láncra, nem egy bővítőpanel. A modulok közös része (modulmag) mindegyiken azonos. Minden lapon
+két átmenő buszcsatlakozó van, így a vezérlő a lánc végére és közepére is kerülhet; a busz lezárását (egy 120~$\Omega$-os ellenállást a két buszvezeték
+között) a lánc két végén egy-egy átkötés (jumper) kapcsolja be, külön lezáró dugó nélkül.
+
+\paragraph{C2 -- Automatikus csatlakozás.}
+Egy új modul kézi beállítás nélkül jelenik meg a rendszerben. A modul a mikrokontrollere gyárilag egyedi
+azonosítója (UID) alapján automatikusan buszcímet kap, a regisztertáblájából pedig a vezérlő kiolvassa, milyen
+típusú modulról van szó és mire képes. Ebből a vezérlő létrehozza a modulhoz tartozó Matter-eszközt, így az új
+modul a Matter-hálózatban a node újrapárosítása nélkül jelenik meg. Ha egy modul kiesik vagy eltávolítják, az
+okosotthon-vezérlőben ,,nem elérhető'' állapotba kerül, de az eszköz és a rá épülő automatizálások megmaradnak.
+\emph{Korlát:} az újrapárosítás nélküli bővítéshez az okosotthon-vezérlőnek kezelnie kell a híd futás közben
+megjelenő új eszközeit.
+
+\paragraph{C3 -- Egy helyről karbantartható.}
+A rendszer firmware-je a hálózaton keresztül (OTA, \emph{over-the-air}) frissíthető, a lapok kiszerelése és
+programozó csatlakoztatása nélkül. A vezérlő flash-memóriájában két firmware-terület van: az új változat mindig
+a nem futó területre íródik, és a vezérlő csak ellenőrzés után indítja el, így egy megszakadt frissítés után a
+korábbi változat fut tovább. A modulok firmware-jét a vezérlő a buszon keresztül juttatja el a modulokhoz, így
+nem kell minden modult egyenként programozóval felkeresni. Ehhez a vezérlő mikrokontrollere a nagyobb, 8~MB-os
+flash-memóriájú változatot kapta: a két saját firmware-terület mellett így a modulok firmware-képei is elférnek
+benne. A modulok állapota és diagnosztikai adatai (hőmérséklet, hibák, hardver- és
+firmware-verzió) ugyanabból a regisztertáblából olvashatók ki, így egy node összes modulja egy helyről
+felügyelhető. Az adatok előállításával -- a hibák felismerésével -- a \ref{sec:kov-D}.~alfejezet foglalkozik.
+
+%----------------------------------------------------------------------------
+\subsection{D -- Megbízható, jó minőségű működés}\label{sec:kov-D}
+%----------------------------------------------------------------------------
+\kovag{D}{A D ág (megbízható, jó minőségű működés): követelmények és a v1 megoldásai}
+
+A D ág (\ref{fig:kovetelmenyfa-D}.~ábra) a mindennapi használat minőségére vonatkozik: egy hiba ne állítsa le
+az egész rendszert, a rendszer azonnal reagáljon, a kimenetek (különösen a világítás) jó minőségben működjenek,
+és a rendszer maga ismerje fel a hibáit.
+
+\paragraph{D1 -- Egy rész kiesése nem állítja le a többit.}
+A rendszer egyik része -- modul, busz, vezérlő, okosotthon-vezérlő vagy internetkapcsolat -- sem lehet olyan,
+amelynek kiesése az egészet leállítja. Ha a busz vagy a vezérlő kiesik, a modulok megtartják az utolsó
+állapotukat, így például a világítás nem alszik el. A hiteles állapotot a vezérlő tárolja, és egy modul
+újraindulásakor visszaküldi neki. Teljes áramszünet után a Matter szabvány szerinti indulási viselkedés
+érvényes: a felhasználó kimenetenként beállíthatja, hogy kikapcsolt, bekapcsolt vagy a korábbi állapotban
+induljon; a LED-kimenetek alapértelmezés szerint kikapcsolva indulnak. Egy kiesett modul az
+okosotthon-vezérlőben ,,nem elérhető'' állapotba kerül, a többi modul működését nem befolyásolja. A busz
+zárlata vagy félredugása a vezérlőt nem viszi magával: a modulok tápját egy áramkorlátozó, túlfeszültség ellen
+is védő elektronikus biztosíték (eFuse) adja, így a vezérlő és a hálózati kapcsolata tovább működik. Mivel a
+Matter helyi hálózati protokoll, a rendszer internetkapcsolat és felhőszolgáltatás nélkül is működik.
+
+A megbízható működéshez az is hozzátartozik, hogy a rendszer elektromágneses zavarok mellett is működjön, és
+maga se zavarjon más eszközöket (EMC). Ehhez a kereskedelmi termékekben is alkalmazott olcsó tervezési
+normákat használtam:
+\begin{itemize}
+	\item \emph{Eltolt fázisú kapcsolás:} ha a LED-csatornák egyszerre kapcsolnának be, az áramugrásaik
+	összeadódnának, és a tápon nagy áramimpulzusok jelennének meg. Eltolt fázisban az impulzusok szétoszlanak,
+	így kisebb a bemeneti pufferkondenzátor terhelése és a betápkábelen visszajutó zavar.
+	\item \emph{Lassított kapcsolási élek:} minél gyorsabb egy kapcsolási él, annál több nagyfrekvenciás
+	összetevőt tartalmaz. A tranzisztorok vezérlőjelének kissé lassított éle csökkenti ezeket, cserébe a
+	kapcsolási veszteség valamivel nő.
+	\item \emph{Kis áramhurkok:} a gyorsan változó áramot vezető hurok antennaként sugároz, annál erősebben,
+	minél nagyobb a területe. Ezért a NYÁK-on a kapcsolóüzemű tápegységek és a LED-kimenetek áramútjai rövidek, és
+	alattuk összefüggő földsík van.
+	\item \emph{Szűrőalkatrészek helye:} a LED-kimenetek csillapító tagjai (snubber) a kapcsoláskor fellépő
+	lengéseket csillapítják, a CAN-busz közös módusú fojtója pedig a buszvezetékekre egyformán ráülő zavarokat
+	szűri. Hogy szükség van-e rájuk, csak méréssel dönthető el, ezért egyelőre csak a helyük van meg.
+\end{itemize}
+\emph{Korlát:} EMC-mérés nem készült, így a szabványos
+megfelelés nincs igazolva.
+
+\paragraph{D2 -- Azonnali reakció.}
+A modulok eseményvezérelten kommunikálnak: egy esemény (például egy ajtónyitás) bekövetkeztekor a modul
+magától üzenetet küld, nem a vezérlő kérdezi le ciklikusan. A CAN-busz az üzeneteket prioritás szerint juttatja
+a buszra, így egy sürgős esemény nem várakozik a kevésbé fontos forgalom miatt.
+
+\paragraph{D3 -- Jó minőségű kimenet.}
+A LED-modul 25~kHz-es PWM-frekvenciával kapcsol, ami az emberi hallástartomány fölött van: a kapcsolás nem okoz
+hallható zajt, és a fény kamerán sem villog. A frekvencia felső határát a kapcsolótranzisztorok
+melegedése adja. Egy tranzisztor vesztesége két részből áll: a bekapcsolt állapot vezetési veszteségéből és a
+kapcsolások közbeni veszteségből, amely a frekvenciával arányos:
+\begin{equation}
+	P \approx D \cdot I^2 \cdot R_\mathrm{DS(on)} + \frac{1}{2} \cdot U \cdot I \cdot (t_\mathrm{r} + t_\mathrm{f})
+	\cdot f_\mathrm{PWM},
+	\label{eq:fet-veszteseg}
+\end{equation}
+ahol $D$ a kitöltési tényező, $I$ a csatorna árama, $R_\mathrm{DS(on)}$ a tranzisztor bekapcsolt állapotú
+ellenállása, $U$ a tápfeszültség, $t_\mathrm{r}$ és $t_\mathrm{f}$ a be- és kikapcsolás ideje, $f_\mathrm{PWM}$
+pedig a kapcsolási frekvencia~\cite{Graovac06}. A legrosszabb esetben ($D = 1$, $I = 10$~A, meleg tranzisztornál
+$R_\mathrm{DS(on)} \approx 13$~m$\Omega$, $U = 24$~V, $t_\mathrm{r} + t_\mathrm{f} \approx 100$~ns) a vezetési
+veszteség kb. 1,3~W, a kapcsolási veszteség 25~kHz-en viszont csak kb. 0,03~W. A 25~kHz tehát elég magas ahhoz,
+hogy ne legyen hallható, és elég alacsony ahhoz, hogy a kapcsolási veszteség elhanyagolható maradjon;
+tízszeres frekvencián már kb. 0,3~W-tal nőne egy tranzisztor melegedése.
+% Számítás: R_DS(on) 8,5 mΩ @ 25 °C (NCE6080K) × ~1,6 melegen ≈ 13 mΩ; t_r + t_f becslés (12 V-os gate-meghajtó,
+% 10 Ω-os gate-ellenállás); 0,5 · 24 · 10 · 100e-9 · 25e3 = 0,03 W. Vö. D99: ~1,3–1,5 W / FET 10 A-en.
+A halványítás kis fényerőn is sima: a firmware a fényerőt 16 bites
+skálán, az emberi szem érzékenységét követő görbe szerint állítja, a PWM lépései között pedig a kitöltési
+tényezőt finoman váltogatja (dithering), így a legkisebb fényerőn sem látszanak lépcsők. A fényerő-változások
+fokozatosak, bekapcsoláskor a kimenet villanás nélkül indul.
+
+\paragraph{D4 -- Hibafelismerés, öndiagnosztika.}
+A modulok a saját lapjukon ismerik fel a hibákat. A LED-modul csatornánként méri a kapcsolótranzisztor
+kimeneti feszültségét, és ebből felismeri a kiolvadt biztosítékot, az átütött (zárlatos) tranzisztort és a
+hiányzó szalagot; ezen felül méri a lap hőmérsékletét és a betáp-feszültséget. Minden modul méri a buszról
+kapott tápfeszültséget is. A felismert hibák a modul regisztertáblájába kerülnek, ahonnan a vezérlő egy helyről
+kiolvassa őket.
+
+%----------------------------------------------------------------------------
+\subsection{E -- Biztonságos}\label{sec:kov-E}
+%----------------------------------------------------------------------------
+\kovag{E}{Az E ág (biztonságos): követelmények és a v1 megoldásai}
+
+A rendszer lakásba, álmennyezetbe és elosztószekrénybe kerül, egy része hálózati feszültséget kapcsol, a
+LED-modulon pedig akár 15~A is folyik. Az E ág (\ref{fig:kovetelmenyfa-E}.~ábra) követelményei ezért arra
+irányulnak, hogy a rendszer ne okozhasson áramütést vagy tüzet, se normál működésben, se hiba vagy hibás bekötés
+esetén.
+
+\paragraph{E1 -- Érintésvédelem.}
+A rendszer biztonsági törpefeszültségről (SELV, 12--26~V) működik, így a vezérlő és a modulok nagy része
+érintésvédelmi szempontból nem veszélyes. Hálózati feszültség csak a relémodul kimenetein jelenik meg. A relék a
+tekercs és az érintkezők között megerősített szigetelést biztosítanak, a NYÁK-on pedig a 230~V-os rész legalább
+8~mm-es kúszóúttal és légközzel van elválasztva a törpefeszültségű résztől: a relék alatt a lapba mart horony
+növeli a kúszóutat, és a 230~V-os rész környezetében a belső rézrétegeken sincs vezető. A relémodul helye az
+elosztódoboz, ahol a hálózati vezetékek egyébként is vannak.
+
+\paragraph{E2 -- Tűzvédelem.}
+A tűzvédelem több, egymásra épülő rétegből áll, így egy réteg hibája esetén a következő még véd:
+\begin{enumerate}
+	\item \emph{Biztosítékok:} a táp oldalán biztosíték védi a vezetékeket, a LED-modulon a főbiztosíték mellett
+	a három kimeneti blokk is saját biztosítékot kap, amelynek értéke a bekötött szalaghoz igazodik. Egy csatorna
+	legfeljebb 10~A-rel, a teljes modul legfeljebb 15~A-rel terhelhető. A biztosítékok tartósan csak
+	névleges áramuk kb. 75\,\%-ával terhelhetők, ezért a terheléseket ehhez méreteztem.
+	\item \emph{Hardveres túláram-lekapcsolás:} a LED-modul közös árammérésének jelét a mikrokontroller
+	beépített komparátora egy beállítható küszöbbel hasonlítja össze. Túllépéskor a komparátor a PWM-időzítők
+	vészleállító bemenetén keresztül azonnal lekapcsolja az összes kimenetet, a firmware közreműködése nélkül.
+	\item \emph{Hőmérés:} a firmware a lap hőmérséklete alapján csökkenti a teljesítményt vagy lekapcsol.
+\end{enumerate}
+Ezek mellett a nagyáramú utakat is a melegedésre méreteztem: a kapcsolótranzisztorok hőjét rézfelületek és
+átmenőfuratok vezetik el, a nagyáramú vezetősávokra pedig beültetéskor rézhuzal kerül. Álmennyezetbe vagy
+tetőtérbe nem éghető dobozba szerelés indokolt.
+
+\paragraph{E3 -- Biztonságos alapállapot.}
+Bekapcsoláskor, a firmware indulása alatt, sőt firmware nélkül is minden kimenet kikapcsolt állapotban van: a
+kimenetek meghajtóit ellenállások tartják kikapcsolva, amíg a mikrokontroller aktívan be nem kapcsolja őket, a
+CAN-adók bemenete pedig úgy van bekötve, hogy egy induló modul ne zavarja a buszt. Ha egy modul típusa nincs
+beállítva, a modul minden kimenetét kikapcsolva tartja. A relémodul méri a tápfeszültségét, és ha a reléi
+tekercsfeszültségénél kisebb tápot kap (például 24~V-os relék 12~V-os tápon), nem kapcsolja be őket, mert a relé
+ilyenkor nem húzna meg biztosan.
+
+\paragraph{E4 -- Védelem hibás bekötés ellen.}
+A gyakori bekötési hibák ellen hardveres védelem van. Fordított polaritású tápnál a föld ágába kötött tranzisztor
+zár, így a hibás bekötés nem okoz kárt. A busz zárlatánál vagy felcserélt polaritásnál a modulok tápját adó elektronikus
+biztosíték (eFuse) 2~A-re korlátozza az áramot, és a túlfeszültséget is levágja, így nem melegszik túl és nem sérül
+semmi. A LED-modul le van választva a buszról, így a tápföld szakadásakor sem
+folyhat a szalag árama a buszon keresztül. Ami ellen nincs hardveres védelem, arra bekötési szabály vonatkozik: a
+tápegység feszültségét legfeljebb 26~V-ra kell állítani, mert ez a vezérlő tápátalakítójának biztonságos határa; a láncot pedig csak áramtalanítva szabad bővíteni (lásd lent). A buszon nincs 24~V, ezért a busz 24~V-os félredugása ellen nincs
+védelem; a busz és a táp csatlakozója eltérő, így össze sem téveszthetők.
+
+Az áramtalanított bővítésnek három oka van. Először: a busz csatlakozójának nincs hosszabbított földérintkezője,
+mint például az USB-nek, ezért bedugáskor a tápláb vagy a CAN-lábak a földnél korábban is érintkezhetnek; a
+modul földje ilyenkor egy pillanatra lebeg, és az áram a CAN-vezetékeken, a védődiódákon keresztül keres utat,
+ami az adó-vevőt károsíthatja. Másodszor: a bedugott modul bemeneti kondenzátorai a feszültség alatt álló
+buszról töltődnek fel, a nagy áramlökés pedig az eFuse áramkorlátját kioldhatja, ami a busz összes modulját
+újraindítja. Harmadszor: a nem leválasztott moduloknál, ha a modul saját tápja már be van kötve, de a busz földje
+még nincs (vagy fordítva), a modul tápárama átmenetileg a busz vékony földvezetékén keresztül záródhat.
+
+%----------------------------------------------------------------------------
+\subsection{F -- Beépíthető}\label{sec:kov-F}
+%----------------------------------------------------------------------------
+\kovag{F}{Az F ág (beépíthető): követelmények és a v1 megoldásai}
+
+Az F ág (\ref{fig:kovetelmenyfa-F}.~ábra) a fizikai beépítésre vonatkozik: a node-ot a villanyszerelésben
+szokásos módon, szabványos helyre lehessen beszerelni és bekötni, és beépítve is jól működjön.
+
+\paragraph{F1 -- Szabványos házban, elosztószekrényben.}
+Mind a négy lap a DIN-sínre szerelhető, moduláris készülékházak szabványos formájára (DIN~43880) készült, amelyet
+a kismegszakítók és más sorolható készülékek is használnak; így a node elosztószekrénybe, a többi készülék mellé
+szerelhető. Mind a négy lap mérete azonos (86,5~$\times$~68~mm), és négy modulszélességű (kb. 70~mm széles)
+házba illeszkedik. A modulok a vezérlő mellett, rövid láncban helyezkednek el, a relémodul pedig az elosztódobozba
+kerül. A lánc hosszát nem a CAN-busz, hanem a buszon továbbított 5~V-os táp feszültségesése korlátozza; a
+busz vezetékeivel számolva ez kb. 3~m-es láncot engedne meg. Az első változat lapjai egyelőre egy saját tervezésű, 3D-nyomtatott házba kerülnek; a
+DIN-sínes ház a későbbi cél.
+
+\paragraph{F2 -- Egyszerű bekötés a terepen.}
+A csatlakozók elrendezése a DIN-házak szokásos felépítését követi: a felső oldalon a táp, a busz és a lezáró
+átkötés, az alsó oldalon a terepi csatlakozók (LED-kimenetek, relékimenetek, érzékelők) vannak, így a vezetékek
+a szekrény kábelcsatornáiba vezethetők, és a törpefeszültség és a 230~V természetes módon külön oldalra kerül. A
+táp- és terhelésvezetékek sorkapcsokba köthetők, érvéghüvellyel. Az általános bemeneti modulon minden érzékelő
+saját, kis csatlakozót kap, így egy érzékelő cseréjéhez nem kell a többit kikötni. A busz és az érzékelők
+csatlakozója eltérő méretű, így nem dughatók össze.
+
+\paragraph{F3 -- Beépítve is működik a rádió.}
+A fém elosztószekrény árnyékolja a rádiójeleket, ezért a vezérlő rádiómodulja két változatban is beültethető
+ugyanarra a helyre: beépített antennával, illetve külső antenna csatlakoztatására alkalmas kivitelben, amelynek
+antennája a szekrényen kívülre vezethető. A beépített antenna alatt a NYÁK egyik rétegén sincs réz, hogy az ne
+rontsa az antenna sugárzását. Ha a rádiókapcsolat így sem megfelelő, a node vezetékes Ethernet-kapcsolattal is
+működhet.
+
+\paragraph{F4 -- Beépítve is látható az állapot.}
+A beépített node állapota a ház előlapján, fényvezetőkön át látható LED-ekről leolvasható. A vezérlőn egy
+többszínű állapot-LED és egy tápfeszültség-jelző LED van, a LED-modulon pedig csatornánként egy-egy LED mutatja,
+hogy a csatorna be van-e kapcsolva, és hogy van-e rajta szalag. Így egy hiba a szekrény kinyitásával, műszer
+nélkül is behatárolható.
+
+%----------------------------------------------------------------------------
+\subsection{G -- Megvalósítható a határidőig}\label{sec:kov-G}
+%----------------------------------------------------------------------------
+\kovag{G}{A G ág (megvalósítható a határidőig): követelmények és a v1 megoldásai}
+
+A rendszert egyetlen félév alatt, egyedül kellett megterveznem, legyártatnom, beültetnem és felprogramoznom. A
+G ág (\ref{fig:kovetelmenyfa-G}.~ábra) követelményei ezért arra irányulnak, hogy a terv a határidőig
+megvalósítható legyen, és közben is mindig legyen bemutatható, működő állapot.
+
+\paragraph{G1 -- Kész, ismert alapokra épül.}
+A vezérlő firmware-je a mikrokontroller gyártójának Matter-fejlesztőkészletére épül, amelyhez kész, működő
+példaprogramok tartoznak; a Matter-protokollt így nem kellett nulláról megvalósítani. Az alkatrészek kiválasztásánál
+a már meglévő és ismert típusokat részesítettem előnyben.
+
+\paragraph{G2 -- Egyszerű első változat.}
+Ami a határidőbe nem fér bele, az a második változatra marad: ilyen a fogyasztásmérés, a LoRa-kapcsolat és a PoE táplálás. A korábban tervezett hangvezérlő funkció teljesen kikerült a
+rendszerből, mert önálló, saját Wi-Fi-kapcsolattal rendelkező eszközként egyszerűbben megvalósítható. A későbbi
+bővítések helye a lapokon már megvan, így ezek nem igényelnek új NYÁK-ot.
+
+\paragraph{G3 -- Saját kézzel gyártható és beültethető.}
+A lapokat úgy terveztem, hogy kézzel, saját eszközökkel beültethetők legyenek: négyrétegű NYÁK-ok, felületszerelt
+alkatrészek csak a felső oldalon, így egyetlen forrasztópaszta-sablonnal (stencil) és egy reflow-ciklussal
+beültethetők. A NYÁK-tervezésnél a gyártó tervezési szabályait követtem, így a lapok gyártása nem igényelt
+egyedi technológiát. Minden lapon mérőpontok segítik az élesztést és a hibakeresést. A közös modulmag
+miatt a modulok mikrokontrolleres részét csak egyszer kell megtervezni és éleszteni.
+
+\paragraph{G4 -- Fokozatosan bemutatható.}
+A fejlesztés hardveren tesztelt mérföldkövekben halad: minden mérföldkő egy működő, visszaállítható állapot a
+verziókezelő rendszerben. Az első mérföldkő egy gyors, előre elkészített szoftverkeretrendszerrel (ESPHome)
+készült vezérlő-demó volt, a második a Matter-alapú vezérlő, amely Thread-hálózaton keresztül a Home
+Assistanthez csatlakozik. Így a projekt minden szakaszában van bemutatható eredmény, akkor is, ha egy későbbi
+lépés elakad.
+% TODO kép: fotó a prototípusról (cp-02: a Matter-alapú vezérlő Thread-en a Home Assistantben)
+% \begin{figure}[H]
+% 	\centering
+% 	\includegraphics[width=0.8\textwidth]{figures/prototipus-cp02.jpg}
+% 	\caption{A Matter-alapú vezérlő prototípusa}
+% 	\label{fig:prototipus-cp02}
+% \end{figure}
+
+%----------------------------------------------------------------------------
+\section{Architektúra}\label{sec:architektura}
+%----------------------------------------------------------------------------
+
+A rendszer felépítését a \ref{fig:rendszer}.~ábra mutatja. Az alapegység a node: egy vezérlő és a hozzá láncban
+csatlakozó modulok. A vezérlő Thread-, Wi-Fi- vagy Ethernet-kapcsolattal csatlakozik a helyi hálózathoz, és azon
+keresztül Matter-protokollal az okosotthon-vezérlőhöz. Egy otthonban több node is működhet, mindegyik a saját
+helyén, egymástól függetlenül.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{figures/rendszer-blokk.pdf}
+	\caption{A rendszer felépítése}
+	\label{fig:rendszer}
+\end{figure}
+
+A modulok egy-egy feladatot látnak el: a LED-modul LED-szalagokat hajt meg, a relémodul fogyasztókat kapcsol, a
+bemeneti modul érzékelők jeleit fogadja. Minden modulnak saját mikrokontrollere van, amely a modul feladatát
+helyben végzi el (PWM-jel előállítása, mérés, események figyelése), és a modulbuszon keresztül kommunikál a
+vezérlővel. A vezérlő a modulok és a Matter-hálózat között közvetít: a modulokat a Matter felé egy-egy önálló
+eszközként jeleníti meg, a beérkező parancsokat pedig a megfelelő modulnak továbbítja.
+
+A feladatok így két szintre oszlanak. A vezérlő végzi a hálózati kommunikációt és a modulok nyilvántartását, de
+a kimenetek közvetlen vezérlésében és védelmében nem vesz részt; a modulok pedig a hálózatról nem tudnak, csak a
+buszt ismerik. Ennek köszönhető, hogy a vezérlő vagy a hálózat kiesésekor a modulok tovább működnek, és
+hogy új modultípus a vezérlő hardverének módosítása nélkül adható a rendszerhez.
+
+%----------------------------------------------------------------------------
+\section{A modulbusz}\label{sec:modulbusz}
+%----------------------------------------------------------------------------
+
+A vezérlő és a modulok négyeres buszon kapcsolódnak egymáshoz (\ref{fig:busz}.~ábra). Minden lapon két,
+párhuzamosan kötött buszcsatlakozó van, így a busz modulról modulra halad végig a láncon. A négy vezeték:
+\begin{itemize}
+	\item \emph{5~V és föld:} a modulok logikai tápja. Ezt a vezérlő állítja elő a 12--26~V-os tápból.
+	\item \emph{CAN\_H és CAN\_L:} a CAN-busz differenciális vezetékpárja.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{figures/rendszer-busz.pdf}
+	\caption{A modulbusz bekötése}
+	\label{fig:busz}
+\end{figure}
+
+A buszon csak a logikai táp és a kommunikáció halad: a nagy áramú terhelések (LED-szalagok, relétekercsek) a
+modul saját sorkapcsán kapják a tápot, így a 12--26~V a buszon nem jelenik meg, a busz vékony vezetékein pedig
+legfeljebb 2~A folyik. Az 5~V-os tápot a vezérlő USB-csatlakozóról is elő tudja állítani, így egy-két modul
+asztali teszteléséhez nincs szükség külön tápegységre. A busz két végén egy-egy 120~$\Omega$-os lezárást kell
+bekapcsolni. A LED-modul a buszról galvanikusan le van választva: a CAN-jeleket izolált adó-vevő, a logikai
+tápot izolált DC-DC átalakító viszi át a leválasztási határon. A relé- és a bemeneti modulon ugyanilyen
+adó-vevő van, de a két oldalt 0~$\Omega$-os ellenállások kötik össze, így ezek a modulok nincsenek leválasztva.
+
+\paragraph{Modulazonosítás.}
+Minden modul két azonosítóval rendelkezik. A modul \emph{típusát} a lapon egy ellenállásosztó kódolja: a felső
+ellenállás mindig 10~k$\Omega$, a típust az alsó ellenállás értéke adja meg (\ref{fig:hwid}.~ábra). Az osztó feszültségét a
+mikrokontroller induláskor megméri, és 16 sávba sorolja; így a firmware a lapból tudja meg, milyen modulon fut.
+A sávok kiosztását a \ref{tab:hwid}.~táblázat mutatja. Mivel az osztó és az analóg-digitális átalakító is a
+3,3~V-os tápfeszültséghez viszonyít, a mérés a táp ingadozására érzéketlen, és 1\,\%-os ellenállásokkal a sávok
+biztonságosan elkülönülnek.
+
+\begin{figure}[H]
+	\centering
+	\begin{circuitikz}[scale=0.9, transform shape]
+		\draw (0,4) node[vcc]{$+3{,}3$~V}
+			to[R, l_=$R_\mathrm{felső}$, a^=$10~\mathrm{k}\Omega$] (0,2)
+			to[R, l_=$R_\mathrm{alsó}$, a^=$715~\Omega$] (0,0) node[ground]{};
+		\draw (0,2) to[short, *-] (2,2) to[short, *-o] (3.5,2) node[right]{mikrokontroller, ADC};
+		\draw (2,2) to[C, l^=$100~\mathrm{nF}$] (2,0) node[ground]{};
+	\end{circuitikz}
+	\caption{A modultípust kódoló osztó (a LED-modul értékeivel)}
+	\label{fig:hwid}
+\end{figure}
+
+\begin{table}[H]
+	\centering
+	\caption{A modultípus kódolása (a felső ellenállás 10~k$\Omega$)}
+	\label{tab:hwid}
+	\small
+	\begin{tabular}{@{}rlrr@{}}
+		\toprule
+		Sáv & Modultípus & Alsó ellenállás & Feszültség \\
+		\midrule
+		0 & hiba (hiányzó vagy zárlatos ellenállás) & -- & 0~V \\
+		1 & LED-modul & 715~$\Omega$ & 0,22~V \\
+		2 & relémodul, 24~V-os relékkel & 1,54~k$\Omega$ & 0,44~V \\
+		3 & bemeneti modul & 2,49~k$\Omega$ & 0,66~V \\
+		4 & relémodul, 12~V-os relékkel & 3,65~k$\Omega$ & 0,88~V \\
+		5--14 & szabad, későbbi modultípusokhoz & $10~\mathrm{k}\Omega \cdot k/(15-k)$ & $k \cdot 0{,}22$~V \\
+		15 & a típust a firmware beállítása adja meg & nincs beültetve & 3,3~V \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+A 15.~sáv lehetővé teszi, hogy egy új modul a típusát kódoló ellenállás nélkül, a firmware beállításával is
+működjön; ha ilyen beállítás nincs, a modul jelentkezik a buszon, de minden kimenete kikapcsolva marad. Egy
+hasonló osztó a lap hardverváltozatát is kódolja.
+
+A modul \emph{egyedi azonosítója} a mikrokontroller gyárilag beírt, 96 bites azonosítója (UID). Ez alapján kap
+a modul automatikusan buszcímet, és ez köti össze a modult a hozzá tartozó Matter-eszközzel: a vezérlő az
+azonosító és a Matter-eszköz összerendelését a saját memóriájában tárolja, így egy újraindult vagy újra bedugott
+modul ugyanazon az eszközön jelenik meg.
+
+%----------------------------------------------------------------------------
+\section{Tervezési döntések}\label{sec:dontesek}
+%----------------------------------------------------------------------------
+
+A követelményekből több, egymással versengő megoldás is következhetett volna. Ebben a szakaszban a három
+legfontosabb architekturális döntést és indoklását mutatom be. A galvanikus leválasztás és a központi 5~V-os táp
+kialakulását a \ref{sec:kov-A}.~alfejezet írja le.
+
+\subsection{Miért CAN-busz?}
+A modulbusz kiválasztásakor három, mikrokontrollerekkel könnyen használható buszt hasonlítottam össze
+(\ref{tab:buszok}.~táblázat). Az I\textsuperscript{2}C a legegyszerűbb, de rövid, egy panelen belüli
+kapcsolatokra készült, és csak a mester kezdeményezhet kommunikációt: egy modul nem tudna magától jelezni,
+ehhez és az automatikus címkiosztáshoz külön vezetékek kellenének. Az RS-485 differenciális és nagy távolságra is
+alkalmas, de csak a fizikai réteget határozza meg: azt, hogy egyszerre ki adhat, és hogyan derülnek ki a hibás
+üzenetek, a protokollnak kellene megoldania, jellemzően a modulok ciklikus lekérdezésével. A CAN-busz ezeket
+hardverből oldja meg: bármelyik csomópont kezdeményezhet, az egyszerre adó csomópontok ütközését a busz
+prioritás szerint, adatvesztés nélkül dönti el (arbitráció), a hibás üzeneteket a hardver felismeri és
+megismétli. Differenciális jelátvitele miatt jól tűri, ha a modulok földpotenciálja a nagy terhelőáramok miatt
+kissé eltér. Végül a vezérlő és a modulok mikrokontrollerében is van beépített CAN-vezérlő, így csak egy
+adó-vevő kell hozzá.
+
+A táblázat alsó része azokat a szempontokat mutatja, amelyekben a másik két busz a kedvezőbb. A modulbusznál
+ezek nem döntőek: a lánc legfeljebb néhány méter hosszú, a modulok rövid parancsokat és méréseket küldenek,
+amelyek egy 8~bájtos CAN-üzenetbe beférnek (a firmware-frissítés több üzenetre bontva halad át), az adó-vevő
+ára pedig egy modul költségéhez képest elhanyagolható.
+
+\begin{table}[H]
+	\centering
+	\caption{A modulbusz lehetséges megoldásainak összehasonlítása}
+	\label{tab:buszok}
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{@{}llll@{}}
+		\toprule
+		& I\textsuperscript{2}C & RS-485 & CAN \\
+		\midrule
+		Ki kezdeményezhet? & csak a mester & protokolltól függ & bármelyik csomópont \\
+		Ütközéskezelés & nincs (egy mester) & a protokoll feladata & hardveres, prioritás szerint \\
+		Hibafelismerés & nyugtázás & a protokoll feladata & hardveres, automatikus ismétlés \\
+		Földeltolódás tűrése & gyenge & jó (differenciális) & jó (differenciális) \\
+		Beépített vezérlő & van & UART + irányváltás & van \\
+		Legnagyobb sebesség & 0,4--1~Mbit/s & 10~Mbit/s felett is & 1~Mbit/s \\
+		Hatótávolság & egy panelen belül & kb.~1200~m & 40~m (1~Mbit/s esetén) \\
+		Adat üzenetenként & tetszőleges & tetszőleges & legfeljebb 8~bájt \\
+		Külső adó-vevő & nem kell & kell & kell \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Miért van minden modulon saját mikrokontroller?}
+A másik lehetőség az lett volna, hogy a modulokon nincs mikrokontroller, és a vezérlő a buszon keresztül,
+bővítő- és PWM-vezérlő IC-ken át közvetlenül kezeli a kimeneteket. A saját mikrokontroller mellett a
+következők szóltak:
+\begin{itemize}
+	\item \emph{A PWM-jel előállítása:} léteznek több csatornás PWM-vezérlő IC-k, de a gyakori típusok vagy
+	csak néhány kHz-es frekvenciát tudnak, vagy kis áramú jelző-LED-ek közvetlen meghajtására készültek. A sima
+	halványítás ráadásul nem csak a PWM felbontásán múlik: kell hozzá az érzeti fényerőgörbe, a kitöltési
+	tényező váltogatása és a fokozatos átmenetek számítása, és ezt a logikát egy PWM-vezérlő IC mellett is
+	valaminek futtatnia kellene. A mikrokontroller időzítőivel mindez, a csatornák fázistolásával együtt, egy
+	helyen megoldható.
+	\item \emph{Helyi védelem:} a hardveres túláram-lekapcsolás a mikrokontroller komparátorára és
+	időzítőire épül, ezért csak a modulon belül valósítható meg.
+	\item \emph{Kiesés-tűrés és gyors reakció:} a modul a vezérlő vagy a busz kiesésekor is tartja az
+	állapotát, az eseményeket pedig helyben figyeli és magától jelzi.
+	\item \emph{Bővíthetőség:} a modul a regisztertáblájában leírja magát, így új modultípus a vezérlő
+	módosítása nélkül adható a rendszerhez.
+\end{itemize}
+A megoldás ára, hogy minden modulnak saját firmware kell, és ennek frissítését a buszon keresztül kell
+megoldani. A mikrokontroller ára egy modul költségéhez képest kicsi.
+
+\subsection{Miért Matter-híd?}
+A vezérlő és az okosotthon-vezérlő közötti kapcsolatra több lehetőség volt:
+\begin{itemize}
+	\item \emph{ESPHome:} a vezérlő mikrokontrolleréhez készült keretrendszer, amellyel gyorsan lehet
+	működő eszközt készíteni -- az első demó is ezzel készült. A Home Assistant saját protokollját
+	használja, így a rendszert egyetlen okosotthon-vezérlőhöz kötné.
+	\item \emph{Zigbee:} a vezérlő rádiója támogatja, de nem IP-alapú, külön koordinátort igényel, és a különböző
+	gyártók Zigbee-eszközei közötti együttműködés a gyakorlatban nem mindig problémamentes.
+	\item \emph{Matter, egyetlen összetett eszközként:} a modulok egyetlen eszköz részei lennének, így nem
+	lehetne őket külön elnevezni, helyiséghez rendelni, és egy modul kiesése sem jelenne meg külön.
+	\item \emph{Matter-híd:} a szabvány kifejezetten olyan eszközökre készült, amelyek más, nem Matter-alapú
+	eszközöket tesznek elérhetővé. Az áthidalt eszközök futás közben megjelenhetnek és eltűnhetnek, és
+	mindegyiknek saját elérhetőségi állapota van.
+\end{itemize}
+A Matter-híd a modulok működésére pontosan illeszkedik: minden modul önálló eszközként jelenik meg, egy új modul
+újrapárosítás nélkül adható hozzá, egy kiesett modul pedig ,,nem elérhető'' lesz, miközben a többi
+tovább működik. A választást az is támogatta, hogy a fejlesztéshez használt otthoni környezetben Home
+Assistant és Thread-határátjáró már rendelkezésre állt.

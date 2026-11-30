@@ -16,78 +16,81 @@ GYOKER = 'Moduláris okosotthon platform'
 FA = [
     ('A', 'Olcsó', [
         ('A1', 'Olcsó alkatrészek és beszerzés',
-         ['Kézben lévő készlet (STM32L433, relék)', 'Egy rendelés: NYÁK + alkatrészek',
-          'Stencil + saját beültetés'], []),
+         ['A meglévő alkatrészkészlet felhasználása', 'NYÁK és alkatrészek összevont rendelésben',
+          'Saját beültetés gépi beültetés helyett'], []),
         ('A2', 'Csak az kerül rá, ami kell',
-         ['Ethernet opcionálisan beültetve', 'Csak össz-áram mérés',
-          'Leválasztás csak a LED-modulon', 'Fogyasztásmérés, PoE: v2'], []),
+         ['Opcionális részek csak igény szerint beültetve', 'LED-modul: közös árammérés csatornánkénti helyett',
+          'Galvanikus leválasztás csak a LED-modulon'], []),
         ('A3', 'Olcsó bővíthetőség',
-         ['Beültetés nélküli helyek', 'LoRa, bővítő csatlakozó', 'Mérőpontok, EMC-alkatrészek helye'], []),
+         ['Későbbi bővítések helye beültetés nélkül', 'Hely LoRa-rádiónak és fogyasztásmérésnek',
+          'Hely EMC-szűrőalkatrészeknek'], []),
         ('A4', 'Egyszer tervezve, sokszor felhasználva',
-         ['Közös modulmag', 'Egy NYÁK-méret (86,5 × 68 mm)', 'Egy ház mind a négy laphoz'], []),
+         ['Közös modulmag minden modulon', 'Minden lap azonos méretű', 'Egyféle ház mind a négy laphoz'], []),
     ]),
     ('B', 'Kompatibilis, gyártófüggetlen', [
         ('B1', 'Szabványos okosotthon-protokoll',
-         ['Matter-híd (Aggregator + Bridged Node)', 'Bármely Matter-vezérlővel'], []),
-        ('B2', 'Többféle hálózat', ['Thread', 'Wi-Fi', 'Ethernet', 'LoRa'], []),
+         ['A vezérlő Matter-hídként működik', 'Minden modul külön Matter-eszköz', 'Bármely Matter-vezérlővel használható'], []),
+        ('B2', 'Többféle hálózat',
+         ['Thread- és Wi-Fi-kapcsolat', 'Vezetékes Ethernet (opcionális)', 'LoRa távoli node-okhoz (később)'], []),
         ('B3', 'Nyitott modulbusz',
-         ['CAN, CANopen-fogalmakkal', 'Egységes regisztertábla', 'MCU-független protokoll'], []),
+         ['CAN-busz, CANopen-alapú saját protokoll', 'Minden modul egységes regisztertáblával',
+          'A protokoll nem függ a mikrokontrollertől'], []),
         ('B4', 'Szabványos terhelés és érzékelők',
-         ['12/24 V-os LED-szalag: RGB, CCT, egyszínű', 'Kapcsoló- és analóg érzékelők',
-          'Külső I²C-érzékelő'], []),
+         ['Bármilyen 12/24 V-os LED-szalag', 'Potenciálmentes relékimenetek', 'Szabványos kapcsoló és analóg érzékelők'], []),
     ]),
     ('C', 'Könnyen üzembe helyezhető és bővíthető', [
         ('C1', 'Modulra bontás',
-         ['Egy modul = egy feladat', 'Közös modulmag', 'Több bemenet → még egy modul',
-          'Vezérlő a lánc végén vagy közepén'], []),
+         ['Minden modul egyetlen feladatot lát el', 'Bővítés újabb modul láncra fűzésével',
+          'A vezérlő a lánc bármely pontján lehet'], []),
         ('C2', 'Automatikus csatlakozás',
-         ['Címkiosztás UID alapján', 'A modul leírja magát', 'Új modul újrapárosítás nélkül',
-          'Kiesett modul: „nem elérhető”'], []),
+         ['Automatikus buszcím az egyedi azonosítóból', 'A modul közli a típusát és képességeit',
+          'Új modul Matter-újrapárosítás nélkül'], []),
         ('C3', 'Egy helyről karbantartható',
-         ['Firmware-frissítés a buszon', 'Diagnosztika a regisztertáblából'], []),
+         ['A vezérlő hálózaton frissíthető (OTA)', 'A modulok firmware-je a buszon frissíthető',
+          'Minden modul állapota egy helyről lekérdezhető'], []),
     ]),
     ('D', 'Megbízható, jó minőségű működés', [
         ('D1', 'Egy rész kiesése nem állítja le a többit',
-         ['A modul tartja az állapotát', 'Internet nélkül is működik', 'eFuse a buszon',
-          'Áramszünet után Matter szerint'], []),
-        ('D2', 'Azonnali reakció', ['A modul magától jelez eseményt'], []),
+         ['Vezérlő-kiesésnél a modul tartja az állapotát', 'Internet nélkül is működik',
+          'Buszzárlat nem állítja le a vezérlőt'], []),
+        ('D2', 'Azonnali reakció', ['A modul az eseményt azonnal, magától jelzi', 'Sürgős üzenet elsőbbséggel'], []),
         ('D3', 'Jó minőségű kimenet',
-         ['PWM 20 kHz felett', 'Sima halványítás kis fényerőn', 'Bekapcsoláskor nincs villanás'], []),
+         ['Hallhatatlan, kamerán nem villogó PWM', 'Lépcsőmentes halványítás kis fényerőn is',
+          'Bekapcsoláskor nincs felvillanás'], []),
         ('D4', 'Hibafelismerés, öndiagnosztika',
-         ['Kiégett biztosíték, átütött FET, hiányzó szalag', 'Hőmérés', 'Tápfeszültségek mérése'], []),
+         ['Kiégett biztosíték, zárlatos FET, hiányzó szalag felismerése', 'Tápfeszültségek és hőmérséklet mérése'], []),
     ]),
     ('E', 'Biztonságos', [
         ('E1', 'Érintésvédelem',
-         ['Törpefeszültség (SELV, 12–26 V)', '230 V csak a relémodulon, ≥ 8 mm-re', 'Relémodul elosztódobozban'], []),
+         ['Törpefeszültségű táp (12–26 V)', '230 V csak a relémodulon, elválasztva', 'A relémodul az elosztódobozba kerül'], []),
         ('E2', 'Tűzvédelem',
-         ['1. Biztosítékok: ≤ 10 A csatornánként, ≤ 15 A összesen', '2. Hardveres túláram-lekapcsolás', '3. Firmware-hőmérés'], []),
+         ['1. Biztosítékok a terheléshez igazítva', '2. Hardveres túláram-lekapcsolás', '3. Hőmérséklet-figyelés a firmware-ben'], []),
         ('E3', 'Biztonságos alapállapot',
-         ['Bekapcsoláskor minden kimenet KI', 'Firmware nélkül is KI', 'Ismeretlen modultípus → KI',
-          '12 V-on a 24 V-os relé tiltva'], []),
+         ['Bekapcsoláskor minden kimenet kikapcsolva', 'Firmware nélkül is kikapcsolva',
+          'Ismeretlen modultípusnál a kimenetek tiltva'], []),
         ('E4', 'Védelem hibás bekötés ellen',
-         ['Fordított polaritás: N-FET', 'Busz-zárlat: eFuse, 2 A', 'LED-modul leválasztva a busztól'], []),
+         ['Fordított polaritás elleni védelem', 'Áramkorlát a busz zárlatánál', 'A LED-modul leválasztva a buszról'], []),
     ]),
     ('F', 'Beépíthető', [
         ('F1', 'Szabványos házban, elosztószekrényben',
-         ['DIN-sín, 4 modulszélesség', 'Egyelőre 3D-nyomtatott házban', 'Modulok rövid láncban'], []),
+         ['DIN-sínes ház, 4 modulszélesség', 'A modulok rövid láncban a vezérlő mellett', 'A prototípus 3D-nyomtatott házban'], []),
         ('F2', 'Egyszerű bekötés a terepen',
-         ['Felül táp és busz, alul terepi csatlakozók', 'Sorkapocs érvéghüvellyel',
-          'Érzékelőnként külön csatlakozó', 'A busz és az érzékelő nem dugható össze'], []),
+         ['Felül táp és busz, alul a terepi csatlakozók', 'Sorkapcsok, érzékelőnként külön csatlakozó',
+          'A busz és az érzékelők csatlakozója nem téveszthető össze'], []),
         ('F3', 'Beépítve is működik a rádió',
-         ['Külső antennás modul fém szekrénybe', 'Az antenna alatt nincs réz', 'Vagy Ethernet'], []),
+         ['Külső antennás rádiómodul fém szekrényhez', 'Gyenge rádiókapcsolatnál vezetékes Ethernet'], []),
         ('F4', 'Beépítve is látható az állapot',
-         ['Állapot-LED-ek fényvezetővel', 'RGB- és táp-LED a vezérlőn', 'Csatornánkénti LED-ek'], []),
+         ['Állapot-LED-ek az előlapon, fényvezetővel', 'Csatornánkénti LED-ek a LED-modulon'], []),
     ]),
     ('G', 'Megvalósítható a határidőig', [
         ('G1', 'Kész, ismert alapokra épül',
-         ['Matter-fejlesztőkészlet kész példákkal'], []),
-        ('G2', 'Egyszerű v1', ['Ami nem fér bele: v2', 'Az audió kimaradt'], []),
+         ['A gyártó Matter-fejlesztőkészlete kész példákkal', 'Ismert, már használt alkatrészek'], []),
+        ('G2', 'Egyszerű első változat', ['Ami nem fér bele, a 2. változatba kerül', 'A hangvezérlés kimaradt'], []),
         ('G3', 'Saját kézzel gyártható és beültethető',
-         ['4 réteg, SMD csak felül', 'Stencil + reflow-kemence', 'A gyártó szabályai szerint',
-          'Mérőpontok az élesztéshez'], []),
+         ['Alkatrészek csak a felső oldalon', 'Beültetés stencillel és reflow-kemencével', 'Mérőpontok az élesztéshez'], []),
         ('G4', 'Fokozatosan bemutatható',
-         ['Hardveren tesztelt mérföldkövek', 'ESPHome-demó', 'Matter/Thread a Home Assistantben',
-          '(+ A4: közös modulmag)'], []),
+         ['Hardveren tesztelt mérföldkövek', '1. mérföldkő: ESPHome-os vezérlő-demó',
+          '2. mérföldkő: Matter-vezérlő a Home Assistantben'], []),
     ]),
 ]
 
@@ -114,7 +117,7 @@ def magassag(szoveg, szel, betu, minimum):
     """Becsült dobozmagasság: Helvetica átlagos betűszélessége ~0,56 × betűméret, sormagasság ~1,2 ×."""
     tiszta = re.sub(r'<[^>]+>', '', szoveg)
     sor = len(textwrap.wrap(tiszta, max(8, int((szel - 14) / (0.56 * betu)))))
-    return max(minimum, int(sor * betu * 1.2 + 16))
+    return max(minimum, int(sor * betu * 1.2 + 12))
 
 
 class Lap:
@@ -169,20 +172,25 @@ def cimke(azon, nev):
 
 
 def attekinto():
-    """Az egész fa: gyökér, 7 ág, a levelek az águk alatt egymás alatt (a dolgozatban elforgatva, egész oldalon)."""
+    """Az egész fa sorokba rendezve: bal felül a gyökér, alatta ágonként egy sor (ág, mellette a levelei);
+    a dolgozatban \\textwidth széles, álló ábra."""
     lap = Lap('Követelményfa', 'kovetelmenyfa')
-    agw, lw, beh, lepes, betu = 175, 160, 26, 190, 15
-    teljes = 20 + lepes * (len(FA) - 1) + agw
-    lap.doboz('R0', GYOKER, (teljes + 20) // 2 - 150, 20, 300, 56, stilus(18, 'fontStyle=1;' + KEK))
-    agh = max(magassag(cimke(a, n), agw, 16, 56) for a, n, _ in FA)
-    lh = max(magassag(cimke(la, ln), lw, betu, 50) for _, _, lev in FA for la, ln, _, _ in lev)
-    for k, (azon, nev, levelek) in enumerate(FA):
-        x = 20 + lepes * k
-        lap.doboz(azon, cimke(azon, nev), x, 130, agw, agh, stilus(16))
-        lap.el_le('R0', azon)
-        for j, (lazon, lnev, _, _) in enumerate(levelek):
-            lap.doboz(lazon, cimke(lazon, lnev), x + beh, 130 + agh + 25 + (lh + 12) * j, lw, lh, stilus(betu))
-            lap.el_oldalt(azon, lazon, beh / 2)
+    agx, agw, lx, lw, res, betu = 50, 150, 220, 150, 10, 15
+    lap.doboz('R0', GYOKER, 20, 20, 320, 44, stilus(17, 'fontStyle=1;' + KEK))
+    y = 64 + 30
+    for azon, nev, levelek in FA:
+        lh = max(magassag(cimke(la, ln), lw, betu, 44) for la, ln, _, _ in levelek)
+        sinh = y + 8                    # a levelek fölötti sín
+        ly = sinh + 10
+        agh = max(magassag(cimke(azon, nev), agw, betu, 44), lh)
+        lap.doboz(azon, cimke(azon, nev), agx, ly, agw, agh, stilus(betu, 'fontStyle=1;'))
+        lap.el_oldalt('R0', azon, 15)
+        for k, (lazon, lnev, _, _) in enumerate(levelek):
+            x = lx + k * (lw + res)
+            lap.doboz(lazon, cimke(lazon, lnev), x, ly, lw, lh, stilus(betu))
+            ex = agx + agw + (lx - agx - agw) / 2
+            lap._el(azon, lazon, (1, 0.5), (0.5, 0), [(ex, ly + agh / 2), (ex, sinh), (x + lw / 2, sinh)])
+        y = ly + max(agh, lh) + 14
     return lap
 
 
@@ -197,14 +205,14 @@ def ag_lap(azon, nev, levelek):
         x = 20 + k * (lw + res)
         lap.doboz(lazon, cimke(lazon, lnev), x, 116, lw, lh, stilus(lbetu))
         lap.el_le(azon, lazon)
-        y = 116 + lh + 24
+        y = 116 + lh + 16
         for j, szoveg in enumerate(megoldasok + hatarok):
             hatar = j >= len(megoldasok)
             szoveg = tord(('Határ – ' if hatar else '') + szoveg)
-            h = magassag(szoveg, lw - beh, mbetu, 44)
+            h = magassag(szoveg, lw - beh, mbetu, 36)
             lap.doboz(f'{lazon}m{j}', szoveg, x + beh, y, lw - beh, h, stilus(mbetu, HATAR if hatar else MEGOLDAS))
             lap.el_oldalt(lazon, f'{lazon}m{j}', beh / 2)
-            y += h + 10
+            y += h + 6
     return lap
 
 
