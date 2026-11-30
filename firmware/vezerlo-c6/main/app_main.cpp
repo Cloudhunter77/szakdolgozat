@@ -2,9 +2,13 @@
  * Vezérlő v1 – Matter-híd (ESP32-C6, Thread) – #36, F1.
  *   indulás: önteszt (vezerlo-hw), Matter-node + Aggregator + a tárolt bridged endpointok (mb_init),
  *   esp_matter::start, a modulbusz feladata (vzt), konzol (saját parancsok, console.cpp; CHIP shell: `matter …`).
- * RGB LED: kék = párosításra vár, zöld = párosítva és a Thread él, sárga = nincs Thread, piros = önteszt-hiba.
+ * RGB LED: kék = párosításra vár, zöld = párosítva és a Thread él, sárga = nincs Thread, piros = önteszt-hiba,
+ * fehér = azonosítás; parancs érkezésekor rövid, halvány kék villanás (legfeljebb 0,4 s-onként).
  */
 #include <esp_err.h>
+#include <esp_timer.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/semphr.h>
 #include <esp_log.h>
 #include <nvs_flash.h>
 
@@ -34,21 +38,64 @@ using namespace chip::app::Clusters;
 void console_register(void);
 
 static bool s_post_fail, s_thread_up, s_identify;
+static volatile bool s_blinking;
+static uint8_t s_color[3] = {0, 0, 40};
+static SemaphoreHandle_t s_rgb_mux; /* a CHIP-szál és az esp_timer is írja */
+static esp_timer_handle_t s_blink_timer;
+static int64_t s_last_blink_us;
 
+static void rgb(uint8_t r, uint8_t g, uint8_t b)
+{
+    if (s_rgb_mux) xSemaphoreTake(s_rgb_mux, portMAX_DELAY);
+    vh_rgb_set(r, g, b);
+    if (s_rgb_mux) xSemaphoreGive(s_rgb_mux);
+}
+
+static void led_show(void)
+{
+    if (!s_identify && !s_blinking) rgb(s_color[0], s_color[1], s_color[2]);
+}
+
+static void led_set(uint8_t r, uint8_t g, uint8_t b)
+{
+    s_color[0] = r;
+    s_color[1] = g;
+    s_color[2] = b;
+    led_show();
+}
+
+/* a CHIP-szálon hívandó (a fabric-táblát olvassa) */
 static void led_refresh(void)
 {
-    if (s_identify) return;
     if (s_post_fail) {
-        vh_rgb_set(40, 0, 0);
+        led_set(40, 0, 0);
         return;
     }
     bool commissioned = chip::Server::GetInstance().GetFabricTable().FabricCount() > 0;
     if (!commissioned)
-        vh_rgb_set(0, 0, 30);
+        led_set(0, 0, 30);
     else if (!s_thread_up)
-        vh_rgb_set(30, 20, 0);
+        led_set(30, 20, 0);
     else
-        vh_rgb_set(0, 25, 0);
+        led_set(0, 25, 0);
+}
+
+static void blink_end(void *arg)
+{
+    s_blinking = false;
+    led_show();
+}
+
+/* parancs érkezett (a HA-ból vagy a konzolról) – rövid, halvány kék villanás */
+extern "C" void app_cmd_blink(void)
+{
+    if (s_identify || !s_blink_timer) return;
+    int64_t now = esp_timer_get_time();
+    if (now - s_last_blink_us < 400000) return; /* átmenetnél sok kis frissítés jön: ne villogjon folyamatosan */
+    s_last_blink_us = now;
+    s_blinking = true;
+    rgb(0, 0, 12);
+    esp_timer_start_once(s_blink_timer, 60000);
 }
 
 static void app_event_cb(const ChipDeviceEvent *event, intptr_t arg)
@@ -86,9 +133,9 @@ static esp_err_t app_identification_cb(identification::callback_type_t type, uin
 {
     s_identify = type == identification::START;
     if (s_identify)
-        vh_rgb_set(40, 40, 40);
+        rgb(40, 40, 40);
     else
-        led_refresh();
+        led_show();
     return ESP_OK;
 }
 
@@ -102,7 +149,7 @@ static esp_err_t app_attribute_update_cb(attribute::callback_type_t type, uint16
 /* D132: „a HA elérhető” = van Thread, és legalább egy élő előfizetés (a HA mindig feliratkozik) */
 static void ha_watch_task(void *arg)
 {
-    bool last = true;
+    int last = -1; /* az első állapotot mindig kiírja (a vz_bridge alapból „elérhető”-vel indul) */
     for (;;) {
         vTaskDelay(pdMS_TO_TICKS(5000));
         size_t subs = 0;
@@ -112,7 +159,7 @@ static void ha_watch_task(void *arg)
                 chip::app::ReadHandler::InteractionType::Subscribe);
         }
         bool online = s_thread_up && subs > 0;
-        if (online != last) {
+        if ((int)online != last) {
             ESP_LOGI(TAG, "HA %s (előfizetések: %u) – helyi szabályok %s", online ? "elérhető" : "NEM elérhető",
                      (unsigned)subs, online ? "ki" : "BE");
             vzt_set_ha_online(online);
@@ -127,11 +174,17 @@ extern "C" void app_main()
     esp_log_level_set("esp_matter_attribute", ESP_LOG_WARN);
 
     vh_rgb_init();
-    vh_rgb_set(0, 0, 40);
+    s_rgb_mux = xSemaphoreCreateMutex();
+    esp_timer_create_args_t ta = {};
+    ta.callback = blink_end;
+    ta.name = "blink";
+    esp_timer_create(&ta, &s_blink_timer);
+    led_set(0, 0, 40);
     vh_post_t p;
     vh_result_t r = vh_post_run(&p); /* a CAN-t self-test után leállítja; a vzt újraindítja */
     vh_post_print(&p);
     s_post_fail = p.vbus == VH_FAIL || p.vin == VH_FAIL; /* a W5500 és a CAN v1-ben nem kötelező */
+    if (s_post_fail) led_set(40, 0, 0);
     (void)r;
 
     node::config_t node_config;

@@ -5,7 +5,7 @@
  *   cfg <node> [beállítás…]    a modul beállítása (szöveg, pl. cct:1-2@3000/6000 rgb:3-5) – üresen: kiírja
  *   rules [szabályok…]         helyi szabályok (D132), pl. 3.0:short=toggle:5.1 – üresen: kiírja
  *   forget <node>              a modul endpointjai és beállítása törlődik
- *   sim [led|quiet|verbose]    virtuális LED-modul (a modul firmware-logikája a C6-on) / a kimenete
+ *   sim [led|clear|quiet|verbose]  virtuális LED-modul (a modul firmware-logikája a C6-on) / törlés / a kimenete
  *   ha auto|on|off             a HA-elérhetőség kézi felülírása (a helyi szabályok teszteléséhez)
  *   diag                       VIN, V_BUS, eFuse, CAN-állapot, szabad RAM
  *   vbus on|off                a lánc tápja (KI = minden modul újraindul)
@@ -18,6 +18,8 @@
 #include <esp_console.h>
 #include <esp_heap_caps.h>
 #include <esp_system.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/task.h>
 #include <lib/shell/Engine.h>
 #include <nvs.h>
 
@@ -220,6 +222,19 @@ static CHIP_ERROR cmd_sim(int argc, char **argv)
         if (i < 0) printf("nincs több hely (legfeljebb %d)\n", VZT_MAX_SIM);
         return CHIP_NO_ERROR;
     }
+    if (argc == 1 && !strcmp(argv[0], "clear")) {
+        for (int k = 0; k < VZT_MAX_SIM; k++) {
+            uint32_t uid = vzt_sim_uid32(k);
+            if (!uid) continue;
+            vzt_cfg_erase(uid);
+            mb_forget(uid);
+        }
+        vzt_sim_clear_nvs();
+        printf("a virtuális modulok és endpointjaik törölve – újraindítás\n");
+        fflush(stdout);
+        vTaskDelay(pdMS_TO_TICKS(300));
+        esp_restart();
+    }
     if (argc == 1 && !strcmp(argv[0], "quiet")) vzt_sim_set_verbose(false);
     else if (argc == 1 && !strcmp(argv[0], "verbose")) vzt_sim_set_verbose(true);
     vzt_call(do_sim_print, nullptr, 1000);
@@ -266,7 +281,7 @@ static const chip::Shell::Command s_cmds[] = {
     {&cmd_cfg, "cfg", "cfg <node> [beállítás] – a modul beállítása"},
     {&cmd_rules, "rules", "rules [szabályok] – helyi szabályok (D132)"},
     {&cmd_forget, "forget", "forget <node> – a modul endpointjai és beállítása törlődik"},
-    {&cmd_sim, "sim", "sim [led|quiet|verbose] – virtuális LED-modul"},
+    {&cmd_sim, "sim", "sim [led|clear|quiet|verbose] – virtuális LED-modul"},
     {&cmd_ha, "ha", "ha on|off – a HA-elérhetőség kézi felülírása"},
     {&cmd_diag, "diag", "VIN, V_BUS, eFuse, CAN, RAM"},
     {&cmd_vbus, "vbus", "vbus on|off – a lánc tápja"},

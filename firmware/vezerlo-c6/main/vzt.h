@@ -39,6 +39,7 @@ void vzt_cfg_erase(uint32_t uid32);
 int vzt_sim_add_led(vz_bridge_t *b, bool persist); /* visszaadja az indexét, vagy -1 */
 void vzt_sim_print(void);
 void vzt_sim_set_verbose(bool on);
+void vzt_sim_clear_nvs(void);
 uint32_t vzt_sim_uid32(int i);
 
 /* A Matter-oldal (matter_bridge.cpp) – a vzt-feladatból hívva */

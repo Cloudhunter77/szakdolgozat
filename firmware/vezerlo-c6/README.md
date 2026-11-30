@@ -51,7 +51,7 @@ A modul (újra)indulásakor a vezérlő a beállítást, majd a Matter-attribút
 | `cfg <node> [szöveg]` | beállítás, pl. `cfg 5 cct:1-2@3000/6000 rgb:3-5` (üresen: kiírja) |
 | `rules [szöveg]` · `rules -` | helyi szabályok (D132), pl. `3.0:short=toggle:5.1` |
 | `forget <node>` | a modul endpointjai és beállítása törlődik |
-| `sim led` · `sim` · `sim quiet\|verbose` | virtuális LED-modul felvétele / a kimenetei |
+| `sim led` · `sim` · `sim clear` · `sim quiet\|verbose` | virtuális LED-modul felvétele / a kimenetei / mind törlése (újraindít) |
 | `ha on\|off` | a HA-elérhetőség kézi felülírása (a helyi szabályok kipróbálásához) |
 | `diag` · `vbus on\|off` | táp, CAN-állapot, szabad RAM; a lánc tápja |
 | `matter esp attribute set <ep> <klaszter> <attr> <érték>` | Matter-attribútum írása, mintha a HA küldené (hexában), pl. `… set 0x0005 0x0006 0x0000 1` = az 5-ös lámpa BE, `… 0x0007 0x0008 0x0000 127` = a 7-es szintje 127 |
@@ -72,6 +72,19 @@ amikor változnak. Újraindítás után is megmarad (NVS).
 - RAM (párosítás előtt): 3 endpointtal ~169 KB szabad, 6-tal ~153 KB → **~5 KB / endpoint**. A 21 bridged
   endpoint felső korlátnál ~60 KB maradna; a párosítás és a HA-előfizetések még foglalnak → mérni kell.
 - A CAN busz nélkül (JP2/JP3 nyitva) error-passive / bus-off; a firmware ettől stabil.
+
+## HA-teszt (2026-11-30, párosítva: Google + HA fabric, Thread)
+
+- Párosítás a HA Companion appal (Android: először a Google fabricje, utána megosztás a HA-nak). **Párosítás
+  közben a soros portot nem szabad megnyitni** – a megnyitás újraindítja a C6-ot, és a félbemaradt párosítás
+  után csak a Google fabricje marad („error code 1”) → `matter device factoryreset`, újra.
+- A HA-ban: a híd + 3 lámpa. Be/ki, fényerő, színhőmérséklet (CCT-lámpa és RGB-lámpa), HS-szín (RGB) – a
+  virtuális modul csatornái helyesen követik. A HA a sima `MoveToHueAndSaturation`-t küldi → az árnyalat a
+  `CurrentHue`-ból (az `EnhancedCurrentHue` csak `EnhancedColorMode` = 3 esetén érvényes).
+- Újraindítás után a HA ~6 s alatt újra feliratkozik („HA elérhető”, D132).
+- RAM párosítva, 1 HA-előfizetéssel, 3 endpointtal: ~169 KB szabad, a legkevesebb ~164 KB – a párosítás alig
+  foglal; a 21 endpointos felső korlátnál ~70 KB maradna.
+- Parancs érkezésekor rövid, halvány kék villanás az RGB LED-en (legfeljebb 0,4 s-onként).
 
 Buktatók, amiket a kód kerül: `CONFIG_FREERTOS_HZ=100` → `pdMS_TO_TICKS(5) = 0` (a `vzt` legalább 1 ticket vár);
 az IDF 5.5.5 TWAI-meghajtójának adási versenyhelyzete (assert az `esp_twai_onchip.c:622`-ben) → `vezerlo-hw`:

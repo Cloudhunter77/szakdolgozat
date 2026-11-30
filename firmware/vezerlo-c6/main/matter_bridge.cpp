@@ -24,6 +24,8 @@ using namespace chip::app::Clusters;
 
 static const char *TAG = "mb";
 
+extern "C" void app_cmd_blink(void); /* app_main.cpp: visszajelzés az RGB LED-en */
+
 enum : uint8_t { K_LIGHT = 1, K_RELAY = 2, K_BUTTON = 3, K_SWITCH = 4, K_CONTACT = 5, K_MOTION = 6 };
 
 typedef struct {
@@ -295,7 +297,11 @@ static void read_light(uint16_t ep, vz_light_state_t *s)
                   : v.val.u8 == (uint8_t)ColorControl::ColorMode::kCurrentXAndCurrentY ? VZ_COLOR_XY
                                                                                        : VZ_COLOR_HS;
     if (get_val(ep, ColorControl::Id, ColorControl::Attributes::ColorTemperatureMireds::Id, &v)) s->mireds = v.val.u16;
-    if (get_val(ep, ColorControl::Id, ColorControl::Attributes::EnhancedCurrentHue::Id, &v))
+    /* Az EnhancedCurrentHue csak az Enhanced… parancsoknál érvényes (EnhancedColorMode = 3); a sima MoveToHue…
+     * (pl. a HA színválasztója) csak a CurrentHue-t írja – a 16 bites érték ilyenkor régi. */
+    bool enhanced = get_val(ep, ColorControl::Id, ColorControl::Attributes::EnhancedColorMode::Id, &v) &&
+                    v.val.u8 == (uint8_t)ColorControl::EnhancedColorMode::kEnhancedCurrentHueAndCurrentSaturation;
+    if (enhanced && get_val(ep, ColorControl::Id, ColorControl::Attributes::EnhancedCurrentHue::Id, &v))
         s->hue = v.val.u16;
     else if (get_val(ep, ColorControl::Id, ColorControl::Attributes::CurrentHue::Id, &v))
         s->hue = (uint16_t)(v.val.u8 * 256u);
@@ -337,8 +343,10 @@ extern "C" esp_err_t mb_attribute_update(uint16_t ep_id, uint32_t cl, uint32_t a
         }
         /* A Matter-szerver maga lépteti az átmeneteket (sok kis frissítés): a modul 0,2 s-os simítással követi */
         vzt_light(e->r.uid32, e->r.index, &s, 2);
+        app_cmd_blink();
     } else if (e->r.kind == K_RELAY && cl == OnOff::Id && at == OnOff::Attributes::OnOff::Id) {
         vzt_relay(e->r.uid32, e->r.index, val->val.b);
+        app_cmd_blink();
     }
     return ESP_OK;
 }

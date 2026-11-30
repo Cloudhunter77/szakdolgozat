@@ -237,6 +237,16 @@ int vzt_sim_add_led(vz_bridge_t *b, bool persist)
 
 void vzt_sim_set_verbose(bool on) { s_sim_verbose = on; }
 
+/* a virtuális modulok törlése: újraindítás után nem jönnek vissza (a hívó törli az endpointjaikat, és újraindít) */
+void vzt_sim_clear_nvs(void)
+{
+    nvs_handle_t h;
+    if (nvs_open(NS_SIM, NVS_READWRITE, &h) != ESP_OK) return;
+    nvs_set_u8(h, "led", 0);
+    nvs_commit(h);
+    nvs_close(h);
+}
+
 static void sim_print_one(int i, sim_t *m)
 {
     printf("[sim #%d node %u]", i, m->app.node.node_id);
