@@ -13,6 +13,17 @@ bash vc.sh monitor               # interaktív konzol a saját terminálban (Ctr
 
 Párosítás a HA-ba: mint a `matter-c6`-nál (teszt-VID/PID, QR `MT:Y.K9042C00KA0648G00`, kód `3497-011-2332`).
 
+## Flash-kiosztás (8 MB, D137)
+
+| Partíció | Cím | Méret | |
+|---|---|---|---|
+| `nvs` | 0x10000 | 48 KB | Matter, Thread, endpointok (`vz_ep`), beállítások |
+| `ota_0` / `ota_1` | 0x20000 / 0x320000 | 3–3 MB | a firmware (frissítés OTA-val) |
+| `modfw` | 0x620000 | 1,75 MB | a modulok firmware-képei a CAN-bootloaderhez (#37) |
+| `fctry` | 0x7E0000 | 24 KB | gyári adatok (most nincs használatban) |
+
+Az eleje a korábbi 4 MB-os kiosztással azonos, ezért az átállás nem igényelt flash-törlést.
+
 ## Felépítés
 
 | Fájl | |

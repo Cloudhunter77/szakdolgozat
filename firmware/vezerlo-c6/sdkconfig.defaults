@@ -1,7 +1,7 @@
 # Vezérlő v1 (ESP32-C6) – Matter-híd Threaden (#36). Alap: firmware/matter-c6 (esp-matter managed_component_light,
 # C6 Thread), a DevKit-es gomb/LED nélkül; a lap lábai: firmware/vezerlo-hw/include/vh_pins.h.
 CONFIG_IDF_TARGET="esp32c6"
-CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
 CONFIG_PARTITION_TABLE_CUSTOM=y
 CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
 CONFIG_PARTITION_TABLE_OFFSET=0xC000

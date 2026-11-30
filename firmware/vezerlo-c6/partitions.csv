@@ -1,10 +1,14 @@
-# Name,   Type, SubType, Offset,  Size, Flags
-# Note: Firmware partition offset needs to be 64K aligned, initial 36K (9 sectors) are reserved for bootloader and partition table
+# Vezérlő v1 – 8 MB-os flash (ESP32-C6-WROOM-1-N8), #39.
+# Az eleje (bootloader, partíciós tábla 0xC000, NVS 0x10000, ota_0 0x20000) a 4 MB-os kiosztással azonos: az átállás
+# flash-törlés nélkül megy, a párosítás és az endpointok megmaradnak.
+# modfw: a modulok firmware-képei a CAN-bootloaderhez (#37) – egy modul-firmware legfeljebb 256 KB (STM32L433RC).
+# Name,   Type, SubType, Offset,   Size, Flags
 esp_secure_cert,  0x3F, ,0xd000,    0x2000, encrypted
 nvs,      data, nvs,     0x10000,   0xC000,
 nvs_keys, data, nvs_keys,,          0x1000, encrypted
 otadata,  data, ota,     ,          0x2000
 phy_init, data, phy,     ,          0x1000,
-ota_0,    app,  ota_0,   0x20000,   0x1E0000,
-ota_1,    app,  ota_1,   0x200000,  0x1E0000,
-fctry,    data, nvs,     0x3E0000,  0x6000
+ota_0,    app,  ota_0,   0x20000,   0x300000,
+ota_1,    app,  ota_1,   0x320000,  0x300000,
+modfw,    data, 0x40,    0x620000,  0x1C0000,
+fctry,    data, nvs,     0x7E0000,  0x6000
