@@ -15,6 +15,9 @@ endpointok. ESPHome csak gyors demókhoz. Audió nincs a rendszerben (D29). **12
 - ✅ `firmware/esphome-demo` → `cp-01-esphome-demo` · ✅ `firmware/matter-c6` (Thread, HA-ba párosítva, szín csak
   részben) → `cp-02-matter-thread-ha` · ✅ breadboard 24 V-os LED-meghajtó, 2 csatorna (D15)
 - 📝 CCT szalag firmware (D16): prompt kész, **még nincs lefuttatva**
+- 🔧 **Firmware v1 (#24, 11-26–30):** modul-protokoll + modulmag + vezérlő-mag (D126–D133, Linux-tesztek); **a vezérlő #1 él** (USB, élesztő
+  fw: `vezerlo-teszt`; W5500 nem indul, CAN: JP2/JP3 kell); **a Matter-híd (`vezerlo-c6`, D135) a HA-ban, virtuális LED-modullal**;
+  8 MB-os flash (D137); a LED-modul STM32-firmware-e (`modul-stm32`) megírva, fordításhoz `gcc-arm-none-eabi` kell
 - 🔌 Specifikációk: `MODULMAG-SPEC.md`, `VEZERLO-SPEC.md`; **mind az öt KiCad-lap kész** (D71–D80: STM32L433RCT3, izolált CAN – D94,
   N-FET a GND-ágban, 1 oz + fedetlen nagyáramú sávok – D82); ellenőrzés: `hardware/gen/ellenorzes.py`; darabjegyzék: `hardware/bom/`;
   konzulensnek: `docs/komponenslista.md` + `hardware/out/kapcsolasi-rajzok-2026-10-27.pdf`.
@@ -181,6 +184,8 @@ SCT-013-030 (v2) és az ULN2803A.
   - [ ] Modul-protokoll specifikáció (CAN-azonosítók, regisztertábla, UID-címkiosztás, heartbeat) – a dolgozatba is <!-- #34 -->
   - [ ] STM32L433 alap a Nucleón: CubeMX, can_hw / pwm_hw / flash_hw <!-- #35 -->
   - [ ] Vezérlő (C6): TWAI/CAN + Matter-híd (bridged endpointok a modulokhoz), V_BUS-kezelés <!-- #36 -->
+    - [ ] CAN-teszt valódi modullal: a vezérlőn JP2/JP3 (Balázs), LED-modul + modul-stm32 firmware
+    - [ ] W5500: a mag nem indul (MISO alacsony, VERSIONR 0) – GND/AVDD forrasztás, XO szkóppal; halasztva
   - [ ] CAN-bootloader (firmware-frissítés a buszon) <!-- #37 -->
   - [ ] Relé- és bemeneti modul firmware <!-- #38 -->
   - [ ] Vezérlő (C6): flash 4 → 8 MB (N8), partíciótábla: hely a modulok firmware-képeinek (a dolgozat C3-a erre épít) <!-- #39 -->

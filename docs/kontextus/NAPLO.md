@@ -14,6 +14,20 @@ Sablon:
 
 ---
 
+## 2026-11-29–30 – A vezérlő élesztése, Matter-híd a HA-ban, a LED-modul STM32-firmware-e (#21, #36, #39, #35)
+- Csináltuk: élesztő firmware az első vezérlőhöz (`firmware/vezerlo-hw`, `vezerlo-teszt`, 8711b95): USB-ről él, V_BUS 5,1 V, flash 8 MB;
+  a W5500 magja nem indul (halasztva), a CAN a JP2/JP3 nélkül nem tesztelhető. A Matter-híd (`firmware/vezerlo-c6`, D135) virtuális
+  LED-modullal (`sim led`) **a HA-ba párosítva**: mindhárom lámpa (CCT, RGB HS/CT, egyszínű) vezérelhető, a D22 visszaállítás és a D132
+  HA-figyelés működik; kék villanás parancsra. 8 MB-os flash-kiosztás (D137) törlés és újrapárosítás nélkül. A LED-modul STM32L433-as
+  hardverrétege (`firmware/modul-stm32`, 8b339fb) – még nincs lefordítva.
+- Javított hibák: `pdMS_TO_TICKS(5) = 0` (100 Hz-es tick → busy loop, watchdog); az IDF 5.5.5 TWAI-meghajtójának adási versenyhelyzete
+  (assert) → saját TX-sor; az endpointok visszaállítása csak az `esp_matter::start` után megy; a HA a `CurrentHue`-t írja, nem az
+  `EnhancedCurrentHue`-t; a saját konzolparancsok felső szintű `esp_console`-parancsok (a CHIP shell a `matter …` alatt).
+- Tanultuk: **párosítás közben ne nyisd meg a soros portot** (a C6 újraindul → csak a Google-fabric marad, „error code 1”); RAM
+  párosítva 3 endpointtal ~169 KB szabad, ~5 KB/endpoint.
+- Nyitott: a `gcc-arm-none-eabi` + `stlink-tools` telepítése (Balázs, sudo), utána a `modul-stm32` fordítása; a LED-modul beültetése és
+  élesztése; JP2/JP3 a vezérlőn; R1 / B1 (a relé- és a bemeneti modul javaslatai); W5500; push.
+
 ## 2026-11-23–25 – Követelményfa kész, a 3.1 Követelmények megírva (#29)
 - Csináltuk: a fa F, G, A, B, I ága (D120–D122), átbetűzés A–G-re (D123); az ábra szkripttel (`dolgozat/figures/kovetelmenyfa.py` →
   `kovetelmenyfa.drawio`, 8 lap: teljes fa + 7 ág; export `make abrak`, draw.io flatpak `--user`); a 3.1 szövege: Balázs vázlatából az A,
