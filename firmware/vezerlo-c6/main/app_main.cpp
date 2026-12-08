@@ -4,6 +4,7 @@
  *   esp_matter::start, a modulbusz feladata (vzt), konzol (saját parancsok, console.cpp; CHIP shell: `matter …`).
  * RGB LED: kék = párosításra vár, zöld = párosítva és a Thread él, sárga = nincs Thread, piros = önteszt-hiba,
  * fehér = azonosítás; parancs érkezésekor rövid, halvány kék villanás (legfeljebb 0,4 s-onként).
+ * A LED egyben Matter-lámpa is (matter_bridge.cpp): amíg be van kapcsolva, a lámpa színét mutatja, nem az állapotot.
  */
 #include <esp_err.h>
 #include <esp_timer.h>
@@ -38,6 +39,8 @@ using namespace chip::app::Clusters;
 void console_register(void);
 
 static bool s_post_fail, s_thread_up, s_identify;
+static volatile bool s_lamp_on; /* a LED mint Matter-lámpa */
+static uint8_t s_lamp[3];
 static volatile bool s_blinking;
 static uint8_t s_color[3] = {0, 0, 40};
 static SemaphoreHandle_t s_rgb_mux; /* a CHIP-szál és az esp_timer is írja */
@@ -53,7 +56,21 @@ static void rgb(uint8_t r, uint8_t g, uint8_t b)
 
 static void led_show(void)
 {
-    if (!s_identify && !s_blinking) rgb(s_color[0], s_color[1], s_color[2]);
+    if (s_identify) return;
+    if (s_lamp_on)
+        rgb(s_lamp[0], s_lamp[1], s_lamp[2]);
+    else if (!s_blinking)
+        rgb(s_color[0], s_color[1], s_color[2]);
+}
+
+/* a CHIP-szálról (matter_bridge.cpp): a LED-lámpa állapota */
+extern "C" void app_onboard_light(bool on, uint8_t r, uint8_t g, uint8_t b)
+{
+    s_lamp[0] = r;
+    s_lamp[1] = g;
+    s_lamp[2] = b;
+    s_lamp_on = on;
+    led_show();
 }
 
 static void led_set(uint8_t r, uint8_t g, uint8_t b)
@@ -89,7 +106,7 @@ static void blink_end(void *arg)
 /* parancs érkezett (a HA-ból vagy a konzolról) – rövid, halvány kék villanás */
 extern "C" void app_cmd_blink(void)
 {
-    if (s_identify || !s_blink_timer) return;
+    if (s_identify || s_lamp_on || !s_blink_timer) return;
     int64_t now = esp_timer_get_time();
     if (now - s_last_blink_us < 400000) return; /* átmenetnél sok kis frissítés jön: ne villogjon folyamatosan */
     s_last_blink_us = now;
@@ -211,7 +228,7 @@ extern "C" void app_main()
     }
     mb_started();
     vzt_start();
-    xTaskCreate(ha_watch_task, "ha", 3072, NULL, 3, NULL);
+    xTaskCreate(ha_watch_task, "ha", 3072, NULL, 1, NULL); /* mint a Matter-feladat: nem sürgős */
 
 #if CONFIG_ENABLE_CHIP_SHELL
     esp_matter::console::diagnostics_register_commands();

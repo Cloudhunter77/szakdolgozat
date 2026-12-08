@@ -7,6 +7,8 @@
  *              (latching), ajtó → Contact Sensor, mozgás → Occupancy Sensor.
  * Az endpoint ↔ (UID32, fajta, sorszám) hozzárendelés az NVS-ben („vz_ep”), így újraindulás után az endpointok
  * azonos számmal jönnek vissza (esp_matter_bridge resume), és újrapárosítás nélkül bővíthető.
+ * A vezérlő saját RGB LED-je is egy lámpa (Extended Color Light, nem bridged): ha be van kapcsolva, a LED a
+ * színét mutatja, különben az állapotot (app_main.cpp).
  */
 #include <stdio.h>
 #include <string.h>
@@ -14,7 +16,11 @@
 #include <esp_log.h>
 #include <esp_matter.h>
 #include <esp_matter_bridge.h>
+#include <math.h>
 #include <nvs.h>
+
+#include "mp_led.h"
+#include "vz_color.h"
 
 #include "mb.h"
 #include "vzt.h"
@@ -25,6 +31,7 @@ using namespace chip::app::Clusters;
 static const char *TAG = "mb";
 
 extern "C" void app_cmd_blink(void); /* app_main.cpp: visszajelzés az RGB LED-en */
+extern "C" void app_onboard_light(bool on, uint8_t r, uint8_t g, uint8_t b); /* app_main.cpp: a saját LED mint lámpa */
 
 enum : uint8_t { K_LIGHT = 1, K_RELAY = 2, K_BUTTON = 3, K_SWITCH = 4, K_CONTACT = 5, K_MOTION = 6 };
 
@@ -47,6 +54,7 @@ static ep_t s_ep[MB_MAX_EP];
 static node_t *s_node;
 static uint16_t s_aggr;
 static bool s_started;
+static uint16_t s_onboard = chip::kInvalidEndpointId; /* a vezérlő saját RGB LED-je */
 static volatile bool s_internal; /* a saját attribútum-frissítésünk: ne menjen vissza a modulnak */
 
 #define NS_EP "vz_ep"
@@ -312,35 +320,62 @@ static void read_light(uint16_t ep, vz_light_state_t *s)
 
 /* ---- Matter → modul ---- */
 
+/* PRE_UPDATE: a lámpa állapota a régi értékekből és az épp változóból; false, ha az attribútum nem érinti */
+static bool light_state_update(uint16_t ep_id, uint32_t cl, uint32_t at, const esp_matter_attr_val_t *val,
+                               vz_light_state_t *out)
+{
+    if (cl != OnOff::Id && cl != LevelControl::Id && cl != ColorControl::Id) return false;
+    vz_light_state_t s;
+    read_light(ep_id, &s); /* PRE_UPDATE: a régi értékek… */
+    if (cl == OnOff::Id && at == OnOff::Attributes::OnOff::Id) s.on = val->val.b; /* …és az új */
+    else if (cl == LevelControl::Id && at == LevelControl::Attributes::CurrentLevel::Id) {
+        if (val->val.u8) s.level = val->val.u8;
+    } else if (cl == ColorControl::Id) {
+        switch (at) {
+        case ColorControl::Attributes::ColorTemperatureMireds::Id: s.mireds = val->val.u16; s.mode = VZ_COLOR_CT; break;
+        case ColorControl::Attributes::EnhancedCurrentHue::Id: s.hue = val->val.u16; s.mode = VZ_COLOR_HS; break;
+        case ColorControl::Attributes::CurrentHue::Id: s.hue = (uint16_t)(val->val.u8 * 256u); s.mode = VZ_COLOR_HS; break;
+        case ColorControl::Attributes::CurrentSaturation::Id: s.sat = val->val.u8; s.mode = VZ_COLOR_HS; break;
+        case ColorControl::Attributes::CurrentX::Id: s.x = val->val.u16; s.mode = VZ_COLOR_XY; break;
+        case ColorControl::Attributes::CurrentY::Id: s.y = val->val.u16; s.mode = VZ_COLOR_XY; break;
+        case ColorControl::Attributes::ColorMode::Id:
+            s.mode = val->val.u8 == (uint8_t)ColorControl::ColorMode::kColorTemperature ? VZ_COLOR_CT
+                     : val->val.u8 == (uint8_t)ColorControl::ColorMode::kCurrentXAndCurrentY ? VZ_COLOR_XY
+                                                                                           : VZ_COLOR_HS;
+            break;
+        default: return false;
+        }
+    } else {
+        return false;
+    }
+    *out = s;
+    return true;
+}
+
+/* A saját LED: ugyanaz a keverés, mint egy RGB-szalagnál; a WS2812 kitöltése a lineáris fénnyel arányos */
+static void onboard_apply(const vz_light_state_t *s)
+{
+    static const vz_group_t g = {VZ_LIGHT_RGB, 0, 0, 0, false};
+    uint16_t p[3] = {0, 0, 0};
+    uint8_t c[3] = {0, 0, 0};
+    if (s->on) {
+        vz_mix(&g, s, p);
+        for (int i = 0; i < 3; i++) c[i] = (uint8_t)lroundf(255.0f * mp_led_p_to_light(p[i] / 65535.0f));
+    }
+    app_onboard_light(s->on, c[0], c[1], c[2]);
+}
+
 extern "C" esp_err_t mb_attribute_update(uint16_t ep_id, uint32_t cl, uint32_t at, esp_matter_attr_val_t *val)
 {
     if (s_internal) return ESP_OK;
+    vz_light_state_t s;
+    if (ep_id == s_onboard) {
+        if (light_state_update(ep_id, cl, at, val, &s)) onboard_apply(&s);
+        return ESP_OK;
+    }
     ep_t *e = find_ep(ep_id);
     if (!e) return ESP_OK;
-    if (e->r.kind == K_LIGHT && (cl == OnOff::Id || cl == LevelControl::Id || cl == ColorControl::Id)) {
-        vz_light_state_t s;
-        read_light(ep_id, &s); /* PRE_UPDATE: a régi értékek… */
-        if (cl == OnOff::Id && at == OnOff::Attributes::OnOff::Id) s.on = val->val.b; /* …és az új */
-        else if (cl == LevelControl::Id && at == LevelControl::Attributes::CurrentLevel::Id) {
-            if (val->val.u8) s.level = val->val.u8;
-        } else if (cl == ColorControl::Id) {
-            switch (at) {
-            case ColorControl::Attributes::ColorTemperatureMireds::Id: s.mireds = val->val.u16; s.mode = VZ_COLOR_CT; break;
-            case ColorControl::Attributes::EnhancedCurrentHue::Id: s.hue = val->val.u16; s.mode = VZ_COLOR_HS; break;
-            case ColorControl::Attributes::CurrentHue::Id: s.hue = (uint16_t)(val->val.u8 * 256u); s.mode = VZ_COLOR_HS; break;
-            case ColorControl::Attributes::CurrentSaturation::Id: s.sat = val->val.u8; s.mode = VZ_COLOR_HS; break;
-            case ColorControl::Attributes::CurrentX::Id: s.x = val->val.u16; s.mode = VZ_COLOR_XY; break;
-            case ColorControl::Attributes::CurrentY::Id: s.y = val->val.u16; s.mode = VZ_COLOR_XY; break;
-            case ColorControl::Attributes::ColorMode::Id:
-                s.mode = val->val.u8 == (uint8_t)ColorControl::ColorMode::kColorTemperature ? VZ_COLOR_CT
-                         : val->val.u8 == (uint8_t)ColorControl::ColorMode::kCurrentXAndCurrentY ? VZ_COLOR_XY
-                                                                                               : VZ_COLOR_HS;
-                break;
-            default: return ESP_OK;
-            }
-        } else {
-            return ESP_OK;
-        }
+    if (e->r.kind == K_LIGHT && light_state_update(ep_id, cl, at, val, &s)) {
         /* A Matter-szerver maga lépteti az átmeneteket (sok kis frissítés): a modul 0,2 s-os simítással követi */
         vzt_light(e->r.uid32, e->r.index, &s, 2);
         app_cmd_blink();
@@ -502,6 +537,26 @@ esp_err_t mb_init(node_t *node)
     endpoint_t *aggr = endpoint::aggregator::create(node, &ac, ENDPOINT_FLAG_NONE, nullptr);
     if (!aggr) return ESP_FAIL;
     s_aggr = endpoint::get_id(aggr);
+
+    /* a saját RGB LED: a dinamikus (bridged) endpointok előtt, fix számmal */
+    endpoint::extended_color_light::config_t c;
+    light_common(c);
+    c.color_control.color_mode = (uint8_t)ColorControl::ColorMode::kCurrentHueAndCurrentSaturation;
+    c.color_control.enhanced_color_mode = (uint8_t)ColorControl::ColorMode::kCurrentHueAndCurrentSaturation;
+    c.color_control_color_temperature.color_temp_physical_min_mireds = 153; /* 6500 K */
+    c.color_control_color_temperature.color_temp_physical_max_mireds = 500; /* 2000 K */
+    c.color_control_color_temperature.couple_color_temp_to_level_min_mireds = 153;
+    c.color_control_color_temperature.start_up_color_temperature_mireds = nullptr;
+    endpoint_t *led = endpoint::extended_color_light::create(node, &c, ENDPOINT_FLAG_NONE, nullptr);
+    if (led) {
+        cluster_t *cc = cluster::get(led, ColorControl::Id);
+        cluster::color_control::feature::hue_saturation::config_t hs;
+        cluster::color_control::feature::hue_saturation::add(cc, &hs);
+        cluster::color_control::feature::enhanced_hue::config_t eh;
+        cluster::color_control::feature::enhanced_hue::add(cc, &eh);
+        s_onboard = endpoint::get_id(led);
+        ESP_LOGI(TAG, "endpoint %u: a vezérlő RGB LED-je", s_onboard);
+    }
     return esp_matter_bridge::initialize(node, device_type_cb);
 }
 
@@ -545,6 +600,11 @@ extern "C" void mb_started(void)
     lock::ScopedChipStackLock lk(portMAX_DELAY);
     resume_all();
     s_started = true;
+    if (s_onboard != chip::kInvalidEndpointId) { /* a legutóbbi állapot (az attribútumok az NVS-ben) */
+        vz_light_state_t s;
+        read_light(s_onboard, &s);
+        onboard_apply(&s);
+    }
 }
 
 
@@ -552,6 +612,14 @@ extern "C" void mb_list(void)
 {
     lock::ScopedChipStackLock lk(portMAX_DELAY);
     printf("Matter-endpointok (aggregator: %u):\n", s_aggr);
+    if (s_onboard != chip::kInvalidEndpointId) {
+        esp_matter_attr_val_t v;
+        printf("  ep %-3u a vezérlő RGB LED-je", s_onboard);
+        if (get_val(s_onboard, OnOff::Id, OnOff::Attributes::OnOff::Id, &v)) printf("  %s", v.val.b ? "BE" : "KI");
+        if (get_val(s_onboard, LevelControl::Id, LevelControl::Attributes::CurrentLevel::Id, &v))
+            printf("  szint %u", v.val.u8);
+        printf("\n");
+    }
     int n = 0;
     for (auto &e : s_ep) {
         if (!e.used) continue;

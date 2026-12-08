@@ -96,6 +96,9 @@ amikor változnak. Újraindítás után is megmarad (NVS).
 - RAM párosítva, 1 HA-előfizetéssel, 3 endpointtal: ~169 KB szabad, a legkevesebb ~164 KB – a párosítás alig
   foglal; a 21 endpointos felső korlátnál ~70 KB maradna.
 - Parancs érkezésekor rövid, halvány kék villanás az RGB LED-en (legfeljebb 0,4 s-onként).
+- A vezérlő saját RGB LED-je is lámpa a HA-ban (2-es endpoint, Extended Color Light, nem bridged – 12-06, HA-ból
+  kipróbálva). Bekapcsolva a választott színt mutatja, kikapcsolva újra az állapotot (és a kék villanást).
+  Konzolról: `matter esp attribute set 0x0002 0x0006 0x0000 1` (a számokat `0x`-szel kell írni, a konzol levágja az első két karaktert).
 
 Buktatók, amiket a kód kerül: `CONFIG_FREERTOS_HZ=100` → `pdMS_TO_TICKS(5) = 0` (a `vzt` legalább 1 ticket vár);
 az IDF 5.5.5 TWAI-meghajtójának adási versenyhelyzete (assert az `esp_twai_onchip.c:622`-ben) → `vezerlo-hw`:
