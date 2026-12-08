@@ -56,7 +56,7 @@
 #define HAL_GPIO_MODULE_ENABLED
 /* #define HAL_HASH_MODULE_ENABLED */
 /* #define HAL_HCD_MODULE_ENABLED */
-/* #define HAL_I2C_MODULE_ENABLED */
+#define HAL_I2C_MODULE_ENABLED /* bemeneti modul: HDC3020 */
 /* #define HAL_IRDA_MODULE_ENABLED */
 #define HAL_IWDG_MODULE_ENABLED
 /* #define HAL_LCD_MODULE_ENABLED */

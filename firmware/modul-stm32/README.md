@@ -2,14 +2,19 @@
 
 A modulok logikája a hardverfüggetlen magban van ([`../modul-fw/core`](../modul-fw/core), Linuxon tesztelve) és a
 protokollban ([`../modul-protokoll`](../modul-protokoll)). Ez a mappa a **vékony hardverréteg** az L433-ra, és
-belőle a **LED-modul** firmware-e. A relé- és a bemeneti modul ugyanerre a `board/` rétegre épül majd (#38).
+belőle a három modul firmware-e: **LED** (`led/`), **relé** (`relay/`) és **bemeneti** (`input/`, #38) – mind a
+közös `board/` rétegre épül.
 
 ```bash
-bash ms.sh build     # build/led_modul.bin
-bash ms.sh probe     # látja-e az ST-Link az MCU-t
-bash ms.sh flash     # feltöltés SWD-n (J1)
-bash ms.sh uart      # debug-kimenet (J1 UART, 115200) – USB-UART átalakító kell
+bash ms.sh build             # build/led_modul.bin, rele_modul.bin, bemeneti_modul.bin
+bash ms.sh probe             # látja-e az ST-Link az MCU-t
+bash ms.sh flash led         # feltöltés SWD-n (J1); a modul neve kötelező: led | rele | bemeneti
+bash ms.sh uart              # debug-kimenet (J1 UART, 115200) – USB-UART átalakító kell
 ```
+
+A `flash` előbb a chip-azonosítót nézi (0x435 = STM32L43x): a Nucleo ST-Linkje a CN2 jumpereivel a saját MCU-ját
+látná (2026-12-08: ott F103, chipid 0x410). Rossz modulra töltött firmware nem kapcsol semmit: a HW-ID nem
+egyezik, a kimenetek KI maradnak, a LED hibát villog.
 
 Kell hozzá (egyszer, Balázs futtatja): `sudo apt install gcc-arm-none-eabi libnewlib-arm-none-eabi stlink-tools`,
 és az STM32Cube L4 csomag (`~/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2` – a CubeMX már letöltötte). A HAL, a
@@ -23,6 +28,10 @@ CMSIS, az indítókód és a linker-szkript onnan jön; a repóban csak a saját
 | `board/can_hw.c` | bxCAN 500 kbit/s (PA11/PA12, 16 tq, 87,5 %), minden ID átmegy, RX-megszakítás → körpuffer, saját TX-sor, ABOM |
 | `led/led_hw.c` | PWM + DMA, túláram-védelem (DAC → COMP2 → break), ADC-mérések, DRV_EN, önteszt |
 | `led/main.c` | összekötés: CAN ↔ `led_app`, 1 ms-os ütem, a kimenetek engedélyezése |
+| `board/adc_hw.c` | egyszerű folyamatos ADC (DMA, megszakítás nélkül, 8 kör átlaga) a relé- és a bemeneti modulnak; VDDA a VREFINT-ből, MCU-hő |
+| `relay/main.c` | relémodul: REL1–4 = PB12–15 → ULN2803A (aktív magas, egy BSRR-írással), VIN_SENSE (PB1, × 16) → tekercsfeszültség-figyelés, VBUS (PC1), CT_SENSE (PA0 – v2, D37: csak kiírja). HW-ID 2 = 24 V-os, 4 = 12 V-os tekercs; más HW-ID-vel a relék KI maradnak |
+| `input/main.c` | bemeneti modul: IN0–IN6 = PA0–PA6; a láb a bemenet módját követi (digitális: bemenet, 1 ms-onként olvasva; analóg / KI: analóg mód, ADC1_IN5–11, 20 Hz, a lábon mért mV – osztóval a jel ennek többszöröse); HDC_ALERT (PC2) sima bemenet |
+| `input/hdc3020.c` | HDC3020 az I²C1-en (PB8/PB9, 100 kHz, cím 0x44): 2 s-onként egyszeri mérés, CRC-8 ellenőrzés, hiba után az I²C újraindul |
 
 ## A LED-modul hardverének kezelése
 
@@ -47,7 +56,15 @@ CMSIS, az indítókód és a linker-szkript onnan jön; a repóban csak a saját
    egyszerűsítve: 30 ms alatt a legnagyobb I_SENSE-minta, ha a csatorna kitöltése ≥ 10 % (ha közben más csatorna is
    világít, a csúcs azt is tartalmazhatja). Pontosabb: időzítő-triggerelt ADC a csatorna impulzusának közepén.
 
+**Relémodul:** UART-on „tekercs 24 V” és a VIN ≈ a táp (× 16-os osztó); `cfg` után egy relé BE → a COIL-láb
+alacsony, a relé hallhatóan húz; reteszelt párnál irányváltáskor a holtidő (alapból 500 ms) kivárva. 24 V nélkül a
+„nincs tekercsfeszültség” jelző (NO_COIL_V) és EMCY.
+
+**Bemeneti modul:** a bemenetek nyitva 1-et olvasnak (felhúzás), rövidre zárva 0-t; analóg módban a lábon mért mV;
+a HDC3020 hőmérséklete és páratartalma a 5 s-os állapotsorban.
+
 ## Még nincs benne
 - CAN-bootloader (#37): az `MP_NMT_BOOTLOADER` most csak újraindít. A bootloaderhez az alkalmazás a flash egy
   későbbi címére kerül (linker-szkript), és a `modfw` partícióból (D137) kapja a képet.
-- Relé- és bemeneti modul (#38): a `board/` réteg kész hozzá, a modulonkénti `*_hw.c` hiányzik.
+- Relé- és bemeneti modul (#38): lefordul (2026-12-08), **hardveren még nincs kipróbálva**. A bemeneti modulnál
+  az osztó (R350–R356) beállítása a vezérlőből: most a lábon mért mV megy, a szorzót a vezérlő/HA számolja.
