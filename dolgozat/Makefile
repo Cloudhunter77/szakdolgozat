@@ -25,7 +25,7 @@ watch: abrak
 clean:
 	rm -rf $(OUT) szakdolgozat.pdf
 
-abrak: figures/kovetelmenyfa-teljes.pdf figures/rendszer-blokk.pdf
+abrak: figures/kovetelmenyfa-teljes.pdf figures/rendszer-blokk.pdf figures/firmware-retegek.pdf
 
 figures/kovetelmenyfa-teljes.pdf: figures/kovetelmenyfa.drawio
 	i=1; for n in $(KF_LAPOK); do \
@@ -38,6 +38,14 @@ RS_LAPOK = blokk busz
 figures/rendszer-blokk.pdf: figures/rendszer.drawio
 	i=1; for n in $(RS_LAPOK); do \
 	  $(DRAWIO) -x -f pdf -p $$i --crop -o figures/rendszer-$$n.pdf $< >/dev/null 2>&1 || exit 1; i=$$((i+1)); \
+	done
+
+# Firmware-ábrák (5. fejezet): firmware.drawio lapjai → figures/firmware-<név>.pdf (forrás: figures/firmware.py)
+FW_LAPOK = retegek csatlakozas led pwm feladatok allapotok matter fenymotor flash
+
+figures/firmware-retegek.pdf: figures/firmware.drawio
+	i=1; for n in $(FW_LAPOK); do \
+	  $(DRAWIO) -x -f pdf -p $$i --crop -o figures/firmware-$$n.pdf $< >/dev/null 2>&1 || exit 1; i=$$((i+1)); \
 	done
 
 .PHONY: all watch clean abrak
