@@ -18,8 +18,6 @@ void led_init(led_engine_t *e, uint16_t pwm_full)
     e->k_fb = 1.0f;
 }
 
-static uint8_t block_of(uint8_t ch) { return (uint8_t)(ch / 2u); }
-
 void led_set_channel(led_engine_t *e, uint8_t ch, uint16_t level, uint32_t transition_ms)
 {
     if (ch >= LED_CH) {
@@ -57,22 +55,26 @@ void led_set(led_engine_t *e, const mp_led_cmd_t *c)
 static float compute_k(led_engine_t *e)
 {
     float k = e->k_fb;
-    /* előrecsatolás a CH_MAX-okból: össz-áram és blokkonként a biztosíték 75 %-a */
+    /* előrecsatolás a CH_MAX-okból: az össz-áram átlaga (a főbiztosíték a pufferkondenzátorok előtt van) */
     float total = 0.0f;
-    float block[MP_LED_BLOCKS] = {0};
     for (uint8_t ch = 0; ch < LED_CH; ch++) {
-        float i = e->light[ch] * (float)e->cfg.ch_max_ma[ch];
-        total += i;
-        block[block_of(ch)] += i;
+        total += e->light[ch] * (float)e->cfg.ch_max_ma[ch];
     }
     if (e->cfg.current_limit_ma && total > (float)e->cfg.current_limit_ma) {
         float kk = (float)e->cfg.current_limit_ma / total;
         if (kk < k) k = kk;
     }
+    /* A blokkbiztosítékon a szaggatott áram folyik, és az effektív értéke melegíti: I_RMS² = I1²·D1 + I2²·D2 + 2·I1·I2·D12,
+     * ahol D12 a két impulzus átlapolódása – a legrosszabb esettel (min(D1, D2)) számolva, a fázisoktól függetlenül.
+     * I_RMS² a kitöltéssel arányos, ezért a szorzó a négyzetek aránya. */
     for (uint8_t b = 0; b < MP_LED_BLOCKS; b++) {
+        if (!e->cfg.block_fuse_ma[b]) continue;
+        float i1 = (float)e->cfg.ch_max_ma[2u * b], i2 = (float)e->cfg.ch_max_ma[2u * b + 1u];
+        float d1 = e->light[2u * b], d2 = e->light[2u * b + 1u];
+        float rms2 = i1 * i1 * d1 + i2 * i2 * d2 + 2.0f * i1 * i2 * (d1 < d2 ? d1 : d2);
         float lim = FUSE_LOAD * (float)e->cfg.block_fuse_ma[b];
-        if (e->cfg.block_fuse_ma[b] && block[b] > lim) {
-            float kk = lim / block[b];
+        if (rms2 > lim * lim) {
+            float kk = lim * lim / rms2;
             if (kk < k) k = kk;
         }
     }

@@ -192,7 +192,41 @@ static void test_limit(void)
     led_set_channel(&eng, 1, 65535, 0);
     led_set_channel(&eng, 2, 65535, 0); /* a 1. blokk nem korlátoz */
     led_tick(&eng, 1);
-    CHECK(fabsf(eng.k - 0.5f) < 0.001f);
+    CHECK(fabsf(eng.k - 0.25f) < 0.001f); /* RMS: 6 A · √0,25 = 3 A */
+
+    /* egy 10 A-es szalag 10 A-es biztosítékon: legfeljebb 56 % kitöltés (10 A · √0,5625 = 7,5 A) */
+    setup();
+    eng.cfg.ch_max_ma[0] = 10000;
+    eng.cfg.block_fuse_ma[0] = 10000;
+    led_set_channel(&eng, 0, 65535, 0);
+    led_tick(&eng, 1);
+    CHECK(fabsf(eng.k - 0.5625f) < 0.001f);
+
+    /* a szabályosan választott biztosíték (4,2 A-es szalag, 6,3 A – D145) sosem korlátoz */
+    setup();
+    eng.cfg.ch_max_ma[0] = 4200;
+    eng.cfg.block_fuse_ma[0] = 6300;
+    led_set_channel(&eng, 0, 65535, 0);
+    led_tick(&eng, 1);
+    CHECK(eng.k == 1.0f);
+
+    /* bármilyen kitöltéspárnál a legrosszabb átlapolódással számolt RMS-áram a 75 % alatt marad */
+    for (int a = 0; a <= 65535; a += 4369) {
+        for (int c = 0; c <= 65535; c += 4369) {
+            setup();
+            eng.cfg.ch_max_ma[0] = 8000;
+            eng.cfg.ch_max_ma[1] = 5000;
+            eng.cfg.block_fuse_ma[0] = 10000;
+            led_set_channel(&eng, 0, (uint16_t)a, 0);
+            led_set_channel(&eng, 1, (uint16_t)c, 0);
+            led_tick(&eng, 1);
+            double d1 = eng.light[0] * eng.k, d2 = eng.light[1] * eng.k;
+            double both = d1 < d2 ? d1 : d2;
+            /* időben: both ideig 13 A, a maradékban csak az egyik csatorna */
+            double rms = sqrt(both * 13.0 * 13.0 + (d1 - both) * 64.0 + (d2 - both) * 25.0);
+            CHECK(rms <= 7.5 + 0.001);
+        }
+    }
 
     /* visszacsatolás: CH_MAX nélkül a mért áramból */
     setup();

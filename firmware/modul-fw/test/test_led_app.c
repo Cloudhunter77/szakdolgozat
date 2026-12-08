@@ -224,11 +224,11 @@ static void test_rgb_and_limit(void)
     CHECK(!led_any_on(&mods[1].app.eng));
     (void)n1;
 
-    /* a 3. blokk biztosítéka 4 A → 3 A: a CH5–6 két 4 A-es csatornája együtt 8 A lenne */
+    /* a 3. blokk biztosítéka 4 A → 3 A: a CH5–6 két 4 A-es csatornája együtt 8 A lenne; RMS: 8 A · √k = 3 A */
     CHECK(cmd(n0, 0, 3, 0, 0, 0, 0));
     CHECK(cmd(n0, 4, 2, 0, 65535, 65535, 0));
     run(5);
-    CHECK(fabsf(mods[0].app.eng.k - 3000.0f / 8000.0f) < 0.001f);
+    CHECK(fabsf(mods[0].app.eng.k - (3.0f / 8.0f) * (3.0f / 8.0f)) < 0.001f);
 }
 
 static void test_trip(void)

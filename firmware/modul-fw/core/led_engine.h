@@ -42,7 +42,7 @@ typedef struct {
     bool configured;            /* D128: amíg hamis, minden kimenet KI */
     uint16_t current_limit_ma;  /* össz-áram korlátja (0 = nincs) */
     uint16_t ch_max_ma[LED_CH]; /* a csatorna árama teljes kitöltésnél (0 = ismeretlen) */
-    uint16_t block_fuse_ma[MP_LED_BLOCKS]; /* a blokkbiztosíték (0 = nincs korlát); terhelés ≤ 75 % (D99) */
+    uint16_t block_fuse_ma[MP_LED_BLOCKS]; /* a blokkbiztosíték (0 = nincs korlát); RMS-áram ≤ 75 % (D99) */
     uint16_t deadtime[LED_CH];  /* holtidő PWM-lépésben */
     uint32_t long_transition_ms; /* RPDO1 átmenet = 255 esetén */
 } led_config_t;

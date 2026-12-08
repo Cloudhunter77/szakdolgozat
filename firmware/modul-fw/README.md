@@ -6,7 +6,7 @@ A protokoll: [`../modul-protokoll`](../modul-protokoll), a specifikáció: `docs
 
 | Fájl | Mi |
 |---|---|
-| `core/led_engine.h/.c` | LED-motor: átmenet az érzeti skálán, CIE L* görbe, áramkorlát (előrecsatolás a CH_MAX-okból + blokkbiztosíték 75 % + visszacsatolás a mért áramból, a szín nem változik), szigma-delta dithering a holtidő-kalibrációval, hardveres lekapcsolás, drain-diagnosztika, önteszt (D92, D99, D125, D129) |
+| `core/led_engine.h/.c` | LED-motor: átmenet az érzeti skálán, CIE L* görbe, áramkorlát (előrecsatolás a CH_MAX-okból + a blokkbiztosíték RMS-árama ≤ 75 % + visszacsatolás a mért áramból, a szín nem változik), szigma-delta dithering a holtidő-kalibrációval, hardveres lekapcsolás, drain-diagnosztika, önteszt (D92, D99, D125, D129) |
 | `core/led_app.h/.c` | LED-modul alkalmazás: mp_node + regisztertábla + RPDO1/TPDO1/TPDO2/EMCY a motorhoz kötve; a hardver callbackek mögött |
 | `core/relay_engine.h/.c`, `core/relay_app.h/.c` | relémodul: reteszelt párok holtidővel, leghosszabb BE-idő, impulzus, tekercsfeszültség-figyelés (JAVASLAT) |
 | `core/input_engine.h/.c`, `core/input_app.h/.c` | bemeneti modul: pergésmentesítés bemenetenként, élek időbélyeggel és sorszámmal, analóg küszöb, HDC3020 (JAVASLAT) |
