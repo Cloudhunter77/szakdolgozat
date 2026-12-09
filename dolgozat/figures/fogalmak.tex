@@ -1,0 +1,35 @@
+% A node lapjai, a modulmag bekeretezve (3.2, Pali visszajelzése 12-08). A képek: figures/nyak_render.py.
+% A keretek a NYÁK mm-koordinátáiban (bal felső sarok 0,0; a lap 68 × 86,5 mm): a /modulmag/ lap alkatrészei
+% a LED- és a relémodulon x 33–68, a bemenetin x 0–35,5, mindhárom lapon y 0–42 mm.
+\ifdefined\lapw\else\newlength{\lapw}\newlength{\lapkoz}\fi
+\begingroup
+\setlength{\lapw}{0.225\textwidth}%
+\setlength{\lapkoz}{0.025\textwidth}%
+\begin{tikzpicture}[
+		font=\small,
+		lapmm/.style={x={(\lapw/68,0)}, y={(0,-\lapw/68)}},
+		mag/.style={draw={rgb,255:red,230;green,70;blue,20}, line width=1.6pt},
+		felirat/.style={fill=white, fill opacity=0.9, text opacity=1, inner sep=1.5pt, rounded corners=1pt,
+			font=\footnotesize},
+		magfelirat/.style={felirat, text={rgb,255:red,190;green,50;blue,10}, font=\footnotesize\bfseries},
+		zarojel/.style={decorate, decoration={brace, mirror, amplitude=5pt}, thick},
+	]
+	\foreach \i/\f in {0/vezerlo, 1/led-modul, 2/rele-modul, 3/bemeneti-modul}
+		\node[anchor=north west, inner sep=0] (l\i) at ({\i*(\lapw+\lapkoz)}, 0)
+			{\includegraphics[width=\lapw]{figures/nyak-\f.jpg}};
+	% a modulmag kerete
+	\foreach \i/\x in {1/33, 2/33, 3/0} {
+		\begin{scope}[shift={(l\i.north west)}, lapmm]
+			\draw[mag] (\x+0.8, 0.8) rectangle (\x+34.2, 42);
+			\node[magfelirat] at (\x+17.5, 46.5) {modulmag};
+		\end{scope}
+	}
+	% nevek és zárójelek
+	\foreach \i/\n in {0/vezérlő, 1/LED-modul, 2/relémodul, 3/bemeneti modul}
+		\node[anchor=north] (n\i) at ([yshift=-2pt]l\i.south) {\n};
+	\draw[zarojel] ([yshift=-15pt]l1.south west) -- ([yshift=-15pt]l3.south east)
+		node[midway, below=6pt] {modulok: modulmag + a modul saját része};
+	\draw[zarojel] ([yshift=-44pt]l0.south west) -- ([yshift=-44pt]l3.south east)
+		node[midway, below=6pt] {node: egy vezérlő és a hozzá csatlakozó modulok};
+\end{tikzpicture}%
+\endgroup

@@ -48,9 +48,9 @@ class Lap:
 
 
 def blokk():
-    """Rendszer-blokkdiagram: okosotthon-vezérlő → helyi hálózat → node (vezérlő + modulok) → terhelések."""
+    """Rendszer-blokkdiagram: okosotthon-szoftver → helyi hálózat → node (vezérlő + modulok) → terhelések."""
     L = Lap('Rendszer', 'rendszer-blokk')
-    L.doboz('ha', '<b>Okosotthon-vezérlő</b><br>(pl. Home Assistant)', 270, 20, 300, 60, DOBOZ + KEK)
+    L.doboz('ha', '<b>Okosotthon-szoftver</b><br>(pl. Home Assistant)', 270, 20, 300, 60, DOBOZ + KEK)
     L.doboz('net', '<b>Helyi hálózat</b> – Matter, Thread / Wi-Fi / Ethernet', 20, 120, 800, 50, DOBOZ + KEK)
     L.el('ha', 'net', (0.5, 1), (0.5, 0))
     L.doboz('node', 'Node', 20, 210, 660, 150, KERET)

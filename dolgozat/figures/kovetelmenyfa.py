@@ -29,7 +29,7 @@ FA = [
     ]),
     ('B', 'Kompatibilis, gyártófüggetlen', [
         ('B1', 'Szabványos okosotthon-protokoll',
-         ['A vezérlő Matter-hídként működik', 'Minden modul külön Matter-eszköz', 'Bármely Matter-vezérlővel használható'], []),
+         ['A vezérlő Matter-hídként működik', 'Minden modul külön Matter-eszköz', 'Bármely Matter-képes okosotthon-szoftverrel használható'], []),
         ('B2', 'Többféle hálózat',
          ['Thread- és Wi-Fi-kapcsolat', 'Vezetékes Ethernet (opcionális)', 'LoRa távoli node-okhoz (később)'], []),
         ('B3', 'Nyitott modulbusz',
@@ -90,7 +90,7 @@ FA = [
          ['Alkatrészek csak a felső oldalon', 'Beültetés stencillel és reflow-kemencével', 'Mérőpontok az élesztéshez'], []),
         ('G4', 'Fokozatosan bemutatható',
          ['Hardveren tesztelt mérföldkövek', '1. mérföldkő: ESPHome-os vezérlő-demó',
-          '2. mérföldkő: Matter-vezérlő a Home Assistantben'], []),
+          '2. mérföldkő: Matter-alapú vezérlő a Home Assistantben'], []),
     ]),
 ]
 
