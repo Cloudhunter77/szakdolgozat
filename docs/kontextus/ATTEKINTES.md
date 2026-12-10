@@ -2,7 +2,7 @@
 
 > Ezt a fájlt a gyökér `CLAUDE.md` minden munkamenet elején betölti. Legyen **tömör és naprakész** (kb. 150 sor
 > alatt): ha valami változik, itt is frissüljön; a részletek a specifikációkban, a `DONTESEK.md`-ben és a
-> `beszelgetesek/`-ben. Utolsó frissítés: 2026-11-25.
+> `beszelgetesek/`-ben. Utolsó frissítés: 2026-12-09.
 
 ## Cél
 Szakdolgozat: **Moduláris okosotthon platform** (korábbi munkanév: ModuNode, D26). Egy **node** = ESP32-C6
@@ -15,9 +15,11 @@ endpointok. ESPHome csak gyors demókhoz. Audió nincs a rendszerben (D29). **12
 - ✅ `firmware/esphome-demo` → `cp-01-esphome-demo` · ✅ `firmware/matter-c6` (Thread, HA-ba párosítva, szín csak
   részben) → `cp-02-matter-thread-ha` · ✅ breadboard 24 V-os LED-meghajtó, 2 csatorna (D15)
 - 📝 CCT szalag firmware (D16): prompt kész, **még nincs lefuttatva**
-- 🔧 **Firmware v1 (#24, 11-26–30):** modul-protokoll + modulmag + vezérlő-mag (D126–D133, Linux-tesztek); **a vezérlő #1 él** (USB, élesztő
-  fw: `vezerlo-teszt`; W5500 nem indul, CAN: JP2/JP3 kell); **a Matter-híd (`vezerlo-c6`, D135) a HA-ban, virtuális LED-modullal**;
-  8 MB-os flash (D137); a LED-modul STM32-firmware-e (`modul-stm32`) megírva, fordításhoz `gcc-arm-none-eabi` kell
+- 🔧 **Firmware v1 (#24, 11-26 – 12-08):** modul-protokoll + modulmag + vezérlő-mag (D126–D133, Linux-tesztek); Matter-híd (`vezerlo-c6`,
+  D135), 8 MB-os flash (D137). **12-08: a vezérlő teljesen beültetve (W5500 is él), a LED-, relé- és bemeneti modul felprogramozva
+  (`modul-stm32`, Nucleo ST-Link), mindhárom a CAN-on a vezérlővel** (Matter → CAN → PWM / relé igazolva; mérések:
+  `docs/meresek/2026-12-08-led-modul-gate/`). **12-09: Threaden a HA-ban, a LED- és a relémodullal.**
+  Nyitott (#36 lépései): relé-visszajelzés a Matterbe, bemeneti események, holtidő szalaggal. CAN-lezárás mindkét végen kötelező (lezárás nélkül terheléssel hibás)
 - 🔌 Specifikációk: `MODULMAG-SPEC.md`, `VEZERLO-SPEC.md`; **mind az öt KiCad-lap kész** (D71–D80: STM32L433RCT3, izolált CAN – D94,
   N-FET a GND-ágban, 1 oz + fedetlen nagyáramú sávok – D82); ellenőrzés: `hardware/gen/ellenorzes.py`; darabjegyzék: `hardware/bom/`;
   konzulensnek: `docs/komponenslista.md` + `hardware/out/kapcsolasi-rajzok-2026-10-27.pdf`.
@@ -168,8 +170,15 @@ SCT-013-030 (v2) és az ULN2803A.
   - [ ] Vázlat: fejezetlista + a konzulenssel egyeztetni <!-- #26 -->
   - [ ] Fejezet: hardvertervezés (vezérlő, modulmag, LED-, relé-, bemeneti modul; táp, izolált CAN, NYÁK) – most, amíg friss <!-- #27 -->
   - [ ] Fejezet: háttér és technológiák (Matter, Thread, CAN, ESP32-C6, STM32, kapcsolódó rendszerek) <!-- #28 -->
+    - [ ] 1. fejezet (Bevezetés) is ebben a munkamenetben – keret 1,5 oldal (D139)
+    - [ ] 2. fejezet (Háttér) – keret 6 oldal (D139); következő: Thread-alfejezet
   - [ ] Fejezet: rendszerterv és követelmények (architektúra, busz, döntések indoklása) <!-- #29 -->
+    - [x] Commit: a 3.2–3.4 + ábrák (csak a saját fájlok, MI-HASZNALAT-ból csak a saját sor)
+    - [ ] Pontosítások a D128/D130/D132 szerint (HA-kiesés: helyi szabályok; vezérlő-kiesés: a modulok tartják az állapotot; beállítás a vezérlőn; mit jelent a v1)
+    - [ ] Pali-kivonat újragenerálása a teljes 3. fejezettel
   - [ ] Fejezet: firmware és kommunikációs protokoll <!-- #30 -->
+    - [ ] 5. fejezet (Firmware és kommunikáció) – keret 9 oldal (D139)
+    - [ ] 6. fejezet (Megvalósítás és mérések, #31) is ebben a munkamenetben – keret 6 oldal (D139)
   - [ ] Fejezet: beültetés, élesztés, mérések, tesztek <!-- #31 -->
   - [ ] Összefoglaló + kulcsszavak magyarul és angolul, irodalomjegyzék, ábrajegyzék <!-- #32 -->
   - [ ] Átolvasás, konzulensi visszajelzés, nyomtatás (12-10), Portál-feltöltés + Beadás (12-11 12:00) <!-- #33 -->
@@ -184,8 +193,14 @@ SCT-013-030 (v2) és az ULN2803A.
   - [ ] Modul-protokoll specifikáció (CAN-azonosítók, regisztertábla, UID-címkiosztás, heartbeat) – a dolgozatba is <!-- #34 -->
   - [ ] STM32L433 alap a Nucleón: CubeMX, can_hw / pwm_hw / flash_hw <!-- #35 -->
   - [ ] Vezérlő (C6): TWAI/CAN + Matter-híd (bridged endpointok a modulokhoz), V_BUS-kezelés <!-- #36 -->
-    - [ ] CAN-teszt valódi modullal: a vezérlőn JP2/JP3 (Balázs), LED-modul + modul-stm32 firmware
-    - [ ] W5500: a mag nem indul (MISO alacsony, VERSIONR 0) – GND/AVDD forrasztás, XO szkóppal; halasztva
+    - [x] CAN-teszt valódi modullal: a vezérlőn JP2/JP3 (Balázs), LED-modul + modul-stm32 firmware
+    - [x] W5500: a mag nem indul (MISO alacsony, VERSIONR 0) – GND/AVDD forrasztás, XO szkóppal; halasztva
+    - [ ] vezerlo-c6: on_relay_status bekötése (a Matter OnOff kövesse a modul tényleges reléállapotát – reteszelés/időkorlát után most téves)
+    - [ ] vezerlo-c6: bemeneti események naplózása + list: bemeneti állapot, HDC3020-érték; Temperature/Humidity Sensor endpoint
+    - [ ] vezerlo-c6: a POST CAN self-testje modullal a buszon hibát ad (1/10, 0/10) – a forgalmat tűrő önteszt
+    - [x] Thread: a vezérlő nem csatlakozik a HA hálózatához (saját partíció leadere) – BR / antenna ellenőrzése
+    - [ ] LED-modul: holtidő kalibrálása szalaggal (javaslat dead ~8–10 lépés), fázistolás (D99) és túláram-lekapcsolás (D53) szkóppal, blokkbiztosíték-figyelés (D65)
+    - [ ] Matter-elnevezési konvenció (jegyzet): hogyan jelenjenek meg az eszközök a HA-ban – pl. vezérlőszám–modulszám–csatorna; most: »LED CH3-4 CCT (node 3)«, »relé K3 (node 4)«, »ajtó IN1 (node 5)«
   - [ ] CAN-bootloader (firmware-frissítés a buszon) <!-- #37 -->
   - [ ] Relé- és bemeneti modul firmware <!-- #38 -->
   - [ ] Vezérlő (C6): flash 4 → 8 MB (N8), partíciótábla: hely a modulok firmware-képeinek (a dolgozat C3-a erre épít) <!-- #39 -->

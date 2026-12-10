@@ -14,6 +14,35 @@ Sablon:
 
 ---
 
+## 2026-12-09–11 – Thread/HA a modulokkal, a LED-modul áramkorlátja javítva, fázistolás és kis fényerő mérve (#36)
+- Csináltuk: a vezérlő Threaden a HA-ban a LED- és a relémodullal (12-09); Matter-nevek a modulkimenet szerint; a LED-modul
+  mérése és a HDC3020 a vezérlő konzolján; bemeneti napló; a gomb/kapcsoló/ajtó alapból LOW = aktív (az `inv:0` nem kell).
+- Mérés (12-10–11, multiméter + szkóp, `docs/meresek/2026-12-10-led-modul-arammeres.md`, `…/2026-12-11-led-modul-fazistolas/`):
+  a modul árammérése pontos és átlagot mér; a korlát hibája az előrecsatolásban volt (önteszt-csúcs CH_MAX) → javítva,
+  limit:1000 → 980 mA / 1 A. Fázistolás (D99): CH6 ≈ 27 µs-mal a CH1 után (2/3 periódus), blokkon belül CH1 elején / CH2
+  végén. Kis fényerő: 1-es szinten is egyenletes fény (`dead:8`). Hőmérő (MCP9701A) beültetve: 29,0 °C.
+- Tanulság: a `ms.sh` a chip-azonosítót ellenőrzi, a modul típusát nem – a relére is felment a LED-firmware (a HW-ID-
+  ellenőrzés miatt a kimenetek tiltva maradtak); visszaflashelve.
+- Eredmény: commitok 5fffd80 (LED-korlát), e6b4792 (vezérlő).
+- Nyitott: a LED-modul ki-/bedugásakor a vezérlő brownout miatt újraindul (24 V-on is; az állapot megmarad – D22) → szkóppal;
+  `on_relay_status` (a reteszelt K3+K4 a HA-ban mindkettő BE); POST CAN-önteszt; holtidő végleges értéke.
+
+## 2026-12-04–08 – Vezérlő beültetve, a három modul felprogramozva és CAN-on tesztelve (#36, #35, #38)
+- Csináltuk: D146 (a blokkbiztosíték-korlát RMS-árammal, a122098); a vezérlő RGB LED-je Matter-lámpa, a HA-figyelő prioritása 1
+  (76a6734); a relé- és a bemeneti modul STM32-firmware-e (relay/, input/, HDC3020, közös board/adc_hw.c – 2ff4e13); az 5. fejezet
+  firmware-ábrái (firmware.py → drawio) és egy F2-ötlet (beállítások mentése) commitolva. Balázs telepítette az ARM-fordítót és az
+  stlink-toolst; a Nucleo ST-Linkjével mindhárom modul felprogramozva (`ms.sh flash <led|rele|bemeneti>`, chipid-védelemmel).
+- Eredmény (hardver): vezérlő: W5500 él (VERSIONR 0x04), CAN-önteszt 10/10; LED-modul: CAN → cfg → Matter-szint → PWM a gate-en
+  (127 → 18 %, 30 → 0,57 µs, 10 → 165 ns; szkópképek: `docs/meresek/2026-12-08-led-modul-gate/`); relé: Matter-parancsra kattan,
+  a K3–K4 reteszelés működik; bemeneti: fut, a HDC3020 mér (24,3 °C / 18 %); a fordított polaritás a Q201 miatt nem okozott kárt.
+- Tanultuk: **CAN-lezárás nélkül egy modullal véletlenül megy, a 24 V-os terhelésnél már nem** (REC 128, 0 vétel) – mindkét végen
+  120 Ω; az L4 első flashelés után a „flash üres” jelző (PEMPTY) miatt a ROM-bootloadert indítja → egyszer áramtalanítani; a
+  libboard.a-ból a newlib üres `_write`-ja linkelődött volna (printf semmit nem írt volna) – javítva; szalag nélkül a drain RC-vel
+  fut fel (C224 + 10 k), a kitöltést a gate-en kell mérni.
+- Nyitott: a vezérlő nem köti be az `on_relay_status`-t (a Matter-állapot reteszelés után téves); a bemeneti események nem
+  láthatók (nincs napló / `list`), nincs hőmérséklet-endpoint; a POST CAN-self-test modullal a buszon hibás; ~~Thread: a vezérlő
+  saját partíciót hoz létre, a HA nem éri el~~ (12-09: Threaden a HA-ban, a LED- és a relémodullal); holtidő szalaggal; fázistolás és túláram-lekapcsolás szkóppal; push.
+
 ## 2026-11-29–30 – A vezérlő élesztése, Matter-híd a HA-ban, a LED-modul STM32-firmware-e (#21, #36, #39, #35)
 - Csináltuk: élesztő firmware az első vezérlőhöz (`firmware/vezerlo-hw`, `vezerlo-teszt`, 8711b95): USB-ről él, V_BUS 5,1 V, flash 8 MB;
   a W5500 magja nem indul (halasztva), a CAN a JP2/JP3 nélkül nem tesztelhető. A Matter-híd (`firmware/vezerlo-c6`, D135) virtuális

@@ -13,7 +13,9 @@ bash ms.sh uart              # debug-kimenet (J1 UART, 115200) – USB-UART áta
 ```
 
 A `flash` előbb a chip-azonosítót nézi (0x435 = STM32L43x): a Nucleo ST-Linkje a CN2 jumpereivel a saját MCU-ját
-látná (2026-12-08: ott F103, chipid 0x410). Rossz modulra töltött firmware nem kapcsol semmit: a HW-ID nem
+látná (2026-12-08: ott F103, chipid 0x410). **Üres chip első írása után a modult egyszer áramtalanítani kell:** az L4 a
+„flash üres” jelzőt (PEMPTY) csak bekapcsoláskor értékeli újra, addig a reset a ROM-bootloadert indítja (a relémodulon
+így történt; a `flash` ilyenkor szól). Rossz modulra töltött firmware nem kapcsol semmit: a HW-ID nem
 egyezik, a kimenetek KI maradnak, a LED hibát villog.
 
 Kell hozzá (egyszer, Balázs futtatja): `sudo apt install gcc-arm-none-eabi libnewlib-arm-none-eabi stlink-tools`,

@@ -22,7 +22,13 @@ case "${1:-help}" in
     [ "$CHIP" = "0x0435" ] || [ "$CHIP" = "0x435" ] || {
       echo "Nem a modul MCU-ja (chipid: ${CHIP:-nincs}, várt: 0x435 = STM32L43x). Nucleón: a CN2 két jumperét le kell venni."
       exit 1; }
-    st-flash --connect-under-reset --reset write "$BIN" 0x08000000 ;;
+    # Üres chip? Az L4 a „flash üres” jelzőt (FLASH_SR.PEMPTY) csak bekapcsoláskor értékeli újra: az első írás után
+    # a reset még a ROM-bootloadert indítja (2026-12-08, relémodul) → egyszer áramtalanítani kell.
+    TMP="$(mktemp)"; ELSO=""
+    st-flash --connect-under-reset read "$TMP" 0x08000000 4 >/dev/null 2>&1 && ELSO="$(od -An -tx4 "$TMP" | tr -d ' ')"
+    rm -f "$TMP"
+    st-flash --connect-under-reset --reset write "$BIN" 0x08000000 || exit 1
+    [ "$ELSO" = "ffffffff" ] && echo ">>> Üres chipre írtam: a modult EGYSZER áramtalanítsd (táp ki-be), különben a ROM-bootloader fut." ;;
   uart)
     PORT="${2:-$(ls /dev/ttyUSB* 2>/dev/null | head -1)}"
     [ -n "$PORT" ] || { echo "Nincs USB-UART (/dev/ttyUSB*)"; exit 1; }
