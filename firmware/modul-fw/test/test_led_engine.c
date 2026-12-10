@@ -249,6 +249,48 @@ static void test_limit(void)
     CHECK(!(eng.status[0] & MP_LED_ST_LIMITED));
 }
 
+/* A 12-10-i mérés: a CH_MAX-ok (önteszt-csúcs) túlbecsülnek; a szalag valódi árama ennél kisebb. A mért átlagáram
+ * a pontos – a korlátnak arra kell beállnia, nem a becslés alá. */
+static float plant_ma(const float real_max[LED_CH])
+{
+    float ma = 0.0f;
+    for (int ch = 0; ch < (int)LED_CH; ch++) ma += eng.light[ch] * eng.k * real_max[ch];
+    return ma;
+}
+
+static void run_overestimate(float factor)
+{
+    /* RGB (CH1–3) 900 mA + CCT (CH5–6) 840 mA teljes fényen = 1,74 A; korlát 1 A */
+    const float real_max[LED_CH] = {300, 300, 300, 0, 420, 420};
+    setup();
+    for (int ch = 0; ch < (int)LED_CH; ch++) eng.cfg.ch_max_ma[ch] = (uint16_t)(real_max[ch] * factor);
+    eng.cfg.current_limit_ma = 1000;
+    for (int ch = 0; ch < (int)LED_CH; ch++)
+        if (real_max[ch] > 0) led_set_channel(&eng, (uint8_t)ch, 65535, 0);
+    led_tick(&eng, 1);
+    float meas = plant_ma(real_max); /* a mérés egy körrel késik (10 ms-os ablak) */
+    float lo = 1e9f, hi = 0.0f;
+    for (int i = 0; i < 300; i++) { /* 3 s, 100 Hz */
+        led_measured_current(&eng, (uint16_t)(meas + 0.5f));
+        led_tick(&eng, 10);
+        meas = plant_ma(real_max);
+        if (i >= 200) {
+            if (meas < lo) lo = meas;
+            if (meas > hi) hi = meas;
+        }
+    }
+    CHECK(lo > 940.0f && hi < 1030.0f); /* 1 A körül áll be: nem alszik ki, nem halványít túl */
+}
+
+static void test_limit_overestimate(void)
+{
+    printf("Áramkorlát túlbecsült CH_MAX-okkal (12-10-i mérés): a mért áram javítja az előrecsatolást\n");
+    run_overestimate(1.0f);
+    run_overestimate(1.5f); /* a 12-10-i eset: 660 mA helyett 1 A */
+    run_overestimate(5.0f); /* a j105-ös kialvás */
+    run_overestimate(0.5f); /* alulbecslés: a visszacsatolás fogja meg */
+}
+
 static void test_trip(void)
 {
     printf("Hardveres lekapcsolás: minden KI, új parancsig (D129)\n");
@@ -390,6 +432,7 @@ int main(void)
     test_deadtime();
     test_not_configured();
     test_limit();
+    test_limit_overestimate();
     test_trip();
     test_drain_diag();
     test_selftest();

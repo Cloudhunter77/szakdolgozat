@@ -7,6 +7,14 @@
 #define K_RECOVER_STEP 0.01f /* a korlát oldása mérésenként (100 Hz-en ~1 s alatt 0 → 1) */
 #define K_RECOVER_BELOW 0.97f /* csak akkor old, ha a mért áram a korlát 97 %-a alatt van */
 #define FUSE_LOAD 0.75f      /* D99: a biztosíték tartósan a névleges 75 %-áig */
+/* Az előrecsatolás önkorrekciója (12-10-i mérés): a CH_MAX-ot az önteszt egy ADC-minta csúcsából veszi, és ha közben más
+ * csatorna is ég, annak árama is beleszámít → a becslés nagyobb a valódinál, a korlát túl erősen halványít (1 A helyett
+ * 660 mA, rosszabb esetben kialszik). A modul átlagárama viszont pontos (a multiméterrel egyezik), ezért a becslést a
+ * mért / becsült aránnyal skálázzuk, aluláteresztővel. */
+#define FF_MIN_EST_MA 100.0f /* ennél kisebb becslésnél az arány zajos: nem frissít */
+#define FF_GAIN 0.25f        /* mérésenként (100 Hz) – kb. 40 ms-os időállandó */
+#define FF_SCALE_MIN 0.1f
+#define FF_SCALE_MAX 4.0f
 
 float led_perceptual_to_light(float p) { return mp_led_p_to_light(p); }
 
@@ -16,6 +24,7 @@ void led_init(led_engine_t *e, uint16_t pwm_full)
     e->pwm_full = pwm_full;
     e->k = 1.0f;
     e->k_fb = 1.0f;
+    e->ff_scale = 1.0f;
 }
 
 void led_set_channel(led_engine_t *e, uint8_t ch, uint16_t level, uint32_t transition_ms)
@@ -60,6 +69,7 @@ static float compute_k(led_engine_t *e)
     for (uint8_t ch = 0; ch < LED_CH; ch++) {
         total += e->light[ch] * (float)e->cfg.ch_max_ma[ch];
     }
+    total *= e->ff_scale;
     if (e->cfg.current_limit_ma && total > (float)e->cfg.current_limit_ma) {
         float kk = (float)e->cfg.current_limit_ma / total;
         if (kk < k) k = kk;
@@ -71,7 +81,7 @@ static float compute_k(led_engine_t *e)
         if (!e->cfg.block_fuse_ma[b]) continue;
         float i1 = (float)e->cfg.ch_max_ma[2u * b], i2 = (float)e->cfg.ch_max_ma[2u * b + 1u];
         float d1 = e->light[2u * b], d2 = e->light[2u * b + 1u];
-        float rms2 = i1 * i1 * d1 + i2 * i2 * d2 + 2.0f * i1 * i2 * (d1 < d2 ? d1 : d2);
+        float rms2 = (i1 * i1 * d1 + i2 * i2 * d2 + 2.0f * i1 * i2 * (d1 < d2 ? d1 : d2)) * e->ff_scale * e->ff_scale;
         float lim = FUSE_LOAD * (float)e->cfg.block_fuse_ma[b];
         if (rms2 > lim * lim) {
             float kk = lim * lim / rms2;
@@ -160,8 +170,25 @@ void led_trip(led_engine_t *e)
     }
 }
 
+/* a CH_MAX-okból becsült áram az alkalmazott k mellett, a javítás nélkül */
+static float estimate_raw(const led_engine_t *e)
+{
+    float total = 0.0f;
+    for (uint8_t ch = 0; ch < LED_CH; ch++) {
+        if (e->eff_fine[ch]) total += e->light[ch] * e->k * (float)e->cfg.ch_max_ma[ch];
+    }
+    return total;
+}
+
 void led_measured_current(led_engine_t *e, uint16_t ma)
 {
+    float est = estimate_raw(e);
+    if (est >= FF_MIN_EST_MA) {
+        float r = (float)ma / est;
+        e->ff_scale += FF_GAIN * (r - e->ff_scale);
+        if (e->ff_scale < FF_SCALE_MIN) e->ff_scale = FF_SCALE_MIN;
+        if (e->ff_scale > FF_SCALE_MAX) e->ff_scale = FF_SCALE_MAX;
+    }
     uint16_t lim = e->cfg.current_limit_ma;
     if (!lim) {
         e->k_fb = 1.0f;
@@ -247,9 +274,6 @@ void led_get_status(const led_engine_t *e, mp_led_status_t *s)
 
 uint16_t led_estimated_current(const led_engine_t *e)
 {
-    float total = 0.0f;
-    for (uint8_t ch = 0; ch < LED_CH; ch++) {
-        if (e->eff_fine[ch]) total += e->light[ch] * e->k * (float)e->cfg.ch_max_ma[ch];
-    }
+    float total = estimate_raw(e) * e->ff_scale;
     return total >= 65535.0f ? 65535u : (uint16_t)(total + 0.5f);
 }

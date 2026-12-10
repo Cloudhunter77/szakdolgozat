@@ -66,6 +66,7 @@ typedef struct {
     /* áramkorlát */
     float k;    /* az alkalmazott szorzó (0..1) */
     float k_fb; /* a mért áramból (visszacsatolás) */
+    float ff_scale; /* az előrecsatolás javítása: mért / becsült áram (a CH_MAX-ok önteszt-csúcsa túlbecsülhet) */
     bool tripped; /* hardveres lekapcsolás volt (D129) */
 } led_engine_t;
 
