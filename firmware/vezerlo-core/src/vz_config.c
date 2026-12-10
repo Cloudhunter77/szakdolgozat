@@ -387,6 +387,16 @@ static int input_token(const char *tok, void *cfgp, char *err, size_t errlen)
     return fail(err, errlen, "„%s”: ismeretlen kulcs (btn, switch, door, pir, analog, off, inv, deb, env)", tok);
 }
 
+uint8_t vz_input_invert_mask(const vz_input_cfg_t *cfg)
+{
+    uint8_t def = 0;
+    for (unsigned i = 0; i < MP_INPUT_COUNT; i++) {
+        uint8_t t = cfg->type[i];
+        if (t == VZ_IN_BUTTON || t == VZ_IN_SWITCH || t == VZ_IN_CONTACT) def |= (uint8_t)(1u << i);
+    }
+    return (uint8_t)(def ^ cfg->invert);
+}
+
 int vz_input_cfg_parse(const char *text, vz_input_cfg_t *cfg, char *err, size_t errlen)
 {
     vz_input_cfg_t c;

@@ -42,6 +42,11 @@ void vzt_sim_set_verbose(bool on);
 void vzt_sim_clear_nvs(void);
 uint32_t vzt_sim_uid32(int i);
 
+/* A LED-modul legutóbbi mérése (TPDO2) és a kora; false, ha még nem jött. Hívás a vzt-feladatban. */
+bool vzt_led_meas(uint32_t uid32, mp_led_meas_t *m, uint32_t *age_ms);
+/* A bemeneti modul legutóbbi környezeti mérése (HDC3020): 0,01 °C, 0,01 % RH */
+bool vzt_input_env(uint32_t uid32, int16_t *temp_cdeg, uint16_t *rh_cpct, uint32_t *age_ms);
+
 /* A Matter-oldal (matter_bridge.cpp) – a vzt-feladatból hívva */
 void mb_on_configured(uint32_t uid32, uint8_t node, const vz_cfg_t *cfg);
 void mb_on_reachable(uint32_t uid32, bool reachable);

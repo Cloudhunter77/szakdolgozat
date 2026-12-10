@@ -84,13 +84,20 @@ static void q_run(vz_bridge_t *b, mp_module_t *m, vz_mod_t *v)
 
 /* ---- beállítás leküldése (D128) ---- */
 
+/* A LED-modul alapértékei (modul-fw/core/led_app.h: LED_APP_DEFAULT_LIMIT_MA / _TRIP_MA): ha a beállításban nincs
+ * limit / trip, ezeket írjuk vissza – különben egy korábbi limit:1000 a modulon maradna. */
+#define VZ_LED_DEFAULT_LIMIT_MA 15000u
+#define VZ_LED_DEFAULT_TRIP_MA 18000u
+
 static void enqueue_led(vz_mod_t *v)
 {
     const vz_led_cfg_t *c = &v->cfg.u.led;
-    if (c->current_limit_ma) q_write(v, MP_REG_LED_CURRENT_LIMIT, c->current_limit_ma);
-    if (c->trip_ma) q_write(v, MP_REG_LED_TRIP, c->trip_ma);
+    q_write(v, MP_REG_LED_CURRENT_LIMIT, c->current_limit_ma ? c->current_limit_ma : VZ_LED_DEFAULT_LIMIT_MA);
+    q_write(v, MP_REG_LED_TRIP, c->trip_ma ? c->trip_ma : VZ_LED_DEFAULT_TRIP_MA);
     for (uint16_t ch = 0; ch < 6; ch++) {
-        q_write(v, (uint16_t)(MP_REG_LED_CH_MAX + ch), c->ch_max_ma[ch]);
+        /* a 0 a modulon „önteszttel mérendő”: csak a megadott értéket írjuk, különben minden újraküldés törölné az
+         * önteszt eredményét (a megadott érték törlését a vz_set_config intézi) */
+        if (c->ch_max_ma[ch]) q_write(v, (uint16_t)(MP_REG_LED_CH_MAX + ch), c->ch_max_ma[ch]);
         q_write(v, (uint16_t)(MP_REG_LED_CH_DEADTIME + ch), c->deadtime[ch]);
     }
     for (uint16_t bl = 0; bl < 3; bl++) q_write(v, (uint16_t)(MP_REG_LED_BLOCK_FUSE + bl), c->block_fuse_ma[bl]);
@@ -113,7 +120,7 @@ static void enqueue_relay(vz_mod_t *v)
 static void enqueue_input(vz_mod_t *v)
 {
     const vz_input_cfg_t *c = &v->cfg.u.input;
-    q_write(v, MP_REG_IN_INVERT, c->invert);
+    q_write(v, MP_REG_IN_INVERT, vz_input_invert_mask(c));
     for (uint16_t i = 0; i < MP_INPUT_COUNT; i++) {
         uint8_t mode = c->type[i] == VZ_IN_OFF ? MP_IN_MODE_OFF
                        : c->type[i] == VZ_IN_ANALOG ? MP_IN_MODE_ANALOG
@@ -287,6 +294,7 @@ static void cb_pdo(void *ctx, const mp_module_t *m, uint8_t func, const uint8_t 
         mp_input_meas_t me;
         if (func == MP_FUNC_TPDO1 && mp_input_decode_edge(d, len, &e)) {
             gctx_t c = {b, m};
+            if (b->hw.on_input_edge) b->hw.on_input_edge(b->hw.ctx, m, &e);
             vz_input_edge(&v->in, v->cfg.u.input.type, &e, b->now_ms, on_gesture, &c);
         } else if (func == MP_FUNC_TPDO2 && mp_input_decode_meas(d, len, &me) && b->hw.on_input_meas) {
             b->hw.on_input_meas(b->hw.ctx, m, &me);
@@ -396,22 +404,35 @@ bool vz_set_config(vz_bridge_t *b, uint8_t node, const char *text, char *err, si
     }
     vz_cfg_t cfg;
     if (vz_cfg_parse(m->hw_type, text, &cfg, err, errlen)) return false;
-    if (m->online && m->hw_type == MP_HW_TYPE_LED) {
-        /* a régi lámpák KI: a csoportok megváltozhattak */
+    bool was_led = v->has_cfg && v->cfg.hw_type == MP_HW_TYPE_LED && m->hw_type == MP_HW_TYPE_LED;
+    bool same_layout = was_led && v->cfg.u.led.ngroups == cfg.u.led.ngroups;
+    for (uint8_t g = 0; same_layout && g < cfg.u.led.ngroups; g++) {
+        const vz_group_t *o = &v->cfg.u.led.groups[g], *n = &cfg.u.led.groups[g];
+        same_layout = o->type == n->type && o->first == n->first;
+    }
+    uint16_t clear_max = 0; /* bitmaszk: a korábban megadott CH_MAX, ami most nincs → 0 (önteszt) */
+    if (was_led)
+        for (uint8_t ch = 0; ch < 6; ch++)
+            if (v->cfg.u.led.ch_max_ma[ch] && !cfg.u.led.ch_max_ma[ch]) clear_max |= (uint16_t)(1u << ch);
+    if (m->online && m->hw_type == MP_HW_TYPE_LED && !same_layout) {
+        /* a régi lámpák KI: a csoportok megváltoztak */
         mp_led_cmd_t off = {.first = 0, .count = 3};
         uint8_t d[8], len;
         if (mp_led_encode_cmd(&off, d, &len)) mp_master_send_rpdo(&b->master, node, 1, d, len);
         off.first = 3;
         if (mp_led_encode_cmd(&off, d, &len)) mp_master_send_rpdo(&b->master, node, 1, d, len);
     }
+    /* változatlan csoportokkal a lámpák állapota marad (a beállítás végén újra kimegy); különben elölről */
+    if (!same_layout) memset(v->light_valid, 0, sizeof(v->light_valid));
     v->cfg = cfg;
     v->has_cfg = true;
-    memset(v->light_valid, 0, sizeof(v->light_valid));
     if (b->hw.cfg_store) {
         char canon[VZ_CFG_TEXT_MAX];
         if (vz_cfg_format(&cfg, canon, sizeof(canon)) >= 0) b->hw.cfg_store(b->hw.ctx, m->uid32, canon);
     }
     enqueue_config(v);
+    for (uint16_t ch = 0; ch < 6; ch++)
+        if (clear_max & (1u << ch)) q_write(v, (uint16_t)(MP_REG_LED_CH_MAX + ch), 0);
     q_run(b, m, v);
     return true;
 }

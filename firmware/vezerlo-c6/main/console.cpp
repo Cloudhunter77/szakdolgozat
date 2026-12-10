@@ -67,6 +67,18 @@ static void do_list(vz_bridge_t *b, void *arg)
                type_name(m->hw_type), (unsigned long)m->uid32, m->fw_major, m->fw_minor,
                m->online ? "online" : "OFFLINE", v->configured ? ", beállítva" : "", (unsigned long)m->err_flags,
                sim ? "  [virtuális]" : "", v->has_cfg ? text : "(nincs – a modul KI marad; cfg <node> …)");
+        mp_led_meas_t me;
+        uint32_t age;
+        int16_t et;
+        uint16_t erh;
+        if (m->hw_type == MP_HW_TYPE_INPUT && vzt_input_env(m->uid32, &et, &erh, &age)) {
+            int t = et < 0 ? -et : et;
+            printf("      környezet (%lu s-e): %s%d,%d °C · %u,%u %% RH\n", (unsigned long)(age / 1000u), et < 0 ? "-" : "",
+                   t / 100, (t % 100) / 10, erh / 100u, (erh % 100u) / 10u);
+        }
+        if (m->hw_type == MP_HW_TYPE_LED && vzt_led_meas(m->uid32, &me, &age))
+            printf("      mérés (%lu s-e): I %u mA · sín %u mV · VIN %u mV · %d,%d °C\n", (unsigned long)(age / 1000u),
+                   me.current_ma, me.rail_mv, me.vin_mv, me.temp / 10, (me.temp < 0 ? -me.temp : me.temp) % 10);
     }
     printf("Helyi szabályok: %u, a HA %s\n", b->nrules, b->ha_online ? "elérhető" : "NEM elérhető (a szabályok futnak)");
 }

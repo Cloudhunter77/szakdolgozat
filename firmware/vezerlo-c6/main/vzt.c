@@ -360,10 +360,104 @@ static void on_local(void *ctx, const mp_module_t *m, uint8_t index, bool on)
     mb_on_local(m->uid32, m->hw_type, index, on);
 }
 
+static void on_input_edge(void *ctx, const mp_module_t *m, const mp_input_edge_t *e)
+{
+    (void)ctx;
+    ESP_LOGI(TAG, "bemenet node %u IN%u: %u (sorszám %u, mind 0x%02x, t %u)", m->node_id, e->input, e->state, e->seq,
+             e->all, e->time);
+}
+
 static void on_gesture(void *ctx, const mp_module_t *m, uint8_t input, vz_gesture_t g, uint8_t count)
 {
     (void)ctx;
+    static const char *const gname[] = {"lenyomva", "hosszú", "rövid elengedés", "hosszú elengedés", "sorozat vége",
+                                        "BE", "KI"};
+    ESP_LOGI(TAG, "gesztus node %u IN%u: %s (%u)", m->node_id, input, (unsigned)g < 7 ? gname[g] : "?", count);
     mb_on_gesture(m->uid32, input, g, count);
+}
+
+/* A LED-modul mérései (TPDO2, bekapcsolva 5 s-onként) – a `list` kiírja; csak a vzt-feladatból */
+static struct {
+    uint32_t uid32;
+    uint32_t at_ms;
+    mp_led_meas_t m;
+} s_led_meas[MP_MASTER_MAX_MODULES];
+
+static void on_led_meas(void *ctx, const mp_module_t *m, const mp_led_meas_t *me)
+{
+    (void)ctx;
+    int slot = -1;
+    for (int i = 0; i < MP_MASTER_MAX_MODULES; i++) {
+        if (s_led_meas[i].uid32 == m->uid32) {
+            slot = i;
+            break;
+        }
+        if (slot < 0 && !s_led_meas[i].uid32) slot = i;
+    }
+    if (slot < 0) return;
+    s_led_meas[slot].uid32 = m->uid32;
+    s_led_meas[slot].at_ms = now_ms();
+    s_led_meas[slot].m = *me;
+    ESP_LOGI(TAG, "LED node %u mérés: I %u mA, sín %u mV, VIN %u mV, %d,%d °C", m->node_id, me->current_ma,
+             me->rail_mv, me->vin_mv, me->temp / 10, (me->temp < 0 ? -me->temp : me->temp) % 10);
+}
+
+/* A bemeneti modul környezeti mérése (HDC3020, TPDO2 env:N s-onként) */
+static struct {
+    uint32_t uid32;
+    uint32_t at_ms;
+    int16_t temp; /* 0,01 °C */
+    uint16_t rh;  /* 0,01 % */
+} s_env[MP_MASTER_MAX_MODULES];
+
+static void on_input_meas(void *ctx, const mp_module_t *m, const mp_input_meas_t *me)
+{
+    (void)ctx;
+    if (me->kind == MP_IN_TPDO2_ANALOG) {
+        ESP_LOGI(TAG, "bemenet node %u IN%u: %u mV", m->node_id, me->input, me->mv);
+        return;
+    }
+    if (me->kind != MP_IN_TPDO2_ENV) return;
+    int slot = -1;
+    for (int i = 0; i < MP_MASTER_MAX_MODULES; i++) {
+        if (s_env[i].uid32 == m->uid32) {
+            slot = i;
+            break;
+        }
+        if (slot < 0 && !s_env[i].uid32) slot = i;
+    }
+    if (slot >= 0) {
+        s_env[slot].uid32 = m->uid32;
+        s_env[slot].at_ms = now_ms();
+        s_env[slot].temp = me->temp;
+        s_env[slot].rh = me->rh;
+    }
+    int t = me->temp;
+    ESP_LOGI(TAG, "bemeneti node %u környezet: %s%d,%d °C, %u,%u %% RH", m->node_id, t < 0 ? "-" : "",
+             (t < 0 ? -t : t) / 100, ((t < 0 ? -t : t) % 100) / 10, me->rh / 100u, (me->rh % 100u) / 10u);
+}
+
+bool vzt_input_env(uint32_t uid32, int16_t *temp_cdeg, uint16_t *rh_cpct, uint32_t *age_ms)
+{
+    for (int i = 0; i < MP_MASTER_MAX_MODULES; i++) {
+        if (s_env[i].uid32 != uid32) continue;
+        *temp_cdeg = s_env[i].temp;
+        *rh_cpct = s_env[i].rh;
+        *age_ms = now_ms() - s_env[i].at_ms;
+        return true;
+    }
+    return false;
+}
+
+bool vzt_led_meas(uint32_t uid32, mp_led_meas_t *m, uint32_t *age_ms)
+{
+    for (int i = 0; i < MP_MASTER_MAX_MODULES; i++) {
+        if (s_led_meas[i].uid32 != uid32) continue;
+        *m = s_led_meas[i].m;
+        *age_ms = now_ms() - s_led_meas[i].at_ms;
+        return true;
+    }
+    return false;
 }
 
 static void on_emcy(void *ctx, const mp_module_t *m, uint16_t code, uint32_t flags)
@@ -488,6 +582,9 @@ void vzt_start(void)
         .on_configured = on_configured,
         .on_local = on_local,
         .on_gesture = on_gesture,
+        .on_input_edge = on_input_edge,
+        .on_led_meas = on_led_meas,
+        .on_input_meas = on_input_meas,
         .on_emcy = on_emcy,
     };
     load_rules();

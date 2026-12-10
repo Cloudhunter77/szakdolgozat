@@ -40,7 +40,9 @@ typedef struct {
     uint8_t kind, index, sub; /* sub: a lámpa típusa (vz_light_type_t) */
     uint8_t node;
     uint16_t mired_min, mired_max; /* CCT */
+    uint8_t ch, nch; /* lámpa: első csatorna (0–5) és a csatornák száma – a névhez; a régi (12 bájtos) rekordban nincs */
 } ep_rec_t;
+#define EP_REC_OLD_SIZE 12 /* a ch/nch előtti rekord: betöltéskor elfogadjuk, a modul beállítása pótolja */
 
 typedef struct {
     bool used;
@@ -79,10 +81,11 @@ static bool rec_load(uint16_t ep, ep_rec_t *r)
     char k[8];
     ep_key(ep, k);
     size_t l = sizeof *r;
+    memset(r, 0, sizeof *r);
     if (nvs_open(NS_EP, NVS_READONLY, &h) != ESP_OK) return false;
     esp_err_t e = nvs_get_blob(h, k, r, &l);
     nvs_close(h);
-    return e == ESP_OK && l == sizeof *r;
+    return e == ESP_OK && (l == sizeof *r || l == EP_REC_OLD_SIZE);
 }
 
 static void rec_erase(uint16_t ep)
@@ -231,11 +234,36 @@ static const char *kind_name(uint8_t k)
     }
 }
 
+static const char *light_type_name(uint8_t t)
+{
+    switch (t) {
+    case VZ_LIGHT_MONO: return "mono";
+    case VZ_LIGHT_CCT: return "CCT";
+    case VZ_LIGHT_RGB: return "RGB";
+    default: return "lámpa";
+    }
+}
+
+/* A HA-ban látszó név a modul kimenete szerint: »LED CH3-4 CCT (node 3)«, »relé K3 (node 4)«, »ajtó IN1 (node 5)« */
+static void make_label(const ep_rec_t *r, char *label, size_t len)
+{
+    if (r->kind == K_LIGHT && r->nch == 1)
+        snprintf(label, len, "LED CH%u %s (node %u)", r->ch + 1, light_type_name(r->sub), r->node);
+    else if (r->kind == K_LIGHT && r->nch > 1)
+        snprintf(label, len, "LED CH%u-%u %s (node %u)", r->ch + 1, r->ch + r->nch, light_type_name(r->sub), r->node);
+    else if (r->kind == K_RELAY)
+        snprintf(label, len, "relé K%u (node %u)", r->index + 1, r->node);
+    else if (r->kind != K_LIGHT)
+        snprintf(label, len, "%s IN%u (node %u)", kind_name(r->kind), r->index, r->node);
+    else /* régi rekord, a modul még nem jelentkezett */
+        snprintf(label, len, "%s %u/%u", kind_name(r->kind), r->node, r->index + 1);
+}
+
 /* A BridgedDeviceBasicInformation: név és egyedi azonosító (a HA ebből nevez el) */
 static void set_labels(ep_t *e)
 {
-    char label[32], uid[32];
-    snprintf(label, sizeof label, "%s %u/%u", kind_name(e->r.kind), e->r.node, e->r.index + 1);
+    char label[33], uid[32];
+    make_label(&e->r, label, sizeof label);
     snprintf(uid, sizeof uid, "%08lx-%u-%u", (unsigned long)e->r.uid32, e->r.kind, e->r.index);
     cluster_t *c = cluster::get(e->dev->endpoint, BridgedDeviceBasicInformation::Id);
     if (!c) return;
@@ -401,8 +429,10 @@ extern "C" void mb_on_configured(uint32_t uid32, uint8_t node, const vz_cfg_t *c
         }
         if (!e) {
             create_ep(&r);
-        } else if (e->r.node != node) {
+        } else if (e->r.node != node || e->r.ch != r.ch || e->r.nch != r.nch) {
             e->r.node = node;
+            e->r.ch = r.ch;
+            e->r.nch = r.nch;
             rec_store(e->ep, &e->r);
             set_labels(e);
         }
@@ -410,7 +440,8 @@ extern "C" void mb_on_configured(uint32_t uid32, uint8_t node, const vz_cfg_t *c
     if (cfg->hw_type == MP_HW_TYPE_LED) {
         for (uint8_t g = 0; g < cfg->u.led.ngroups; g++) {
             const vz_group_t &gr = cfg->u.led.groups[g];
-            ep_rec_t r = {uid32, K_LIGHT, g, gr.type, node, 0, 0};
+            ep_rec_t r = {uid32, K_LIGHT, g, gr.type, node, 0, 0, gr.first,
+                          (uint8_t)(gr.type == VZ_LIGHT_RGB ? 3 : gr.type == VZ_LIGHT_CCT ? 2 : 1)};
             if (gr.type == VZ_LIGHT_CCT) {
                 r.mired_min = (uint16_t)(1000000u / (gr.kelvin_cold ? gr.kelvin_cold : 6500u));
                 r.mired_max = (uint16_t)(1000000u / (gr.kelvin_warm ? gr.kelvin_warm : 2700u));

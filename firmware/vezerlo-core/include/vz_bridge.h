@@ -46,6 +46,8 @@ typedef struct {
     void (*on_relay_status)(void *ctx, const mp_module_t *mod, const mp_relay_status_t *st);
     void (*on_gesture)(void *ctx, const mp_module_t *mod, uint8_t input, vz_gesture_t g, uint8_t count);
     void (*on_input_meas)(void *ctx, const mp_module_t *mod, const mp_input_meas_t *m);
+    /* minden beérkező bemeneti él (naplózáshoz), a gesztusgép előtt */
+    void (*on_input_edge)(void *ctx, const mp_module_t *mod, const mp_input_edge_t *e);
     /* egy helyi szabály (D132) megváltoztatta egy kimenet állapotát → a Matter-attribútumot frissíteni kell */
     void (*on_local)(void *ctx, const mp_module_t *mod, uint8_t index, bool on);
     void (*on_emcy)(void *ctx, const mp_module_t *mod, uint16_t code, uint32_t err_flags);

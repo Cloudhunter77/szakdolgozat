@@ -64,7 +64,8 @@ typedef struct {
  *   switch:N   kapcsoló (BE/KI)        door:N   ajtó-/ablakérzékelő (Matter Contact Sensor)
  *   pir:N      mozgásérzékelő (Matter Occupancy Sensor)
  *   analog:N[@mV]  analóg bemenet (ennyi változásnál küld)     a fel nem sorolt bemenetek KI
- *   inv:N      fordított logika (pl. Hall: LOW = zárva)      deb:ms | deb:N=ms   pergésmentesítés
+ *   inv:N      az alapértelmezett logika megfordítása. Alapból a gomb, a kapcsoló és az ajtó GND-re zár (a modulon
+ *              10 k felhúzás): LOW = lenyomva / BE / csukva (Hall AH1911: mágnesnél LOW); a pir alapból HIGH = mozgás      deb:ms | deb:N=ms   pergésmentesítés
  *   env:s      a HDC3020 mérésének küldése (0 = soha)
  * A bemenetek számozása a NYÁK feliratai szerint IN0–IN6.
  */
@@ -81,6 +82,8 @@ typedef struct {
 
 int vz_relay_cfg_parse(const char *text, vz_relay_cfg_t *cfg, char *err, size_t errlen);
 int vz_relay_cfg_format(const vz_relay_cfg_t *cfg, char *buf, size_t len);
+/* A modulnak írt invertálás: az alapértelmezés (btn, switch, door: LOW = aktív) XOR az inv:N-ek */
+uint8_t vz_input_invert_mask(const vz_input_cfg_t *cfg);
 int vz_input_cfg_parse(const char *text, vz_input_cfg_t *cfg, char *err, size_t errlen);
 int vz_input_cfg_format(const vz_input_cfg_t *cfg, char *buf, size_t len);
 

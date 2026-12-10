@@ -326,7 +326,7 @@ static const char *const cfg_of[N_MOD] = {
     "cct:1-2@3000/6000 rgb:3-5 mono:6 limit:9000 max:3000",
     "mono:1 mono:2 limit:5000",
     "pair:1-2 max:1=35000 max:2=35000",
-    "btn:0 btn:1 door:2 inv:2",
+    "btn:0 btn:1 door:2",
 };
 
 static void world(bool with_cfg)
@@ -339,6 +339,7 @@ static void world(bool with_cfg)
         v->idx = i;
         v->plugged = true;
         v->kind = i < 2 ? 0 : i == 2 ? 1 : 2;
+        v->raw = 0x7F; /* a bemenetek felhúzva (nyitott érintkező) */
         uint8_t uid[12];
         for (int k = 0; k < 12; k++) uid[k] = (uint8_t)(0x90 + i * 13 + k);
         if (v->kind == 0) {
@@ -420,11 +421,12 @@ static void test_end_to_end(void)
     CHECK(led_level(&a0->eng, 0) == exp[0] && !a0->eng.tripped);
 }
 
+/* a gomb GND-re zár (a modulon felhúzás): lenyomva LOW */
 static void press(vmod_t *in, uint8_t bit, uint32_t hold_ms)
 {
-    in->raw |= bit;
-    run(hold_ms);
     in->raw &= (uint8_t)~bit;
+    run(hold_ms);
+    in->raw |= bit;
     run(60);
 }
 
@@ -436,7 +438,14 @@ static void test_relay_and_input(void)
     vmod_t *rm = &vm[2], *im = &vm[3];
     uint8_t nr = rm->relay.node.node_id;
     CHECK(rm->relay.eng.configured && rm->relay.eng.interlock == 1 && rm->relay.eng.max_on_ms[0] == 35000);
-    CHECK(im->input.configured && im->input.eng.mode[3] == MP_IN_MODE_OFF && (im->input.eng.invert & 0x04));
+    CHECK(im->input.configured && im->input.eng.mode[3] == MP_IN_MODE_OFF && im->input.eng.invert == 0x07);
+    /* inv:N az alapértelmezést fordítja meg: a pir alapból nem invertált, a gomb igen */
+    {
+        vz_cfg_t g;
+        char e2[96];
+        CHECK(vz_cfg_parse(MP_HW_TYPE_INPUT, "btn:0 pir:1 door:2 switch:3 inv:0 inv:1", &g, e2, sizeof(e2)) == 0);
+        CHECK(vz_input_invert_mask(&g.u.input) == 0x0E);
+    }
 
     /* relé a Matter-oldalról; reteszelt pár irányváltása */
     CHECK(vz_relay_set(&br, nr, 0, true, 0));
@@ -470,13 +479,13 @@ static void test_relay_and_input(void)
     press(im, 0x01, 800);
     run(400);
     CHECK(nvs.gest[VZ_G_LONG_PRESS] == 1 && nvs.gest[VZ_G_LONG_RELEASE] == 1 && nvs.gest[VZ_G_MULTI_COMPLETE] == 2);
-    /* ajtó (invertált): nyers 0 = nyitva */
-    im->raw |= 0x04;
-    run(60);
-    CHECK(nvs.gest[VZ_G_OFF] == 1);
+    /* ajtó (alapból invertált – Hall: mágnesnél LOW = csukva): nyers 1 = nyitva */
     im->raw &= (uint8_t)~0x04;
     run(60);
     CHECK(nvs.gest[VZ_G_ON] == 1);
+    im->raw |= 0x04;
+    run(60);
+    CHECK(nvs.gest[VZ_G_OFF] == 1);
 }
 
 static void test_local_rules(void)
@@ -552,6 +561,23 @@ static void test_runtime_config(void)
     vz_init(&br, bus.now);
     run(2000);
     CHECK(nvs.configured == 4 && vz_mod(&br, n1) && vz_mod(&br, n1)->cfg.u.led.ngroups == 2);
+
+    /* újraküldés változatlan csoportokkal (12-10): a lámpa ég tovább; a korlát nélküli beállítás az alapértékre áll;
+     * a megadott CH_MAX törlése 0-t ír (önteszt), a meg nem adottat nem írja felül (az önteszt eredménye marad) */
+    CHECK(vz_set_config(&br, n1, "rgb:4-6 cct:1-2 limit:1000 trip:9000 max:6=700", err, sizeof(err)));
+    run(200);
+    CHECK(a1->eng.cfg.current_limit_ma == 1000 && a1->trip_ma == 9000 && a1->eng.cfg.ch_max_ma[5] == 700);
+    CHECK(led_level(&a1->eng, 5) == 65535);
+    a1->eng.cfg.ch_max_ma[0] = 1234; /* mintha az önteszt mérte volna */
+    CHECK(vz_set_config(&br, n1, "rgb:4-6 cct:1-2", err, sizeof(err)));
+    run(200);
+    CHECK(led_level(&a1->eng, 5) == 65535);
+    CHECK(a1->eng.cfg.current_limit_ma == 15000 && a1->trip_ma == 18000);
+    CHECK(a1->eng.cfg.ch_max_ma[5] == 0 && a1->eng.cfg.ch_max_ma[0] == 1234);
+    /* más csoportokkal a régi lámpák kialszanak */
+    CHECK(vz_set_config(&br, n1, "mono:6 cct:1-2", err, sizeof(err)));
+    run(200);
+    CHECK(led_level(&a1->eng, 5) == 0);
 }
 
 int main(void)
